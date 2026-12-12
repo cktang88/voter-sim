@@ -156,3 +156,16 @@ table.tbl tr.click:hover { background: #f6f7fa; }
   .analysis { grid-template-columns: 1fr; }
   .topbar { flex-direction: column; align-items: flex-start; }
 }
+
+/* vote weights */
+.wrow { display: none; align-items: center; gap: 8px; padding: 0 0 4px 24px; }
+.fcard.show-w .wrow { display: flex; }
+.wrow input[type=range] { flex: 1; accent-color: var(--accent); }
+.wrow input:disabled { opacity: .35; }
+.wrow b { width: 58px; text-align: right; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--accent); }
+.wfoot { display: none; font-size: 11px; color: var(--ink-2); margin-top: 4px; line-height: 1.4; }
+.wfoot button { font-size: 11px; padding: 1px 8px; border-radius: 6px; border: 1px solid var(--line); background: #fafbfc; cursor: pointer; margin-left: 4px; }
+.fcard.show-w .wfoot { display: block; }
+.fcard.show-w .wbtn { background: #efeafd; border-color: var(--accent); color: var(--accent); }
+.fcard .badge.wtb { background: #e5f6f3; color: #1f7a6d; }
+.fcard .badge.wtb + .badge, .fcard .badge.act + .badge.wtb { margin-left: 4px; }

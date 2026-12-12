@@ -53,3 +53,16 @@ const fh = F(); fh.attrs.homeowner = [true, false]; summary('Homeowners only', f
 summary('IQ 115+', { ...F(), iq: [115, 160] });
 const ft = F(); ft.attrs.top100 = [true, false, false]; summary('Top-100 university grads only', ft);
 const fm = F(); fm.attrs.marital = [false, true, false, false]; summary('Married only', fm);
+
+// --- vote weights
+const fw = F(); fw.weights.edu = [1, 1, 1, 2, 2]; summary("College grads' votes count 2x", fw);
+const fz = F(); fz.weights.sex = [1, 0]; summary('Weight 0 for women (must equal Men only)', fz);
+const fv3 = F(); fv3.weights.veteran = [3, 1]; summary("Veterans' votes count 3x", fv3);
+{
+  // equivalence: weight 0 == excluded, for a core dim and an attribute
+  const a = simulate(engine, { ...F(), sex: [true, false] }), b = simulate(engine, fz);
+  const fa2 = F(); fa2.attrs.homeowner = [true, false]; const fb2 = F(); fb2.weights.homeowner = [1, 0];
+  const c2 = simulate(engine, fa2), d2 = simulate(engine, fb2);
+  let m = 0; for (const [k, r] of a) m = Math.max(m, Math.abs(r.dShare - b.get(k)!.dShare), Math.abs(c2.get(k)!.dShare - d2.get(k)!.dShare));
+  console.log('\nweight-0 vs excluded max share diff:', m.toExponential(2), m < 1e-6 ? 'PASS' : 'FAIL');
+}

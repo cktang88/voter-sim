@@ -1,6 +1,6 @@
 # Who Votes? — U.S. electorate simulator
 
-Change **who is allowed to vote** — by race, sex, age, education, citizenship/legal status, income, occupation, veteran status, marital status, language, Hispanic/Asian origin, college major, top-100-university attendance, IQ (modeled) and more — plus policy scenarios (voter ID, SAVE-Act proof of citizenship, passport-only, non-citizen voting, voting age 16, 100% turnout). The app re-runs the most recent race for **President (2024), every Senate seat (2022–2026), every House seat (2024, 119th-Congress map), every governorship (2023–2026)** and every county's presidential vote, live, on a zoomable map.
+Change **who is allowed to vote** — by race, sex, age, education, citizenship/legal status, income, occupation, veteran status, marital status, language, Hispanic/Asian origin, college major, top-100-university attendance, IQ (modeled) and more — plus **vote-weight sliders** (count any group's votes 0×–3×) and policy scenarios (voter ID, SAVE-Act proof of citizenship, passport-only, non-citizen voting, voting age 16, 100% turnout). The app re-runs the most recent race for **President (2024), every Senate seat (2022–2026), every House seat (2024, 119th-Congress map), every governorship (2023–2026)** and every county's presidential vote, live, on a zoomable map.
 
 ```bash
 npm install

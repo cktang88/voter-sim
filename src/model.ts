@@ -195,6 +195,8 @@ export type IdPolicy = 'current' | 'photo' | 'dpoc' | 'passport';
 export interface Filters {
   race: boolean[]; sex: boolean[]; age: boolean[]; edu: boolean[];
   attrs: Record<string, boolean[]>;
+  /** vote-weight multipliers per category (1 = one person one vote); keys: race, sex, age, edu and attribute keys */
+  weights: Record<string, number[]>;
   iq: [number, number];
   idPolicy: IdPolicy;
   fullTurnout: boolean;
@@ -203,9 +205,11 @@ export interface Filters {
 export function defaultFilters(): Filters {
   const attrs: Record<string, boolean[]> = {};
   for (const a of ATTRS) attrs[a.key] = a.cats.map((_, i) => (a.defaultAllowed ? a.defaultAllowed.includes(i) : true));
+  const weights: Record<string, number[]> = { race: new Array(NR).fill(1), sex: [1, 1], age: new Array(NA).fill(1), edu: new Array(NE).fill(1) };
+  for (const a of ATTRS) weights[a.key] = a.cats.map(() => 1);
   return {
     race: new Array(NR).fill(true), sex: [true, true], age: [false, true, true, true, true, true], edu: new Array(NE).fill(true),
-    attrs, iq: [40, 160], idPolicy: 'current', fullTurnout: false,
+    attrs, weights, iq: [40, 160], idPolicy: 'current', fullTurnout: false,
   };
 }
 
@@ -328,7 +332,7 @@ export function activeAttrs(f: Filters): AttrDef[] {
   return ATTRS.filter(d => {
     if (d.key === 'citizenship') return true; // always needed: defines the eligible base
     if (d.key === 'voterId') return f.idPolicy !== 'current';
-    return f.attrs[d.key].some(x => !x);
+    return f.attrs[d.key].some(x => !x) || (f.weights[d.key] ?? []).some(w => w !== 1);
   });
 }
 
@@ -341,22 +345,25 @@ export function computeFactors(set: GeoSet, g: number, f: Filters, ctx: ModelCtx
   const sh = new Float64Array(16);
   const iqActive = f.iq[0] > 40 || f.iq[1] < 160;
   const full = f.fullTurnout;
+  const W = f.weights;
   for (let r = 0; r < NR; r++) for (let s = 0; s < NS; s++) for (let a = 0; a < NA; a++) for (let e = 0; e < NE; e++) {
     const i = cellIndex(r, s, a, e);
     const n = cells[i];
     let mult = 1, delta = 0, baseMult = 0, mult1 = 1;
     const coreOk = f.race[r] && f.sex[s] && f.age[a] && f.edu[e];
+    const coreW = W.race[r] * W.sex[s] * W.age[a] * W.edu[e];
     for (let j = 0; j < act.length; j++) {
       const d = act[j];
       if (!catShares(d, metas[j], set, g, r, s, a, e, ctx, f, stateFips, sh)) continue;
       const allowed = d.key === 'voterId' ? [true, false] : f.attrs[d.key];
+      const wt = d.key === 'voterId' ? undefined : W[d.key];
       let sS = 0, sB = 0, dS = 0, dB = 0, popB = 0, s1 = 0, b1 = 0;
       for (let k = 0; k < d.cats.length; k++) {
         const rho = full ? 1 : d.rho[k];
         const w = sh[k] * rho;
         const inBase = d.baseline ? d.baseline.includes(k) : true;
         if (inBase) { sB += w; dB += w * d.lean[k]; popB += sh[k] * (full ? 1 : rho); }
-        if (allowed[k]) { sS += w; dS += w * d.lean[k]; s1 += sh[k]; }
+        if (allowed[k]) { const v = w * (wt ? wt[k] : 1); sS += v; dS += v * d.lean[k]; s1 += sh[k]; }
         if (inBase) b1 += sh[k];
       }
       if (d.key === 'citizenship') {
@@ -372,7 +379,7 @@ export function computeFactors(set: GeoSet, g: number, f: Filters, ctx: ModelCtx
     }
     if (iqActive) { const q = iqShare(e, a, f.iq[0], f.iq[1]); mult *= q; mult1 *= q; }
     res.basePop[i] = n * baseMult;
-    res.pop[i] = coreOk ? n * mult : 0;
+    res.pop[i] = coreOk ? n * mult * coreW : 0;
     res.delta[i] = delta;
     res.elig[i] = coreOk ? n * mult1 : 0;
   }

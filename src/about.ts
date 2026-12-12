@@ -23,6 +23,7 @@ export const ABOUT_HTML = `
 <ul>
 <li>A national turnout model and a national Democratic-vs-Republican preference model use race, sex, age, education and a white×college interaction. They are fitted to 2024 group figures (Census CPS turnout by group; Pew validated-voter, Catalist and VoteCast vote shares).</li>
 <li><b>Calibration:</b> for every race in every place, two numbers are solved: a turnout shift so the modeled electorate casts the real number of votes, and a partisan shift so it reproduces the real result exactly. The local partisan shift applies more to white voters than to Black and Hispanic voters, reflecting racially polarized voting (e.g. white Mississippians are far more Republican than white Vermonters; Black voters are strongly Democratic in both).</li>
+<li><b>Vote weights</b> (the ⚖ button on each filter) multiply how much each group's votes count: 2× means each of those people's votes is counted twice, 0× is the same as excluding them. Weights stack across filters, and the electorate breakdowns show the weighted share of the vote.</li>
 <li>With no filters, every one of the ~3,700 races reproduces its real result exactly.</li>
 <li><b>Filters</b> remove people from each cell. Characteristics with a known partisan or turnout tilt (e.g. veterans lean R, renters lean D, Cuban-Americans lean R) adjust the leftover voters' lean and turnout relative to otherwise-identical people.</li>
 </ul>

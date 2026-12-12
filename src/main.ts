@@ -131,6 +131,9 @@ function coreShares(dim: 'race' | 'sex' | 'age' | 'edu'): number[] {
   return Array.from(tot, v => v / sum);
 }
 
+const wOf = (id: string) => state.filters.weights[id];
+const weighted = (id: string) => (wOf(id) ?? []).some(w => w !== 1);
+const fmtW = (w: number) => (w === 0 ? '0×' : `${+w.toFixed(2)}×`);
 interface CardSpec { id: string; title: string; group: string; cats: string[]; get: () => boolean[]; set: (v: boolean[]) => void; shares?: number[]; source?: string; modeled?: boolean; isDefault: () => boolean; note?: string }
 
 const cards: CardSpec[] = [];
@@ -175,15 +178,17 @@ function cardEl(c: CardSpec): HTMLElement {
   el.className = 'fcard';
   el.dataset.card = c.id;
   if (['race', 'sex', 'age', 'edu', 'citizenship'].includes(c.id)) el.open = true;
-  el.innerHTML = `<summary><span class="caret">▸</span>${c.title}${c.modeled ? '<span class="badge model">modeled</span>' : ''}<span class="badge act" style="display:none">filtered</span></summary>`;
+  el.innerHTML = `<summary><span class="caret">▸</span>${c.title}${c.modeled ? '<span class="badge model">modeled</span>' : ''}<span class="badge act" style="display:none">filtered</span><span class="badge wtb" style="display:none">weighted</span></summary>`;
   const body = document.createElement('div');
   body.className = 'fbody';
   const quick = document.createElement('div');
   quick.className = 'quick';
-  quick.innerHTML = `<button data-q="all">All</button><button data-q="none">None</button><button data-q="inv">Invert</button>`;
+  quick.innerHTML = `<button data-q="all">All</button><button data-q="none">None</button><button data-q="inv">Invert</button><button data-q="w" class="wbtn" title="Give each group's votes a weight (0× to 3×)">⚖ Vote weights</button>`;
   quick.addEventListener('click', ev => {
     const q = (ev.target as HTMLElement).dataset.q;
     if (!q) return;
+    if (q === 'w') { el.classList.toggle('show-w'); return; }
+    if (q === 'w1') { state.filters.weights[c.id] = c.cats.map(() => 1); syncCard(el, c); schedule(); return; }
     const cur = c.get();
     c.set(cur.map(v => (q === 'all' ? true : q === 'none' ? false : !v)));
     syncCard(el, c);
@@ -201,7 +206,24 @@ function cardEl(c: CardSpec): HTMLElement {
       schedule();
     });
     body.appendChild(lab);
+    const wr = document.createElement('div');
+    wr.className = 'wrow';
+    wr.innerHTML = `<input type="range" min="0" max="3" step="0.25" data-w="${i}" aria-label="Vote weight for ${cat}"><b></b>`;
+    const rng = wr.querySelector('input')!;
+    rng.addEventListener('input', () => {
+      const w = state.filters.weights[c.id].slice();
+      w[i] = +rng.value;
+      state.filters.weights[c.id] = w;
+      wr.querySelector('b')!.textContent = fmtW(w[i]);
+      schedule();
+    });
+    body.appendChild(wr);
   });
+  const wfoot = document.createElement('div');
+  wfoot.className = 'wfoot';
+  wfoot.innerHTML = `Each person's vote counts this many times (1× = one person, one vote; 0× = vote doesn't count). <button data-q="w1">Reset weights</button>`;
+  wfoot.querySelector('button')!.addEventListener('click', () => { state.filters.weights[c.id] = c.cats.map(() => 1); syncCard(el, c); schedule(); });
+  body.appendChild(wfoot);
   if (c.source) {
     const s = document.createElement('div');
     s.className = 'src';
@@ -216,6 +238,14 @@ function cardEl(c: CardSpec): HTMLElement {
 function syncCard(el: HTMLElement, c: CardSpec) {
   const v = c.get();
   el.querySelectorAll<HTMLInputElement>('input[type=checkbox]').forEach(inp => (inp.checked = v[+inp.dataset.i!]));
+  const w = wOf(c.id);
+  el.querySelectorAll<HTMLInputElement>('input[data-w]').forEach(inp => {
+    const k = +inp.dataset.w!;
+    inp.value = String(w[k]);
+    inp.disabled = !v[k];
+    inp.nextElementSibling!.textContent = v[k] ? fmtW(w[k]) : 'excluded';
+  });
+  if (weighted(c.id)) el.classList.add('show-w');
 }
 
 function policyControls(): HTMLElement {
@@ -289,6 +319,9 @@ function refreshFilterBadges() {
     el.classList.toggle('active', active);
     const b = el.querySelector<HTMLElement>('.badge.act');
     if (b) b.style.display = active ? '' : 'none';
+    const wb = el.querySelector<HTMLElement>('.badge.wtb');
+    if (wb) wb.style.display = weighted(c.id) ? '' : 'none';
+    el.classList.toggle('active', active || weighted(c.id));
     syncCard(el, c);
   }
   const idEl = document.querySelector<HTMLElement>('[data-card="voterId"]')!;
@@ -330,6 +363,9 @@ function writeHash() {
   const attrs: any = {};
   for (const [k, v] of Object.entries(f.attrs)) if (JSON.stringify(v) !== JSON.stringify(def.attrs[k])) attrs[k] = (v as boolean[]).map(x => (x ? 1 : 0)).join('');
   if (Object.keys(attrs).length) diff.attrs = attrs;
+  const wts: any = {};
+  for (const [k, v] of Object.entries(f.weights as Record<string, number[]>)) if (v.some(x => x !== 1)) wts[k] = v;
+  if (Object.keys(wts).length) diff.weights = wts;
   const s = Object.keys(diff).length ? '#' + encodeURIComponent(JSON.stringify(diff)) : ' ';
   try { history.replaceState(null, '', s === ' ' ? location.pathname : s); } catch { /* sandboxed viewer */ }
 }
@@ -338,7 +374,8 @@ function readHash() {
   try {
     const d = JSON.parse(decodeURIComponent(location.hash.slice(1)));
     const f = defaultFilters() as any;
-    for (const k of Object.keys(d)) if (k !== 'attrs') f[k] = d[k];
+    for (const k of Object.keys(d)) if (k !== 'attrs' && k !== 'weights') f[k] = d[k];
+    for (const [k, v] of Object.entries(d.weights ?? {})) if (f.weights[k] && Array.isArray(v) && (v as number[]).length === f.weights[k].length) f.weights[k] = (v as number[]).map(x => Math.max(0, Math.min(3, +x || 0)));
     for (const [k, v] of Object.entries(d.attrs ?? {})) if (f.attrs[k]) f.attrs[k] = (v as string).split('').map(c => c === '1');
     state.filters = f;
   } catch { /* ignore */ }
@@ -651,11 +688,13 @@ function profileHtml(set: GeoSet, gs: number[], key: string) {
   return html + `<div class="comp-legend"><span><i style="background:#c7ccd6"></i>United States</span><span><i style="background:#2a9d8f"></i>This place</span></div></div></details>`;
 }
 
+function weightsActive() { return Object.values(state.filters.weights).some(v => v.some(x => x !== 1)); }
+
 function statBlock(rs: ContestResult[], actualVotes: number) {
   const elig = d3.sum(rs, r => r.elig), adults = d3.sum(rs, r => r.adults), votes = d3.sum(rs, r => r.total);
   return `<div class="stat-grid">
     <div class="stat"><div class="v">${fmtM(elig)}</div><div class="l">people allowed to vote (${pct(elig / Math.max(adults, 1), 0)} of adults)</div></div>
-    <div class="stat"><div class="v">${fmtM(votes)}</div><div class="l">simulated votes cast (actual ${fmtM(actualVotes)}, two-party)</div></div>
+    <div class="stat"><div class="v">${fmtM(votes)}</div><div class="l">${weightsActive() ? 'weighted votes' : 'simulated votes cast'} (actual ${fmtM(actualVotes)}, two-party)</div></div>
   </div>`;
 }
 
