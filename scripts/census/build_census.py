@@ -561,13 +561,17 @@ def cvap_params(ds, keep, cells_all, cit):
             def cs():
                 return 1 / (1 + np.exp(-(L0[:, :, None, None] + g[:, :, None, None] + al[None, None, :, None] + be[None, None, None, :])))
             C = Xa * cs(); cur = C.sum((0, 1, 3)) @ Mg
+            # bounded steps; zero/near-zero published cells (sampling noise in small places) are skipped
             for k in range(5):
                 tk = Mg[k] @ ta; ck = Mg[k] @ cur
-                if tk > 0 and ck > 0: al[k] += 0.5 * np.log(tk / ck)
+                if tk > 0 and ck > 0: al[k] += 0.5 * np.log(np.clip(tk / ck, 0.7, 1.4))
             C = Xa * cs(); cur = C.sum((0, 1, 2))
-            be += 0.7 * np.log(np.maximum(te, 1e-9) / np.maximum(cur, 1e-9))
+            ok = (te > 0) & (cur > 0)
+            be[ok] += 0.7 * np.log(np.clip(te[ok] / cur[ok], 0.7, 1.4))
             C = Xa * cs(); cur = C.sum((2, 3))
-            g += 0.7 * np.log(np.maximum(Trs, 1e-9) / np.maximum(cur, 1e-9)) * (Trs > 0)
+            ok = (Trs > 0) & (cur > 0)
+            g[ok] += 0.7 * np.log(np.clip(Trs[ok] / cur[ok], 0.7, 1.4))
+            al = np.clip(al, -2.5, 2.5); be = np.clip(be, -2.5, 2.5); g = np.clip(g, -2.5, 2.5)
         out[j, :12] = g.reshape(-1); out[j, 13:18] = al; out[j, 18:] = be
     return out
 

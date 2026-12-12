@@ -609,6 +609,48 @@ function composition(contests: ContestResult[]) {
   return html + '</div>';
 }
 
+// ------------------------------------------------------------------------------- Census profile of a place
+const profileCache = new Map<string, number[][]>();
+function profileOf(set: GeoSet, gs: number[], key: string): number[][] {
+  const hit = profileCache.get(key);
+  if (hit) return hit;
+  const f = defaultFilters();
+  const defs = ATTRS.filter(d => d.key !== 'voterId');
+  const out = defs.map(d => new Array(d.cats.length).fill(0));
+  const sh = new Float64Array(16);
+  for (const g of gs) {
+    const cells = set.cells(g), fips = set.meta.ids[g].slice(0, 2);
+    const metas = defs.map(d => set.meta.attrs.find(m => m.key === d.key));
+    for (let r = 0; r < NR; r++) for (let x = 0; x < NS; x++) for (let a = 1; a < NA; a++) for (let e = 0; e < NE; e++) {
+      const n = cells[cellIndex(r, x, a, e)];
+      if (n <= 0) continue;
+      defs.forEach((d, j) => {
+        if (!catShares(d, metas[j], set, g, r, x, a, e, ctx, f, fips, sh)) return;
+        for (let k = 0; k < d.cats.length; k++) out[j][k] += n * sh[k];
+      });
+    }
+  }
+  const norm = out.map(v => { const t = v.reduce((p, q) => p + q, 0); return v.map(q => q / Math.max(t, 1e-9)); });
+  profileCache.set(key, norm);
+  return norm;
+}
+
+function profileHtml(set: GeoSet, gs: number[], key: string) {
+  const loc = profileOf(set, gs, key);
+  const nat = profileOf(sets.states, d3.range(sets.states.count), 'nation');
+  const defs = ATTRS.filter(d => d.key !== 'voterId');
+  let html = `<details class="fcard" style="margin-top:14px"><summary><span class="caret">▸</span>Census profile (adults 18+)<span class="badge">vs U.S.</span></summary><div class="fbody comp">`;
+  defs.forEach((d, j) => {
+    html += `<h4>${d.label}${d.modeled ? ' <span class="badge model" style="font-size:10px">modeled</span>' : ''}</h4>`;
+    const max = Math.max(...loc[j], ...nat[j], 0.01);
+    d.cats.forEach((c, k) => {
+      if (loc[j][k] < 0.0005 && nat[j][k] < 0.0005) return;
+      html += `<div class="comp-row"><span title="${c}">${c.length > 15 ? c.slice(0, 14) + '…' : c}</span><div class="bars"><div class="b1" style="width:${(100 * nat[j][k]) / max}%"></div><div class="b2" style="width:${(100 * loc[j][k]) / max}%;background:#2a9d8f"></div></div><span class="lean" style="color:var(--ink-2)">${pct(loc[j][k])}</span></div>`;
+    });
+  });
+  return html + `<div class="comp-legend"><span><i style="background:#c7ccd6"></i>United States</span><span><i style="background:#2a9d8f"></i>This place</span></div></div></details>`;
+}
+
 function statBlock(rs: ContestResult[], actualVotes: number) {
   const elig = d3.sum(rs, r => r.elig), adults = d3.sum(rs, r => r.adults), votes = d3.sum(rs, r => r.total);
   return `<div class="stat-grid">
@@ -631,7 +673,7 @@ function renderDetail() {
         <div class="bar"><div class="bd" style="width:${(100 * t.pvD) / (t.pvD + t.pvR)}%"></div><div class="br" style="width:${(100 * t.pvR) / (t.pvD + t.pvR)}%"></div><div class="mid"></div></div>
         <div class="t"><span>Electoral votes: <b class="d">${t.D}</b> – <b class="r">${t.R}</b></span><span>Actual 226–312</span></div></div>
       <div class="note">Click any state, district or county on the map for its own breakdown. Two-party simulation: third-party votes are left out.</div>
-      <h3 style="font-size:14px;margin:12px 0 0">Who votes in this scenario?</h3>${composition(pres)}`;
+      <h3 style="font-size:14px;margin:12px 0 0">Who votes in this scenario?</h3>${composition(pres)}${profileHtml(sets.states, d3.range(sets.states.count), 'nation')}`;
     return;
   }
   if (s.kind === 'state') {
@@ -651,7 +693,7 @@ function renderDetail() {
         <div class="names"><span class="d">D ${hD}</span><span class="r">R ${hR}</span></div>
         <div class="t"><span>Actual D ${hAD} – R ${house.length - hAD}</span><a href="#" id="see-house">see districts →</a></div></div>
       ${STRICT_PHOTO_ID_STATES.has(fips) ? `<div class="note">${ab} already requires strict photo ID, so its real results already reflect that.</div>` : ''}
-      <h3 style="font-size:14px;margin:12px 0 0">Who votes here (presidential electorate)?</h3>${composition(pres)}`;
+      <h3 style="font-size:14px;margin:12px 0 0">Who votes here (presidential electorate)?</h3>${composition(pres)}${profileHtml(sets.states, [sets.states.index.get(fips)!], 's' + fips)}`;
     el.querySelector('#see-house')?.addEventListener('click', e => { e.preventDefault(); setView('house'); zoomTo(fips, null); });
     return;
   }
@@ -662,13 +704,13 @@ function renderDetail() {
       ${statBlock(h, d3.sum(h, r => r.c.actualTotal))}
       ${list.map(raceCard).join('')}
       <a href="#" id="to-state">← ${sets.states.meta.names[sets.states.index.get(s.id.slice(0, 2))!]}</a>
-      <h3 style="font-size:14px;margin:12px 0 0">Who votes here (House electorate)?</h3>${composition(h)}`;
+      <h3 style="font-size:14px;margin:12px 0 0">Who votes here (House electorate)?</h3>${composition(h)}${profileHtml(sets.cds, [sets.cds.index.get(s.id)!], 'c' + s.id)}`;
     el.querySelector('#to-state')?.addEventListener('click', e => { e.preventDefault(); select({ kind: 'state', fips: s.id.slice(0, 2) }); });
     return;
   }
   const r = get('presCounty-' + s.id);
   el.innerHTML = `<div class="kicker">County</div><h2>${nameFor('counties', s.id)}</h2>
-    ${r ? statBlock([r], r.c.actualTotal) + raceCard(r) + `<h3 style="font-size:14px;margin:12px 0 0">Who votes here?</h3>${composition([r])}` : `<p>${countiesReady ? 'No 2024 presidential results are reported for this area (Alaska reports by state house district, not borough).' : 'County data loading…'}</p>`}
+    ${r ? statBlock([r], r.c.actualTotal) + raceCard(r) + `<h3 style="font-size:14px;margin:12px 0 0">Who votes here?</h3>${composition([r])}${profileHtml(sets.counties, [sets.counties.index.get(s.id)!], 'k' + s.id)}` : `<p>${countiesReady ? 'No 2024 presidential results are reported for this area (Alaska reports by state house district, not borough).' : 'County data loading…'}</p>`}
     <a href="#" id="to-state">← ${sets.states.meta.names[sets.states.index.get(s.id.slice(0, 2))!]}</a>`;
   el.querySelector('#to-state')?.addEventListener('click', e => { e.preventDefault(); select({ kind: 'state', fips: s.id.slice(0, 2) }); });
 }
