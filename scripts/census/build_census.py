@@ -535,6 +535,43 @@ def build_attributes(ds, R):
     return A
 
 
+def cvap_params(ds, keep, cells_all, cit):
+    """Citizenship varies by age and education, not just race x sex. Fit per-geography log-odds
+    offsets alpha[age band] and beta[education] (and gamma[race,sex]) so that adult citizens match
+    the published CVAP tables B29001 (by age) and B29002 (by education) while preserving the
+    race x sex citizen totals of B05003. Returns [G, 12 + 6 + 5]: gamma, alpha, beta."""
+    _, A = ds.table("b29001"); _, E = ds.table("b29002")
+    out = np.zeros((len(keep), 23))
+    for j, i in enumerate(keep):
+        X = cells_all[j]  # race, sex, age6, edu5
+        c0 = cit[i][:, :, 1, 0] + cit[i][:, :, 1, 1]  # race x sex adult citizen share
+        L0 = np.log(np.clip(c0, 1e-4, 1 - 1e-4) / (1 - np.clip(c0, 1e-4, 1 - 1e-4)))
+        Trs = (X[:, :, 1:, :].sum((2, 3)) * c0)
+        ta = np.array([A[k][i] for k in ("002", "003", "004", "005")])
+        te = np.array([E["002"][i] + E["003"][i], E["004"][i], E["005"][i] + E["006"][i], E["007"][i], E["008"][i]])
+        if not (np.all(np.isfinite(ta)) and np.all(np.isfinite(te))) or ta.sum() <= 0:
+            continue
+        tot = Trs.sum()
+        ta = ta / ta.sum() * tot; te = te / te.sum() * tot
+        g = np.zeros((6, 2)); al = np.zeros(5); be = np.zeros(5)
+        # our adult bands 18-24, 25-34, 35-44, 45-64, 65+ -> B29001 groups 18-29, 30-44, 45-64, 65+
+        Mg = np.array([[1, 0, 0, 0], [0.5, 0.5, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]])
+        Xa = X[:, :, 1:, :]
+        for it in range(80):
+            def cs():
+                return 1 / (1 + np.exp(-(L0[:, :, None, None] + g[:, :, None, None] + al[None, None, :, None] + be[None, None, None, :])))
+            C = Xa * cs(); cur = C.sum((0, 1, 3)) @ Mg
+            for k in range(5):
+                tk = Mg[k] @ ta; ck = Mg[k] @ cur
+                if tk > 0 and ck > 0: al[k] += 0.5 * np.log(tk / ck)
+            C = Xa * cs(); cur = C.sum((0, 1, 2))
+            be += 0.7 * np.log(np.maximum(te, 1e-9) / np.maximum(cur, 1e-9))
+            C = Xa * cs(); cur = C.sum((2, 3))
+            g += 0.7 * np.log(np.maximum(Trs, 1e-9) / np.maximum(cur, 1e-9)) * (Trs > 0)
+        out[j, :12] = g.reshape(-1); out[j, 13:18] = al; out[j, 18:] = be
+    return out
+
+
 ATTR_ORDER = ["income", "homeowner", "poverty", "occupation", "veteran", "marital", "disability", "insurance",
               "internet", "mobility", "language", "field", "hispOrigin", "asianOrigin"]
 ATTR_COND = {"income": "a", "homeowner": "a", "poverty": "sa", "occupation": "sa", "veteran": "sa", "marital": "sa",
@@ -564,9 +601,10 @@ def build(ds, name, geo_filter, names, er_fallback=None):
     for j, i in enumerate(keep):
         X = ipf_cells(R[i], EA[i], ER[i])
         cells[j] = X.reshape(-1)
-    parts = [cells, cit[keep].reshape(G, -1).astype(np.float32)]
-    layout = {"cells": [0, NCELL], "cit": [NCELL, NR * NS * 2 * 3]}
-    off = NCELL + NR * NS * 2 * 3
+    cp = cvap_params(ds, keep, cells.reshape(G, NR, NS, NA, NE), cit)
+    parts = [cells, cit[keep].reshape(G, -1).astype(np.float32), cp.astype(np.float32)]
+    layout = {"cells": [0, NCELL], "cit": [NCELL, NR * NS * 2 * 3], "citAdj": [NCELL + 72, 23]}
+    off = NCELL + NR * NS * 2 * 3 + 23
     attrs = []
     for k in ATTR_ORDER:
         arr = A[k][keep].astype(np.float32)
