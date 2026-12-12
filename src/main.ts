@@ -462,7 +462,20 @@ function tally(office: 'president' | 'senate' | 'house' | 'governor'): Tally {
   return t;
 }
 
+let realElig = NaN;
+function renderEligibility() {
+  const rs = [...state.results.values()].filter(r => r.c.office === 'president' && r.c.geo === 'states');
+  const elig = d3.sum(rs, r => r.elig), adults = d3.sum(rs, r => r.adults), votes = d3.sum(rs, r => r.total), actual = d3.sum(rs, r => r.c.actualTotal);
+  const share = elig / Math.max(adults, 1);
+  if (!isFinite(realElig)) realElig = share;
+  const diff = (share - realElig) * 100;
+  $('elig').innerHTML = `<div class="elig-num"><b>${pct(share, 0)}</b><span>of U.S. adults are allowed to vote</span></div>
+    <div class="elig-bar" role="img" aria-label="${pct(share, 0)} of adults may vote; today ${pct(realElig, 0)}"><div class="fill" style="width:${100 * Math.min(1, share)}%"></div><div class="today" style="left:${100 * realElig}%"><span>today ${pct(realElig, 0)}</span></div></div>
+    <div class="elig-facts"><span><b>${fmtM(elig)}</b> eligible of ${fmtM(adults)} adults</span><span>${Math.abs(diff) < 0.5 ? 'same as today' : `<b>${diff > 0 ? '+' : '−'}${Math.abs(diff).toFixed(0)} pts</b> vs today`}</span><span><b>${fmtM(votes)}</b> ${weightsActive() ? 'weighted votes' : 'votes cast'} (real ${fmtM(actual)})</span>${info('Eligible = U.S. residents 18+ (16+ if you lower the voting age) who pass every filter. Today’s rules: adult citizens. Votes cast use each group’s real turnout rate in its own state (or 100% if you turn that on), two-party only. Felony disenfranchisement and registration rules are not modeled.')}</div>`;
+}
+
 function renderScoreboard() {
+  renderEligibility();
   const el = $('scoreboard');
   const specs: [View, string, 'president' | 'senate' | 'house' | 'governor', number, string][] = [
     ['president', 'President', 'president', 270, 'electoral votes'],
@@ -563,9 +576,30 @@ function zoomTo(fips: string, sub: any) {
   svg.transition().duration(650).call(zoom.transform, t);
 }
 
-const colorMargin = (dShare: number) => (isFinite(dShare) ? d3.interpolateRdBu(0.5 + Math.max(-0.5, Math.min(0.5, (dShare - 0.5) * 1.6))) : '#d7d9de');
-const colorShift = (s: number) => (isFinite(s) ? d3.interpolatePuOr(0.5 - Math.max(-0.5, Math.min(0.5, s * 2.2))) : '#d7d9de');
-const colorElig = d3.scaleSequential(d3.interpolateViridis).domain([0, 1]);
+// Stepped, election-night style buckets (two-party margin in points).
+const D_STEPS = ['#c6d7f0', '#8fb0e3', '#4a7dcc', '#1f4e9c', '#0f2f66'];
+const R_STEPS = ['#f5c9c4', '#eb948a', '#d9534a', '#ad2620', '#6e1410'];
+const M_CUTS = [3, 8, 15, 25]; // tilt < 3 < lean < 8 < likely < 15 < solid < 25 < safe
+const M_LABELS = ['<3', '3–8', '8–15', '15–25', '25+'];
+const bucket = (x: number, cuts: number[]) => { let k = 0; while (k < cuts.length && x >= cuts[k]) k++; return k; };
+const NO_DATA = '#e6e6e6';
+const colorMargin = (dShare: number) => {
+  if (!isFinite(dShare)) return NO_DATA;
+  const m = (dShare - 0.5) * 200;
+  return (m >= 0 ? D_STEPS : R_STEPS)[bucket(Math.abs(m), M_CUTS)];
+};
+const S_CUTS = [1, 3, 6, 12];
+const S_LABELS = ['<1', '1–3', '3–6', '6–12', '12+'];
+const colorShift = (s: number) => {
+  if (!isFinite(s)) return NO_DATA;
+  const m = s * 200, k = bucket(Math.abs(m), S_CUTS);
+  return k === 0 ? '#f1efe9' : (m >= 0 ? D_STEPS : R_STEPS)[k - 1];
+};
+const E_CUTS = [0.4, 0.6, 0.75, 0.85, 0.95];
+const E_STEPS = ['#fff1d6', '#f7d28c', '#e2a742', '#b97818', '#7d4c08', '#3f2503'];
+const E_LABELS = ['<40%', '40–60', '60–75', '75–85', '85–95', '95%+'];
+const colorElig = (v: number) => (isFinite(v) ? E_STEPS[bucket(v, E_CUTS)] : NO_DATA);
+const SPLIT = '#8a6fb0';
 
 function resultsFor(layer: string, id: string): ContestResult[] {
   const out: ContestResult[] = [];
@@ -591,11 +625,11 @@ function fillFor(layer: string, id: string): string {
   if (state.colorMode === 'shift') return colorShift(d3.mean(rs, r => r.dShare - r.actualShare) ?? NaN);
   if (state.view === 'senate' && rs.length === 2) {
     const d = rs.filter(r => r.winner === 'D').length;
-    if (d === 1) return '#9b79c9';
+    if (d === 1) return SPLIT;
     return colorMargin(d3.mean(rs, r => r.dShare)!);
   }
   const r = rs[0];
-  if (r.c.fixed) return r.winner === 'D' ? '#5b86d6' : '#de6b65';
+  if (r.c.fixed && state.colorMode === 'margin') return r.winner === 'D' ? D_STEPS[2] : R_STEPS[2];
   return colorMargin(r.dShare);
 }
 
@@ -615,12 +649,13 @@ function isSelected(layer: string, id: string) {
 
 function renderLegend() {
   const el = $('legend');
+  const sw = (c: string, l: string) => `<span class="sw"><i style="background:${c}"></i>${l}</span>`;
   if (state.colorMode === 'eligible') {
-    el.innerHTML = `Share of adults allowed to vote: <span style="display:inline-block;width:120px;height:9px;background:linear-gradient(90deg,${[0, .25, .5, .75, 1].map(v => colorElig(v)).join(',')});vertical-align:middle;border-radius:3px"></span> 0% → 100%`;
+    el.innerHTML = `<b>Share of adults allowed to vote</b>${E_STEPS.map((c, k) => sw(c, E_LABELS[k])).join('')}`;
   } else if (state.colorMode === 'shift') {
-    el.innerHTML = `Shift vs actual: <span style="color:#7a4a00">◀ toward R</span> <span style="display:inline-block;width:120px;height:9px;background:linear-gradient(90deg,${[-.2, -.1, 0, .1, .2].map(v => colorShift(v)).join(',')});vertical-align:middle;border-radius:3px"></span> <span style="color:#4a2a7a">toward D ▶</span>`;
+    el.innerHTML = `<b>Shift vs. real result, pts</b>${R_STEPS.slice(0, 4).reverse().map((c, k) => sw(c, 'R ' + S_LABELS[4 - k])).join('')}${sw('#f1efe9', S_LABELS[0])}${D_STEPS.slice(0, 4).map((c, k) => sw(c, 'D ' + S_LABELS[k + 1])).join('')}`;
   } else {
-    el.innerHTML = `Simulated margin: R+30 <span style="display:inline-block;width:140px;height:9px;background:linear-gradient(90deg,${[0.2, 0.35, 0.5, 0.65, 0.8].map(colorMargin).join(',')});vertical-align:middle;border-radius:3px"></span> D+30${state.view === 'senate' ? ' · <span style="color:#9b79c9">■</span> split delegation' : ''} · muted = winner fixed (uncontested)`;
+    el.innerHTML = `<b>Winning margin, pts</b>${R_STEPS.slice().reverse().map((c, k) => sw(c, 'R ' + M_LABELS[4 - k])).join('')}${D_STEPS.map((c, k) => sw(c, 'D ' + M_LABELS[k])).join('')}${state.view === 'senate' ? sw(SPLIT, 'Split') : ''}`;
   }
 }
 
@@ -761,7 +796,7 @@ function weightsActive() { return Object.values(state.filters.weights).some(v =>
 function statBlock(rs: ContestResult[], actualVotes: number) {
   const elig = d3.sum(rs, r => r.elig), adults = d3.sum(rs, r => r.adults), votes = d3.sum(rs, r => r.total);
   return `<div class="stat-grid">
-    <div class="stat"><div class="v">${fmtM(elig)}</div><div class="l">people allowed to vote (${pct(elig / Math.max(adults, 1), 0)} of adults)</div></div>
+    <div class="stat"><div class="v">${pct(elig / Math.max(adults, 1), 0)}</div><div class="l">of adults here may vote (${fmtM(elig)} people)</div></div>
     <div class="stat"><div class="v">${fmtM(votes)}</div><div class="l">${weightsActive() ? 'weighted votes' : 'simulated votes cast'} (actual ${fmtM(actualVotes)}, two-party)</div></div>
   </div>`;
 }

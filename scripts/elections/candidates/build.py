@@ -89,7 +89,7 @@ def section(htm, start_ids, end_ids):
 NOT_PERSON = re.compile(r"(congressional district|at-large|United States|Party|election|Caucus|Coalition|Committee|"
                         r"^\d|Congress$|House of Representatives|Senate|Legislature|Americans$|Nation$|^Cherokee|"
                         r"Council|County|Partisan Voting Index|Attorney General|Administrator|Governor|Mayor|Secretary|"
-                        r"Lieutenant|Speaker|President of)")
+                        r"Lieutenant|Speaker|President of|^List of|^Independent|^Democratic|^Republican|^Libertarian)")
 
 
 def person_links(fragment):
@@ -303,7 +303,12 @@ def offices(box):
 STATE_RX = "|".join(re.escape(s) for s in STATE_NAMES)
 
 
+def strip_ordinal(h):
+    return re.sub(r"^\d+(st|nd|rd|th)\s+", "", h.strip())
+
+
 def classify_office(h):
+    h = strip_ordinal(h)
     if re.search(r"^(President|Vice President) of the United States", h):
         return "Federal executive"
     if re.search(r"(U\.S\. House|United States House|U\.S\. Representative|United States Representative|"
@@ -335,7 +340,8 @@ def classify_office(h):
                  r"School Board|Board of Education|Sheriff|District Attorney|Selectboard|Select Board|Township|Borough|"
                  r"Parish|Commissioner of .* County|Prosecuting Attorney|Prosecutor|City Attorney|Village|Municipal|"
                  r"Clerk|Assessor|Recorder|Metro Council|Metropolitan Council|City Commission|Town Council|Board of Aldermen|"
-                 r"County Executive|Judge of)", h):
+                 r"County Executive|Judge of|Board of Directors|Board of Trustees|Water District|Utility District|"
+                 r"Community College|Transit|Port of|Police Jury|Selectman|Freeholder|Town Meeting)", h):
         return "Local"
     return None
 
@@ -374,9 +380,9 @@ def gender_from_text(txt):
     t = " " + re.sub(r"[^A-Za-z]+", " ", txt).lower() + " "
     she = len(re.findall(r" (she|her|hers|herself) ", t))
     he = len(re.findall(r" (he|him|his|himself) ", t))
-    if she >= 5 and she > 3 * he:
+    if (she >= 5 and she > 2 * he) or (she >= 2 and he == 0):
         return "F", she, he
-    if he >= 5 and he > 3 * she:
+    if (he >= 5 and he > 2 * she) or (he >= 2 and she == 0):
         return "M", she, he
     return None, she, he
 
@@ -425,6 +431,21 @@ def race_from_cats(cats):
     return found
 
 
+def page_is_about_state(htm, st):
+    """The linked article is accepted only if the race's state appears in its
+    categories, infobox, or lead paragraphs (hatnotes removed)."""
+    if any(st in c for c in categories(htm)):
+        return True
+    box = infobox(htm)
+    if box and st in text_of(box):
+        return True
+    m = re.search(r'<div id="mw-content-text".*', htm, flags=re.S)
+    body = m.group(0) if m else htm
+    body = re.sub(r'<div[^>]*class="[^"]*hatnote[^"]*".*?</div>', " ", body, flags=re.S)
+    lead = re.split(r"<h2", body, maxsplit=1)[0]
+    return st in text_of(lead)
+
+
 # ---------------------------------------------------------------- main
 
 
@@ -449,6 +470,7 @@ def main():
         note = []
         end_how = None
         htm = wiki_html(r["wiki"]) if r.get("wiki") else None
+        leg = legs.get(r.get("bioguide")) if r.get("bioguide") else None
         titles = set()
         if r.get("wiki"):
             titles.add(r["wiki"])
@@ -459,11 +481,9 @@ def main():
             if ct:
                 titles.add(ct)
             # sanity: article should mention the state (or be the president/VP)
-            txt = article_text(htm)
-            if c["office"] != "president" and STATES[c["state"]][0] not in txt:
-                note.append("wiki page does not mention state; dropped")
+            if c["office"] != "president" and not leg and not page_is_about_state(htm, STATES[c["state"]][0]):
+                note.append("wiki page not tied to the race state (possible namesake); dropped")
                 htm = None
-        leg = legs.get(r.get("bioguide")) if r.get("bioguide") else None
         if leg and leg["id"].get("wikipedia"):
             titles.add(leg["id"]["wikipedia"])
         cats = categories(htm) if htm else []
@@ -537,12 +557,11 @@ def main():
             if box:
                 inc = False
                 for h, s, e in offices(box):
-                    if h == f"Governor of {STATES[c['state']][0]}" and s < eday and (e is None or e >= eday):
+                    if strip_ordinal(h) == f"Governor of {STATES[c['state']][0]}" and s < eday and (e is None or e >= eday):
                         inc = True
             if inc is None:
-                inc = GOV_INC.get((c["state"], c["year"]))
-                if inc is not None:
-                    src.append("race page")
+                # every sitting governor has a Wikipedia article, so a candidate without one is not the incumbent
+                inc = False
         rec["incumbent"] = inc
 
         # ---- prior office
@@ -565,6 +584,9 @@ def main():
                 note.append("priorOffice from categories (undated)")
         if best is None and htm:
             best = "None"
+        if c["office"] == "president" and c["name"] == "Donald Trump":
+            best = None  # only prior office is the presidency itself, which has no category in the schema
+            note.append("priorOffice null: former President (no schema category)")
         rec["priorOffice"] = best
 
         # ---- veteran
@@ -609,9 +631,9 @@ def main():
                     rec["trumpEndorsed"] = True
                     end_how = "list" if in_list else "box"
                 elif c["office"] == "house":
-                    # the WP list is not exhaustive for 2024 House: only a race-page box without Trump counts as False
-                    rec["trumpEndorsed"] = False if in_box is False else None
-                    end_how = "box" if in_box is False else None
+                    # the WP list is not exhaustive for 2024 House and race-page boxes are
+                    # incomplete, so absence is not evidence: leave unknown
+                    rec["trumpEndorsed"] = None
                 else:
                     rec["trumpEndorsed"] = False
                     end_how = "list"
@@ -642,8 +664,6 @@ def main():
         json.dump(audit, f, indent=1, ensure_ascii=False)
     print("wrote", len(out))
 
-
-GOV_INC = {}
 
 if __name__ == "__main__":
     main()

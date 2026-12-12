@@ -68,7 +68,7 @@ def fname(title):
     return title.replace(" ", "_").replace("/", "_") + ".html"
 
 
-def fetch_wiki(title, force=False, pause=1.0):
+def fetch_wiki(title, force=False, pause=3.0):
     os.makedirs(WIKI_DIR, exist_ok=True)
     path = os.path.join(WIKI_DIR, fname(title))
     if os.path.exists(path) and os.path.getsize(path) > 1000 and not force:
@@ -87,7 +87,7 @@ def fetch_wiki(title, force=False, pause=1.0):
             open(path + ".404", "w").close()
             break
         print(f"  {title}: HTTP {code}, retry", file=sys.stderr)
-        time.sleep(10 * (attempt + 1))
+        time.sleep(30 * (attempt + 1))
     if os.path.exists(path):
         os.remove(path)
     return None
