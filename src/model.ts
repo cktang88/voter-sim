@@ -6,6 +6,13 @@ import { jointCorrection, NM } from './joint';
 import type { Pums, JointCorr, Xwalk } from './joint';
 import { geoAdjust } from './joint';
 import PARTIALS from './partials.json';
+import RAKE from './rake_adj.json';
+/**
+ * Post-calibration raking offsets (scripts/model/rake_national.ts): the base model is fitted on the national pool,
+ * but every state is then calibrated to its real result, which moves national group margins. These offsets are
+ * solved so that, after calibration, national group turnout and vote shares match the targets.
+ */
+export const RAKE_ADJ: typeof RAKE = JSON.parse(JSON.stringify(RAKE));
 import CES_BASE from '../data/research/ces_base_model.json';
 import IQ_TOP from '../data/research/iq_top100_params.json';
 import { STATE_ABBR as STATE_ABBR_M } from './data';
@@ -263,7 +270,7 @@ export function fitBaseModel(states: GeoSet): BaseModel {
   // 16-17 year-olds: no turnout history; use 18-24 minus a little (first-time voter effect)
   tc.age[0] = tc.age[1] - 0.25;
   turnAgeCoef = tc.age.slice();
-  computeTurn();
+  for (let i = 0; i < NCELL; i++) { const d = dims(i); turn[i] = sigmoid(logit(Math.min(Math.max(turn[i], 1e-9), 1 - 1e-9)) + RAKE_ADJ.turn.race[d.r] + RAKE_ADJ.turn.sex[d.s] + RAKE_ADJ.turn.age[d.a] + RAKE_ADJ.turn.edu[d.e]); }
   const pc = { race: new Array(NR).fill(0), sex: [0, 0], age: new Array(NA).fill(0), whiteEdu: new Array(NE).fill(0) };
   const pref = new Float64Array(NCELL);
   const computePref = () => { for (let i = 0; i < NCELL; i++) { const d = dims(i); pref[i] = cesP[i] + pc.race[d.r] + pc.sex[d.s] + pc.age[d.a] + (d.r === 0 ? pc.whiteEdu[d.e] : 0); } };
@@ -279,7 +286,21 @@ export function fitBaseModel(states: GeoSet): BaseModel {
   }
   pc.age[0] = pc.age[1] + 0.05; // 16-17: like 18-24 (CES has no 16-17 year-olds; ces() uses the 18-24 row)
   computePref();
-  return { turnLogit: Float64Array.from(turn, p => logit(Math.min(Math.max(p, 1e-6), 1 - 1e-6))), prefLogit: pref, coefs: { ...tc, ...pc } as any };
+  for (let i = 0; i < NCELL; i++) { const d = dims(i); pref[i] += RAKE_ADJ.pref.race[d.r] + RAKE_ADJ.pref.sex[d.s] + RAKE_ADJ.pref.age[d.a] + (d.r === 0 ? RAKE_ADJ.pref.whiteEdu[d.e] : 0); }
+  // 16-17 year-olds are still in school, so their "less than high school" cell says nothing about them:
+  // give them the education-averaged 18-24 turnout and preference of their race and sex, plus the age offsets
+  const tLog = Float64Array.from(turn, p => logit(Math.min(Math.max(p, 1e-6), 1 - 1e-6)));
+  for (let r = 0; r < NR; r++) for (let s = 0; s < NS; s++) {
+    let w = 0, tt = 0, pp = 0;
+    for (let e = 0; e < NE; e++) { const j = cellIndex(r, s, 1, e), v = pool[j]; w += v; tt += v * tLog[j]; pp += v * turn[j] * pref[j]; }
+    let wt = 0; for (let e = 0; e < NE; e++) { const j = cellIndex(r, s, 1, e); wt += pool[j] * turn[j]; }
+    for (let e = 0; e < NE; e++) {
+      const i = cellIndex(r, s, 0, e);
+      tLog[i] = (w > 0 ? tt / w : tLog[i]) + (tc.age[0] - tc.age[1]);
+      pref[i] = (wt > 0 ? pp / wt : pref[i]) + (pc.age[0] - pc.age[1]);
+    }
+  }
+  return { turnLogit: tLog, prefLogit: pref, coefs: { ...tc, ...pc } as any };
 }
 
 // ------------------------------------------------------------------------------------------
