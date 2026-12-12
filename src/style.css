@@ -253,3 +253,5 @@ table.tbl tr.click:hover { background: var(--hi-soft); }
 .glist em { font-style: normal; font-weight: 500; color: var(--ink-3); }
 .race-card .bios { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--ink-3); margin-top: 2px; }
 .race-card .bios span:last-child { text-align: right; }
+
+.score .band { font-size: 13px; color: var(--ink-2); margin: -2px 0 4px; display: flex; align-items: center; gap: 4px; }

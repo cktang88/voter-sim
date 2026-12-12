@@ -47,6 +47,8 @@ summary('65+ only', { ...F(), age: [false, false, false, false, false, true] });
 summary('100% turnout', { ...F(), fullTurnout: true });
 const ff = F(); ff.attrs.citizenship = [true, true, true, false, false]; summary('Green-card holders can vote', ff);
 const fa = F(); fa.attrs.citizenship = [true, true, true, true, true]; summary('All non-citizens can vote', fa);
+summary('All non-citizens vote, R-leaning bound', { ...fa, noncitSens: -1 });
+summary('All non-citizens vote, D-leaning bound', { ...fa, noncitSens: 1 });
 summary('Strict photo ID', { ...F(), idPolicy: 'photo' });
 summary('SAVE Act (DPOC)', { ...F(), idPolicy: 'dpoc' });
 summary('Passport only', { ...F(), idPolicy: 'passport' });
@@ -80,9 +82,9 @@ const fv3 = F(); fv3.weights.veteran = [3, 1]; summary("Veterans' votes count 3x
   ];
   for (const [name, mod] of scen) {
     const f = F(); mod(f);
-    ctx.pums = undefined; ctx.jointCache = undefined;
+    ctx.pums = undefined; ctx.jointCache = undefined; ctx.jointLRU = undefined;
     summary('INDEPENDENT: ' + name, f);
-    ctx.pums = pums; ctx.jointCache = undefined;
+    ctx.pums = pums; ctx.jointCache = undefined; ctx.jointLRU = undefined;
     summary('JOINT: ' + name, f);
   }
 }

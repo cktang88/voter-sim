@@ -66,6 +66,8 @@ const state = {
   sel: { kind: 'nation' } as Sel,
   results: new Map<string, ContestResult>(),
   factorCache: new Map<string, CellFactors>(),
+  /** D seats / electoral votes under the low and high non-citizen assumptions, when non-citizens may vote */
+  bands: null as Record<string, [number, number]> | null,
 };
 
 let sets: Record<GeoKind, GeoSet>;
@@ -127,11 +129,28 @@ function schedule() {
   timer = window.setTimeout(run, 60);
 }
 
+let bandTimer: number | undefined;
+/** Re-run with non-citizens leaning 0.3 logit more R / more D and voting more, to show how much rests on those assumptions. */
+function runBands() {
+  const out: Record<string, [number, number]> = {};
+  for (const sens of [-1, 1] as const) {
+    const rs = simulate(engine, { ...state.filters, noncitSens: sens }, ['states', 'cds']);
+    const t: Record<string, number> = { president: 0, senate: 0, house: 0, governor: 0 };
+    for (const r of rs.values()) if (r.winner === 'D' && r.c.office in t) t[r.c.office] += r.c.office === 'president' ? r.c.ev! : 1;
+    for (const [k, v] of Object.entries(t)) out[k] = out[k] ? [Math.min(out[k][0], v), Math.max(out[k][1], v)] : [v, v];
+  }
+  state.bands = out;
+  renderScoreboard();
+}
+
 function run() {
   const geos: GeoKind[] = ['states', 'cds'];
   if (countiesReady && (state.view === 'presCounty' || state.sel.kind === 'county')) geos.push('counties');
   state.factorCache = new Map();
   state.results = simulate(engine, state.filters, geos, state.factorCache);
+  state.bands = null;
+  window.clearTimeout(bandTimer);
+  if (state.filters.attrs.citizenship.slice(2).some(Boolean)) bandTimer = window.setTimeout(runBands, 250);
   writeHash();
   renderScoreboard();
   colorMap();
@@ -467,14 +486,15 @@ function readHash() {
 }
 
 // ------------------------------------------------------------------------------- scoreboard
-interface Tally { D: number; R: number; total: number; actD: number; actR: number; pvD: number; pvR: number; actPvD: number; actPvR: number }
+interface Tally { flips: number; D: number; R: number; total: number; actD: number; actR: number; pvD: number; pvR: number; actPvD: number; actPvR: number }
 function tally(office: 'president' | 'senate' | 'house' | 'governor'): Tally {
-  const t: Tally = { D: 0, R: 0, total: 0, actD: 0, actR: 0, pvD: 0, pvR: 0, actPvD: 0, actPvR: 0 };
+  const t: Tally = { flips: 0, D: 0, R: 0, total: 0, actD: 0, actR: 0, pvD: 0, pvR: 0, actPvD: 0, actPvR: 0 };
   for (const r of state.results.values()) {
     if (r.c.office !== office) continue;
     const w = office === 'president' ? r.c.ev! : 1;
     t.total += w;
     if (r.winner === 'D') t.D += w; else if (r.winner === 'R') t.R += w;
+    if (r.flipped) t.flips++;
     if (r.c.actualWinner === 'D') t.actD += w; else t.actR += w;
     if (office !== 'president' || r.c.geo === 'states') { t.pvD += r.d; t.pvR += r.r; t.actPvD += r.c.actualD; t.actPvR += r.c.actualR; }
   }
@@ -486,7 +506,12 @@ function renderEligibility() {
   const rs = [...state.results.values()].filter(r => r.c.office === 'president' && r.c.geo === 'states');
   const elig = d3.sum(rs, r => r.elig), adults = d3.sum(rs, r => r.adults), votes = d3.sum(rs, r => r.total), actual = d3.sum(rs, r => r.c.actualTotal);
   const share = elig / Math.max(adults, 1);
-  if (!isFinite(realElig)) realElig = share;
+  if (!isFinite(realElig)) {
+    // today's rules (adult citizens), from the unfiltered baseline, whatever the page opened with
+    let e0 = 0, a0 = 0;
+    for (const r of rs) { const f = engine.baseline('states', r.c.geoIndex); for (let i = 0; i < NCELL; i++) e0 += f.basePop[i]; a0 += r.adults; }
+    realElig = e0 / Math.max(a0, 1);
+  }
   const diff = (share - realElig) * 100;
   $('elig').innerHTML = `<div class="elig-num"><b>${pct(share, 0)}</b><span>of U.S. adults are allowed to vote</span></div>
     <div class="elig-bar" role="img" aria-label="${pct(share, 0)} of adults may vote; today ${pct(realElig, 0)}"><div class="fill" style="width:${100 * Math.min(1, share)}%"></div><div class="today" style="left:${100 * realElig}%"><span>today ${pct(realElig, 0)}</span></div></div>
@@ -535,8 +560,9 @@ function renderScoreboard() {
       ${grp() ? groupBlock(office, t.total) : `<div class="nums"><b class="d">${t.D}</b><b class="r">${t.R}</b></div>
       <div class="needline">${need} to win</div>
       <div class="bar"><div class="bd" style="width:${(100 * t.D) / t.total}%"></div><div class="bo" style="width:${(100 * none) / t.total}%"></div><div class="br" style="width:${(100 * t.R) / t.total}%"></div><div class="mid"></div></div>`}
+      ${state.bands ? (() => { const b = state.bands![office], lo = Math.min(b[0], t.D), hi = Math.max(b[1], t.D); return `<div class="band">D ${lo === hi ? lo : `${lo}–${hi}`} if non-citizens vote differently ${info('Non-citizens have no voting record, so how they would vote is an assumption: by default like citizens of the same race, sex, age, education and place, a little more Democratic, with lower turnout. This range re-runs the scenario with their lean 0.3 log-odds more Republican and more Democratic, each with turnout 0.2 higher.', 'About this range')}</div>`; })() : ''}
       <div class="foot"><span>Actual <span class="d">${t.actD}</span>–<span class="r">${t.actR}</span> ${dd !== 0 ? `<span class="delta ${dd > 0 ? 'dd' : 'rr'}">${dd > 0 ? 'D+' + dd : 'R+' + -dd}</span>` : ''}</span>
-      <span title="${office === 'president' ? 'National popular vote' : 'All votes in these races summed'}">${office === 'president' ? 'Pop.' : 'Votes'} <b>${marginStr(pvShare)}</b> <span class="need">(real ${marginStr(actPv)})</span></span></div>
+      ${office === 'president' || office === 'house' ? `<span title="${office === 'president' ? 'National popular vote' : 'All 2024 House votes summed'}">${office === 'president' ? 'Pop.' : 'Votes'} <b>${marginStr(pvShare)}</b> <span class="need">(real ${marginStr(actPv)})</span></span>` : `<span title="These races were held in different years (2022–2026), so their votes are not summed">Seats changing party <b>${t.flips}</b></span>`}</div>
     </div>`;
   }).join('');
   el.querySelectorAll<HTMLElement>('.score').forEach(s => s.addEventListener('click', () => setView(s.dataset.view as View)));

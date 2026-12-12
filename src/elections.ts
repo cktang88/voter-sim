@@ -286,6 +286,16 @@ export function simulate(engine: Engine, filters: Filters, onlyGeo?: GeoKind[], 
     const dShare = v.total > 0 ? v.d / v.total : NaN;
     res.set(c.id, { c, ...v, winner, dShare, actualShare, flipped: winner !== null && winner !== c.actualWinner, elig, adults });
   }
+  // Maine and Nebraska: the statewide (at-large) presidential result is the sum of the districts, so the
+  // two never disagree under a filter (their real district votes add up exactly to the state totals)
+  for (const st of ['23', '31']) {
+    const sr = res.get(`president-${st}`);
+    const ds = [...res.values()].filter(r => r.c.office === 'president' && r.c.geo === 'cds' && r.c.geoId.startsWith(st));
+    if (!sr || !ds.length) continue;
+    const d = ds.reduce((x, r) => x + r.d, 0), r = ds.reduce((x, q) => x + q.r, 0), total = d + r;
+    const winner: Party | null = total > 0 ? (d >= r ? 'D' : 'R') : null;
+    res.set(sr.c.id, { ...sr, d, r, total, winner, dShare: total > 0 ? d / total : NaN, flipped: winner !== null && winner !== sr.c.actualWinner });
+  }
   return res;
 }
 

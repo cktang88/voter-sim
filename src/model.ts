@@ -7,6 +7,7 @@ import type { Pums, JointCorr, Xwalk } from './joint';
 import { geoAdjust } from './joint';
 import PARTIALS from './partials.json';
 import RAKE from './rake_adj.json';
+import NONCIT_STATE from '../data/research/noncit_state.json';
 /**
  * Post-calibration raking offsets (scripts/model/rake_national.ts): the base model is fitted on the national pool,
  * but every state is then calibrated to its real result, which moves national group margins. These offsets are
@@ -21,6 +22,14 @@ import { STATE_ABBR as STATE_ABBR_M } from './data';
 const PART = PARTIALS as Record<string, { lean: number[]; rho: number[] }>;
 export const leanOf = (d: AttrDef) => PART[d.key]?.lean ?? d.lean;
 export const rhoOf = (d: AttrDef) => PART[d.key]?.rho ?? d.rho;
+/**
+ * Non-citizens have no vote record, so their lean and turnout are assumptions. f.noncitSens = -1 / +1 gives the
+ * sensitivity bounds used for the range shown in the app: lean -/+0.3 logit and turnout ratio +0.2 (more
+ * non-citizens voting magnifies whichever way they lean).
+ */
+const NONCIT_LEAN_BAND = 0.3, NONCIT_RHO_BAND = 0.2;
+const leanFor = (f: Filters) => (d: AttrDef) => (d.key === 'citizenship' && f.noncitSens ? leanOf(d).map((v, k) => (k >= 2 ? v + f.noncitSens! * NONCIT_LEAN_BAND : v)) : leanOf(d));
+const rhoFor = (f: Filters) => (d: AttrDef) => (d.key === 'citizenship' && f.noncitSens ? rhoOf(d).map((v, k) => (k >= 2 ? Math.min(1, v + NONCIT_RHO_BAND) : v)) : rhoOf(d));
 
 export const sigmoid = (x: number) => 1 / (1 + Math.exp(-x));
 export const logit = (p: number) => Math.log(p / (1 - p));
@@ -316,6 +325,8 @@ export interface Filters {
   /** share of people lacking the required ID who obtain it in time to vote (0..1) */
   idAcquire: number;
   fullTurnout: boolean;
+  /** sensitivity bound for non-citizen lean/turnout assumptions (not a user filter) */
+  noncitSens?: -1 | 1;
 }
 
 export function defaultFilters(): Filters {
@@ -450,7 +461,7 @@ export interface CellFactors {
   elig: Float32Array;
 }
 
-export interface ModelCtx { base: BaseModel; idIntercepts: Record<string, number>; pums?: Pums; states?: GeoSet; xwalk?: Xwalk; jointCache?: { key: string; corr: JointCorr | null; geo: Map<string, { R: number[]; D: number }> } }
+export interface ModelCtx { base: BaseModel; idIntercepts: Record<string, number>; pums?: Pums; states?: GeoSet; xwalk?: Xwalk; jointCache?: { key: string; corr: JointCorr | null; geo: Map<string, { R: number[]; D: number }> }; jointLRU?: { key: string; corr: JointCorr | null; geo: Map<string, { R: number[]; D: number }> }[] }
 
 /** Correlation correction for the active filters (null when nothing needs correcting). */
 export function jointFor(f: Filters, ctx: ModelCtx): JointCorr | null {
@@ -458,13 +469,17 @@ export function jointFor(f: Filters, ctx: ModelCtx): JointCorr | null {
   const defs = activeAttrs(f).filter(d => ctx.pums!.meta.attrs.includes(d.key));
   const citDefault = f.attrs.citizenship.every((x, i) => x === [true, true, false, false, false][i]) && (f.weights.citizenship ?? []).every(w => w === 1);
   if (defs.length === 0 || (defs.length === 1 && defs[0].key === 'citizenship' && citDefault)) return null;
-  const key = JSON.stringify([defs.map(d => [d.key, f.attrs[d.key], f.weights[d.key]]), f.fullTurnout]);
+  const key = JSON.stringify([defs.map(d => [d.key, f.attrs[d.key], f.weights[d.key]]), f.fullTurnout, f.noncitSens ?? 0]);
   if (ctx.jointCache?.key === key) return ctx.jointCache.corr;
+  // a few recent scenarios stay cached (the app re-runs the non-citizen sensitivity bounds alongside the main one)
+  const hit = ctx.jointLRU?.find(e => e.key === key);
+  if (hit) { ctx.jointCache = hit; return hit.corr; }
   const corr = jointCorrection(ctx.pums, {
-    defs, allowed: d => f.attrs[d.key], weight: d => f.weights[d.key], lean: leanOf, rho: rhoOf, full: f.fullTurnout, noncitSplit: NONCIT_SPLIT,
+    defs, allowed: d => f.attrs[d.key], weight: d => f.weights[d.key], lean: leanFor(f), rho: rhoFor(f), full: f.fullTurnout, noncitSplit: NONCIT_SPLIT,
     acs: ctx.states ? stateMarginals(ctx.states, defs, f, ctx) : undefined,
   });
   ctx.jointCache = { key, corr, geo: new Map() };
+  ctx.jointLRU = [ctx.jointCache, ...(ctx.jointLRU ?? [])].slice(0, 4);
   return corr;
 }
 
@@ -476,7 +491,10 @@ export function catShares(def: AttrDef, meta: AttrMeta | undefined, set: GeoSet,
       const ct = set.citizenshipTable(g), ci = cellIndex(r, s, a, e) * 3;
       out[0] = ct[ci]; out[1] = ct[ci + 1];
       const x = ct[ci + 2], sp = NONCIT_SPLIT[r][a];
-      out[2] = x * sp[0]; out[3] = x * sp[1]; out[4] = x * sp[2];
+      // the state's undocumented intensity (Pew 2023 state estimates), as an odds multiplier
+      const k = (NONCIT_STATE.undocOddsMultiplier as Record<string, number>)[stateFips] ?? 1;
+      const o = (sp[2] / (1 - sp[2])) * k, u = o / (1 + o), sc = (1 - u) / (1 - sp[2]);
+      out[2] = x * sp[0] * sc; out[3] = x * sp[1] * sc; out[4] = x * u;
       return true;
     }
     case 'voterId': {
@@ -520,7 +538,7 @@ function stateMarginals(set: GeoSet, defs: AttrDef[], f: Filters, ctx: ModelCtx)
   const N = 57 * NCELL;
   const F = defs.map(() => Array.from({ length: NM }, () => new Float64Array(N).fill(1))), D = defs.map(() => new Float64Array(N));
   const metas = defs.map(d => set.meta.attrs.find(m => m.key === d.key));
-  const leans = defs.map(leanOf), rhos = defs.map(rhoOf), sh = new Float64Array(16);
+  const leans = defs.map(leanFor(f)), rhos = defs.map(rhoFor(f)), sh = new Float64Array(16);
   for (let g = 0; g < set.count; g++) {
     const fips = set.meta.ids[g].slice(0, 2), so = +fips * NCELL;
     for (let r = 0; r < NR; r++) for (let s = 0; s < NS; s++) for (let a = 0; a < NA; a++) for (let e = 0; e < NE; e++) {
@@ -574,7 +592,7 @@ export function computeFactors(set: GeoSet, g: number, f: Filters, ctx: ModelCtx
   const cOff = (+stateFips) * NCELL;
   let adj = corr ? ctx.jointCache!.geo.get(set.meta.ids[g]) : undefined;
   if (corr && !adj) { adj = geoAdjust(corr, ctx.xwalk, set.meta.ids[g]); ctx.jointCache!.geo.set(set.meta.ids[g], adj); }
-  const leans = act.map(leanOf), rhos = act.map(rhoOf);
+  const leans = act.map(leanFor(f)), rhos = act.map(rhoFor(f));
   // people lacking the ID count with weight idAcquire (the share who get one in time)
   const allowedOf = act.map(d => (d.key === 'voterId' ? [true, f.idAcquire > 0] : f.attrs[d.key]));
   const wtOf = act.map(d => (d.key === 'voterId' ? [1, f.idAcquire] : W[d.key]));
