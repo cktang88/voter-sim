@@ -13,7 +13,14 @@ status, renter, veteran and Census region -- falling back to coarser classes whe
 Drawing every trait from one real person keeps their mutual correlations (born-again <-> weekly
 worship <-> gun ownership) and their correlation with the Census traits used for matching.
 
-usage: python3 -I scripts/census/build_pums.py <dir with csv_pus.zip, csv_hus.zip> <out dir> [ces rec.pkl]
+Geography: every record keeps its 2020 PUMA (public/data/xwalk.json lists them and how each county and
+district overlaps them), so the browser can give each place its own local mix of survey traits. The
+matching classes include a settlement-density band (county people per sq. mile, CES respondents' own
+county vs. the record's PUMA), so rural records borrow rural respondents' religion, guns, etc.
+
+Attribute codes are stored as 4-bit nibbles (two records per byte).
+
+usage: python3 -I scripts/census/build_pums.py <dir with csv_pus.zip, csv_hus.zip> <out dir> [ces rec.pkl] [ces24.csv]
 """
 import json, sys, zipfile
 import numpy as np
@@ -108,21 +115,26 @@ K = {"citizenship": 3, "income": 7, "poverty": 2, "occupation": 8, "homeowner": 
 
 w = p.PWGTP.values.astype(float)
 st = p.STATE.values.astype(int)
+xw = json.load(open(f"{out}/xwalk.json"))
+pidx = {c: i for i, c in enumerate(xw["pumas"])}
+puma_code = [f"{a:02d}{b:05d}" for a, b in zip(st, p.PUMA.values.astype(int))]
+puma = np.array([pidx.get(c, -1) for c in puma_code])
+assert (puma >= 0).all(), "PUMA codes not in crosswalk"
+DENS_CUTS = [50, 200, 800, 3000]  # people per sq. mile
+pdens = np.digitize(np.array(xw["pumaDensity"])[puma], DENS_CUTS)
 
 # national weighted shares (adults 18+), for the cross-check against the ACS summary tables
 adult = age >= 1
 shares = {k: [float(w[adult & (attrs[k] == c)].sum() / w[adult].sum()) for c in range(K[k])] for k in ORDER}
 
-# ---- subsample: at least 9,000 records per state (or all), ~13% elsewhere; reweight
+# ---- subsample: >= 22% of records, at least 9,000 per state and 260 per PUMA (or all); reweight
 rng = np.random.default_rng(20241105)
 keep = np.zeros(n, bool)
 wout = np.zeros(n)
-for s in np.unique(st):
-    idx = np.where(st == s)[0]
-    pr = min(1.0, max(0.13, 9000 / len(idx)))
-    k = idx[rng.random(len(idx)) < pr]
-    keep[k] = True
-    wout[k] = w[k] / pr
+st_n = pd.Series(st).value_counts(); pu_n = pd.Series(puma).value_counts()
+pr = np.minimum(1.0, np.maximum.reduce([np.full(n, 0.22), 9000 / st_n.reindex(st).values, 260 / pu_n.reindex(puma).values]))
+keep = rng.random(n) < pr
+wout[keep] = w[keep] / pr[keep]
 ix = np.where(keep)[0]
 print("kept records:", len(ix))
 
@@ -137,19 +149,30 @@ for f in [2, 4, 6, 8, 15, 16, 30, 32, 35, 41, 49, 53, 56]: REGION[f] = 3
 match_level = None
 if len(sys.argv) > 3:
     ces = pd.read_pickle(sys.argv[3])
+    cf = pd.read_csv(sys.argv[4], usecols=["caseid", "countyfips"], dtype=str)
+    ces = ces.merge(cf.assign(caseid=cf.caseid.astype(ces.caseid.dtype)), on="caseid", how="left")
+    cd_ = xw["countyDensity"]
+    ld = [cd_.get(str(c).zfill(5)) if isinstance(c, str) else None for c in ces.countyfips]
+    print("CES respondents without county density:", sum(v is None for v in ld))
+    ces["dens"] = [np.digitize(v, DENS_CUTS) if v is not None else -1 for v in ld]
     ces = ces[ces.sex.notna()].reset_index(drop=True)
     for k in CES_ATTRS:
         ces[k] = ces[k].fillna(CES_K[k] - 1).astype(int)
     cw = ces.commonweight.values
     ck = pd.DataFrame({"race": ces.race, "sex": ces.sex.astype(int), "age": ces.age, "edu": ces.edu,
                        "inc": ces.income.where(ces.income < 7, -1), "mar": ces.marital, "rent": (ces.homeowner >= 1).astype(int),
-                       "vet": ces.veteran, "reg": ces.region})
+                       "vet": ces.veteran, "reg": ces.region, "dens": ces.dens})
     ck["inc3"] = np.select([ck.inc < 0, ck.inc <= 1, ck.inc <= 4], [-1, 0, 1], 2)
     pk = pd.DataFrame({"race": race[ix], "sex": sex[ix], "age": np.maximum(age[ix] - 1, 0), "edu": edu[ix],
                        "inc": attrs["income"][ix], "mar": attrs["marital"][ix], "rent": attrs["homeowner"][ix],
-                       "vet": (attrs["veteran"][ix] == 0).astype(int), "reg": [REGION[v] for v in st[ix]]})
+                       "vet": (attrs["veteran"][ix] == 0).astype(int), "reg": [REGION[v] for v in st[ix]], "dens": pdens[ix]})
     pk["inc3"] = np.select([pk.inc <= 1, pk.inc <= 4], [0, 1], 2)
-    LEVELS = [["race", "sex", "age", "edu", "inc", "mar", "rent", "vet", "reg"],
+    LEVELS = [["race", "sex", "age", "edu", "inc", "mar", "rent", "vet", "reg", "dens"],
+              ["race", "sex", "age", "edu", "inc", "mar", "rent", "vet", "dens"],
+              ["race", "sex", "age", "edu", "inc3", "mar", "rent", "dens"],
+              ["race", "sex", "age", "edu", "inc3", "dens"],
+              ["race", "age", "edu", "dens"],
+              ["race", "sex", "age", "edu", "inc", "mar", "rent", "vet", "reg"],
               ["race", "sex", "age", "edu", "inc", "mar", "rent", "vet"],
               ["race", "sex", "age", "edu", "inc", "mar", "rent"],
               ["race", "sex", "age", "edu", "inc3", "mar", "rent"],
@@ -164,6 +187,8 @@ if len(sys.argv) > 3:
         if not len(todo):
             break
         pool_ok = (ck.inc >= 0) if ("inc" in keys or "inc3" in keys) else np.ones(len(ck), bool)
+        if "dens" in keys:
+            pool_ok = pool_ok & (ck.dens >= 0)
         pools = {key: idx for key, idx in ck[pool_ok].groupby(keys).groups.items()}
         for key, ridx in pk.iloc[todo].groupby(keys).groups.items():
             pidx = pools.get(key)
@@ -183,16 +208,23 @@ if len(sys.argv) > 3:
         a = attrs[k][ix]; ww = wout[ix] * (age[ix] >= 1)
         print(" ", k, [round(100 * ww[a == c].sum() / ww.sum(), 1) for c in range(CES_K[k])])
 
-cols = [("st", st[ix].astype(np.uint8)), ("cell", cell[ix].astype(np.uint16)), ("w", wout[ix].astype(np.float32))]
-cols += [(k, attrs[k][ix].astype(np.uint8)) for k in ORDER]
+def nib(a):
+    a = a.astype(np.uint8)
+    assert a.max() < 16
+    if len(a) % 2:
+        a = np.append(a, 0)
+    return (a[0::2] | (a[1::2] << 4)).astype(np.uint8)
+
+cols = [("st", st[ix].astype(np.uint8)), ("puma", puma[ix].astype(np.uint16)), ("cell", cell[ix].astype(np.uint16)), ("w", wout[ix].astype(np.float32))]
+cols += [(k, nib(attrs[k][ix])) for k in ORDER]
 buf, meta_cols, off = bytearray(), [], 0
 for name, arr in cols:
     while len(buf) % 4:
         buf.append(0)
-    meta_cols.append({"name": name, "type": arr.dtype.name, "offset": len(buf)})
+    meta_cols.append({"name": name, "type": "nibble" if name in ORDER else arr.dtype.name, "offset": len(buf)})
     buf += arr.tobytes()
 open(f"{out}/pums.bin", "wb").write(bytes(buf))
-json.dump({"source": "ACS 2024 1-year PUMS (persons 16+, 50 states + DC), weighted subsample",
+json.dump({"source": "ACS 2024 1-year PUMS (persons 16+, 50 states + DC), weighted subsample with 2020 PUMA codes", "densityCuts": DENS_CUTS,
            "n": int(len(ix)), "columns": meta_cols, "attrs": ORDER, "K": K, "nationalShares18": shares,
            "matched": None if match_level is None else {"source": "CES 2024 Common Content (doi:10.7910/DVN/X11EP6), commonweight", "attrs": CES_ATTRS,
                                                          "levelCounts": np.bincount(match_level).tolist()}},

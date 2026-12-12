@@ -11,15 +11,25 @@
 import { NR, NS, NA, NE, NCELL } from './data';
 import type { AttrDef } from './model';
 
-export interface PumsMeta { n: number; columns: { name: string; type: string; offset: number }[]; attrs: string[]; K: Record<string, number> }
-export interface Pums { n: number; st: Uint8Array; cell: Uint16Array; w: Float32Array; a: Record<string, Uint8Array>; meta: PumsMeta }
+export interface PumsMeta { n: number; columns: { name: string; type: string; offset: number }[]; attrs: string[]; K: Record<string, number>; matched?: { attrs: string[] } | null }
+export interface Pums { n: number; st: Uint8Array; puma: Uint16Array; cell: Uint16Array; w: Float32Array; a: Record<string, Uint8Array>; meta: PumsMeta; survey: Set<string> }
 
 export function decodePums(meta: PumsMeta, buf: ArrayBuffer): Pums {
   const col = (name: string) => meta.columns.find(c => c.name === name)!;
   const n = meta.n;
   const a: Record<string, Uint8Array> = {};
-  for (const k of meta.attrs) a[k] = new Uint8Array(buf, col(k).offset, n);
-  return { n, meta, st: new Uint8Array(buf, col('st').offset, n), cell: new Uint16Array(buf, col('cell').offset, n), w: new Float32Array(buf, col('w').offset, n), a };
+  for (const k of meta.attrs) {
+    const c = col(k);
+    if (c.type !== 'nibble') { a[k] = new Uint8Array(buf, c.offset, n); continue; }
+    const src = new Uint8Array(buf, c.offset, Math.ceil(n / 2)), v = new Uint8Array(n);
+    for (let i = 0; i < n; i++) v[i] = (src[i >> 1] >> ((i & 1) * 4)) & 15;
+    a[k] = v;
+  }
+  const pc = col('puma');
+  return {
+    n, meta, st: new Uint8Array(buf, col('st').offset, n), puma: pc ? new Uint16Array(buf, pc.offset, n) : new Uint16Array(n),
+    cell: new Uint16Array(buf, col('cell').offset, n), w: new Float32Array(buf, col('w').offset, n), a, survey: new Set(meta.matched?.attrs ?? []),
+  };
 }
 
 export const raceOfCell = (c: number) => Math.floor(c / (NE * NA * NS));
@@ -62,7 +72,12 @@ export interface JointInput {
  * Correction per [state][cell]: C[m] multiplies the measure, D is added to the D log-odds.
  */
 export const NM = 3;
-export interface JointCorr { C: Float32Array[]; D: Float32Array }
+export interface JointCorr {
+  C: Float32Array[]; D: Float32Array;
+  /** per PUMA, survey-trait factor vs. the state's cell-specific rate (indirect standardization), per measure, and lean shift */
+  R: Float32Array[]; RD: Float32Array;
+}
+const KAPPA_PUMA = 40; // records' worth of shrinkage of a PUMA's survey-trait deviation toward its state
 
 const KAPPA = 30; // records' worth of shrinkage: state -> Census division -> nation
 
@@ -156,7 +171,12 @@ export function jointCorrection(p: Pums, inp: JointInput): JointCorr {
   };
   void rat;
   const blend = (x: number, n: number, prior: number) => (n * x + KAPPA * prior) / (n + KAPPA);
-  const out: JointCorr = { C: Array.from({ length: NM }, () => new Float32Array(NGS).fill(1)), D: new Float32Array(NGS) };
+  const NP = p.puma.reduce((m, v) => Math.max(m, v), 0) + 1;
+  const out: JointCorr = { C: Array.from({ length: NM }, () => new Float32Array(NGS).fill(1)), D: new Float32Array(NGS), R: Array.from({ length: NM }, () => new Float32Array(NP).fill(1)), RD: new Float32Array(NP) };
+  // shrunk state x cell one-attribute rates (selected/baseline per measure, mean leans) for the survey traits
+  const sv = inp.defs.map((d, j) => (p.survey.has(d.key) ? j : -1)).filter(j => j >= 0);
+  const svF = sv.map(() => Array.from({ length: NM }, () => new Float32Array(NGS).fill(1)));
+  const svL = sv.map(() => [new Float32Array(NGS), new Float32Array(NGS)]);
   const acs = inp.acs;
   // ACS-weighted references at division / nation level for the one-attribute swap
   const acsRef = (lvl: 'div' | 'nat', key: number, c: number, j: number, m: number | 'D') => {
@@ -203,11 +223,72 @@ export function jointCorrection(p: Pums, inp: JointInput): JointCorr {
         const r = corr(acc, g * width), sw = swap(r, g, 0);
         C = r.C.map((v, m) => blend(v * sw.F[m], cnt, prior.C[m])); D = blend(r.D + sw.D, cnt, prior.D);
       }
-      for (let m = 0; m < NM; m++) out.C[m][g] = C[m];
-      out.D[g] = D;
+      for (let m = 0; m < NM; m++) out.C[m][g] = Math.min(10, Math.max(0.1, C[m]));
+      out.D[g] = Math.max(-1.5, Math.min(1.5, D));
+      sv.forEach((j, t) => {
+        const q = A + j * A, cnt0 = acc[g * width + width - 1];
+        const lvl = (a: Float64Array, o: number) => ({ f: Array.from({ length: NM }, (_, m) => (a[o + q + NM + m] > 0 ? a[o + q + m] / a[o + q + NM + m] : NaN)), ls: a[o + q] > 0 ? a[o + q + 2 * NM] / a[o + q] : NaN, lb: a[o + q + NM] > 0 ? a[o + q + 2 * NM + 1] / a[o + q + NM] : NaN });
+        const nt = lvl(nat, c * width), dl = lvl(div, (dv * NCELL + c) * width), sl = lvl(acc, g * width);
+        const dc = div[(dv * NCELL + c) * width + width - 1];
+        const pick = (x: number, n: number, prior: number) => (isFinite(x) ? blend(x, n, prior) : prior);
+        for (let m = 0; m < NM; m++) {
+          const pn = isFinite(nt.f[m]) ? nt.f[m] : 1, pd = pick(dl.f[m], dc, pn);
+          svF[t][m][g] = pick(sl.f[m], cnt0, pd);
+        }
+        const ln = isFinite(nt.ls) ? nt.ls : 0, bn = isFinite(nt.lb) ? nt.lb : 0;
+        svL[t][0][g] = pick(sl.ls, cnt0, pick(dl.ls, dc, ln)); svL[t][1][g] = pick(sl.lb, cnt0, pick(dl.lb, dc, bn));
+      });
+    }
+  }
+  // PUMA deviations of the survey traits: observed selected amount vs. what the state's cell-specific
+  // rates predict for the same people (indirect standardization), shrunk toward no deviation.
+  if (sv.length) {
+    // one attribute at a time (their mutual dependence stays the state's, in C)
+    const obs = sv.map(() => Array.from({ length: NM }, () => new Float64Array(NP))), exp = sv.map(() => Array.from({ length: NM }, () => new Float64Array(NP)));
+    const lsO = new Float64Array(NP), lsE = new Float64Array(NP), lsW = new Float64Array(NP), lbO = new Float64Array(NP), lbE = new Float64Array(NP), lbW = new Float64Array(NP);
+    const cnt = new Float64Array(NP);
+    const scodes = sv.map(j => p.a[inp.defs[j].key]);
+    for (let i = 0; i < p.n; i++) {
+      const c = p.cell[i];
+      if (Math.floor(c / NE) % NA === 0) continue; // adults only
+      const pu = p.puma[i], w = p.w[i], g = p.st[i] * NCELL + c, r = rsaOfCell(c) * 16;
+      cnt[pu] += 1;
+      for (let t = 0; t < sv.length; t++) {
+        const ix = r + scodes[t][i];
+        for (let m = 0; m < NM; m++) { obs[t][m][pu] += w * sel[sv[t]][m][ix]; exp[t][m][pu] += w * bas[sv[t]][m][ix] * svF[t][m][g]; }
+      }
+      for (let t = 0; t < sv.length; t++) {
+        const j = sv[t], ix = r + scodes[t][i], s0 = sel[j][0][ix], b0 = bas[j][0][ix];
+        lsO[pu] += w * s0 * ls[j][ix]; lsE[pu] += w * s0 * svL[t][0][g]; lsW[pu] += w * s0;
+        lbO[pu] += w * b0 * lb[j][ix]; lbE[pu] += w * b0 * svL[t][1][g]; lbW[pu] += w * b0;
+      }
+    }
+    for (let pu = 0; pu < NP; pu++) {
+      const k = cnt[pu] / (cnt[pu] + KAPPA_PUMA);
+      for (let m = 0; m < NM; m++) {
+        let lr = 0;
+        for (let t = 0; t < sv.length; t++) if (exp[t][m][pu] > 0) lr += Math.log(Math.max(1e-3, obs[t][m][pu] / exp[t][m][pu]));
+        out.R[m][pu] = Math.exp(k * lr);
+      }
+      out.RD[pu] = k * ((lsW[pu] > 0 ? (lsO[pu] - lsE[pu]) / lsW[pu] : 0) - (lbW[pu] > 0 ? (lbO[pu] - lbE[pu]) / lbW[pu] : 0));
     }
   }
   return out;
+}
+
+/** Population overlap of each geography with the PUMAs (public/data/xwalk.json). */
+export interface Xwalk { pumas: string[]; states: Record<string, [number, number][]>; counties: Record<string, [number, number][]>; cds: Record<string, [number, number][]>; countyDensity: Record<string, number> }
+
+/** A geography's survey-trait factor: its PUMAs' deviations, weighted by population overlap. */
+export function geoAdjust(corr: JointCorr, xw: Xwalk | undefined, id: string): { R: number[]; D: number } {
+  const R = [1, 1, 1];
+  if (!xw) return { R, D: 0 };
+  const list = id.length === 2 ? xw.states[id] : id.length === 4 ? xw.cds[id] : xw.counties[id];
+  if (!list) return { R, D: 0 };
+  let D = 0;
+  const lr = [0, 0, 0];
+  for (const [pu, a] of list) { for (let m = 0; m < NM; m++) lr[m] += a * Math.log(corr.R[m][pu]); D += a * corr.RD[pu]; }
+  return { R: lr.map(Math.exp), D };
 }
 
 /**

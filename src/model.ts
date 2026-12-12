@@ -3,7 +3,8 @@
 import { NR, NS, NA, NE, NCELL, cellIndex } from './data';
 import type { GeoSet, AttrMeta } from './data';
 import { jointCorrection, NM } from './joint';
-import type { Pums, JointCorr } from './joint';
+import type { Pums, JointCorr, Xwalk } from './joint';
+import { geoAdjust } from './joint';
 import PARTIALS from './partials.json';
 import CES_BASE from '../data/research/ces_base_model.json';
 import IQ_TOP from '../data/research/iq_top100_params.json';
@@ -439,7 +440,7 @@ export interface CellFactors {
   elig: Float32Array;
 }
 
-export interface ModelCtx { base: BaseModel; idIntercepts: Record<string, number>; pums?: Pums; states?: GeoSet; jointCache?: { key: string; corr: JointCorr | null } }
+export interface ModelCtx { base: BaseModel; idIntercepts: Record<string, number>; pums?: Pums; states?: GeoSet; xwalk?: Xwalk; jointCache?: { key: string; corr: JointCorr | null; geo: Map<string, { R: number[]; D: number }> } }
 
 /** Correlation correction for the active filters (null when nothing needs correcting). */
 export function jointFor(f: Filters, ctx: ModelCtx): JointCorr | null {
@@ -453,7 +454,7 @@ export function jointFor(f: Filters, ctx: ModelCtx): JointCorr | null {
     defs, allowed: d => f.attrs[d.key], weight: d => f.weights[d.key], lean: leanOf, rho: rhoOf, full: f.fullTurnout, noncitSplit: NONCIT_SPLIT,
     acs: ctx.states ? stateMarginals(ctx.states, defs, f, ctx) : undefined,
   });
-  ctx.jointCache = { key, corr };
+  ctx.jointCache = { key, corr, geo: new Map() };
   return corr;
 }
 
@@ -561,6 +562,8 @@ export function computeFactors(set: GeoSet, g: number, f: Filters, ctx: ModelCtx
   const W = f.weights;
   const corr = jointFor(f, ctx);
   const cOff = (+stateFips) * NCELL;
+  let adj = corr ? ctx.jointCache!.geo.get(set.meta.ids[g]) : undefined;
+  if (corr && !adj) { adj = geoAdjust(corr, ctx.xwalk, set.meta.ids[g]); ctx.jointCache!.geo.set(set.meta.ids[g], adj); }
   const leans = act.map(leanOf), rhos = act.map(rhoOf);
   // people lacking the ID count with weight idAcquire (the share who get one in time)
   const allowedOf = act.map(d => (d.key === 'voterId' ? [true, f.idAcquire > 0] : f.attrs[d.key]));
@@ -587,10 +590,12 @@ export function computeFactors(set: GeoSet, g: number, f: Filters, ctx: ModelCtx
       if (m.sel[0] > 0) delta += m.dS - m.dB;
     }
     if (corr) {
-      m1 *= corr.C[1][cOff + i]; m2 *= corr.C[2][cOff + i];
-      const c1 = corr.C[1][cOff + i];
-      if (c1 > 0) tr *= corr.C[0][cOff + i] / c1;
-      delta += corr.D[cOff + i];
+      // state x cell joint structure, times the place's own survey-trait mix (its PUMAs vs. its state)
+      const R = adj!.R;
+      m1 *= corr.C[1][cOff + i] * R[1]; m2 *= corr.C[2][cOff + i] * R[2];
+      const c1 = corr.C[1][cOff + i] * R[1];
+      if (c1 > 0) tr *= (corr.C[0][cOff + i] * R[0]) / c1;
+      delta += corr.D[cOff + i] + adj!.D;
     }
     if (iqActive) {
       const q = iqFactors(e, a, f.iq[0], f.iq[1]);

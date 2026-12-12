@@ -1,6 +1,12 @@
 {
- "source": "ACS 2024 1-year PUMS (persons 16+, 50 states + DC), weighted subsample",
- "n": 553588,
+ "source": "ACS 2024 1-year PUMS (persons 16+, 50 states + DC), weighted subsample with 2020 PUMA codes",
+ "densityCuts": [
+  50,
+  200,
+  800,
+  3000
+ ],
+ "n": 818260,
  "columns": [
   {
    "name": "st",
@@ -8,144 +14,149 @@
    "offset": 0
   },
   {
+   "name": "puma",
+   "type": "uint16",
+   "offset": 818260
+  },
+  {
    "name": "cell",
    "type": "uint16",
-   "offset": 553588
+   "offset": 2454780
   },
   {
    "name": "w",
    "type": "float32",
-   "offset": 1660764
+   "offset": 4091300
   },
   {
    "name": "citizenship",
-   "type": "uint8",
-   "offset": 3875116
+   "type": "nibble",
+   "offset": 7364340
   },
   {
    "name": "income",
-   "type": "uint8",
-   "offset": 4428704
+   "type": "nibble",
+   "offset": 7773472
   },
   {
    "name": "poverty",
-   "type": "uint8",
-   "offset": 4982292
+   "type": "nibble",
+   "offset": 8182604
   },
   {
    "name": "occupation",
-   "type": "uint8",
-   "offset": 5535880
+   "type": "nibble",
+   "offset": 8591736
   },
   {
    "name": "homeowner",
-   "type": "uint8",
-   "offset": 6089468
+   "type": "nibble",
+   "offset": 9000868
   },
   {
    "name": "insurance",
-   "type": "uint8",
-   "offset": 6643056
+   "type": "nibble",
+   "offset": 9410000
   },
   {
    "name": "veteran",
-   "type": "uint8",
-   "offset": 7196644
+   "type": "nibble",
+   "offset": 9819132
   },
   {
    "name": "marital",
-   "type": "uint8",
-   "offset": 7750232
+   "type": "nibble",
+   "offset": 10228264
   },
   {
    "name": "disability",
-   "type": "uint8",
-   "offset": 8303820
+   "type": "nibble",
+   "offset": 10637396
   },
   {
    "name": "mobility",
-   "type": "uint8",
-   "offset": 8857408
+   "type": "nibble",
+   "offset": 11046528
   },
   {
    "name": "internet",
-   "type": "uint8",
-   "offset": 9410996
+   "type": "nibble",
+   "offset": 11455660
   },
   {
    "name": "language",
-   "type": "uint8",
-   "offset": 9964584
+   "type": "nibble",
+   "offset": 11864792
   },
   {
    "name": "hispOrigin",
-   "type": "uint8",
-   "offset": 10518172
+   "type": "nibble",
+   "offset": 12273924
   },
   {
    "name": "asianOrigin",
-   "type": "uint8",
-   "offset": 11071760
+   "type": "nibble",
+   "offset": 12683056
   },
   {
    "name": "field",
-   "type": "uint8",
-   "offset": 11625348
+   "type": "nibble",
+   "offset": 13092188
   },
   {
    "name": "religion",
-   "type": "uint8",
-   "offset": 12178936
+   "type": "nibble",
+   "offset": 13501320
   },
   {
    "name": "evang",
-   "type": "uint8",
-   "offset": 12732524
+   "type": "nibble",
+   "offset": 13910452
   },
   {
    "name": "attend",
-   "type": "uint8",
-   "offset": 13286112
+   "type": "nibble",
+   "offset": 14319584
   },
   {
    "name": "gun",
-   "type": "uint8",
-   "offset": 13839700
+   "type": "nibble",
+   "offset": 14728716
   },
   {
    "name": "union",
-   "type": "uint8",
-   "offset": 14393288
+   "type": "nibble",
+   "offset": 15137848
   },
   {
    "name": "lgbt",
-   "type": "uint8",
-   "offset": 14946876
+   "type": "nibble",
+   "offset": 15546980
   },
   {
    "name": "urban",
-   "type": "uint8",
-   "offset": 15500464
+   "type": "nibble",
+   "offset": 15956112
   },
   {
    "name": "parent",
-   "type": "uint8",
-   "offset": 16054052
+   "type": "nibble",
+   "offset": 16365244
   },
   {
    "name": "milhh",
-   "type": "uint8",
-   "offset": 16607640
+   "type": "nibble",
+   "offset": 16774376
   },
   {
    "name": "newsint",
-   "type": "uint8",
-   "offset": 17161228
+   "type": "nibble",
+   "offset": 17183508
   },
   {
    "name": "foxnews",
-   "type": "uint8",
-   "offset": 17714816
+   "type": "nibble",
+   "offset": 17592640
   }
  ],
  "attrs": [
@@ -319,14 +330,19 @@
    "foxnews"
   ],
   "levelCounts": [
-   311152,
-   102053,
-   13063,
-   45336,
-   54770,
-   23419,
-   2011,
-   1784
+   245876,
+   176230,
+   140584,
+   144466,
+   97131,
+   215,
+   723,
+   59,
+   626,
+   2919,
+   4019,
+   2616,
+   2796
   ]
  }
 }

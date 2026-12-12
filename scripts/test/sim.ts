@@ -13,7 +13,7 @@ const sets = { states: load('states'), cds: load('cds'), counties: load('countie
 const base = fitBaseModel(sets.states);
 console.log('coefs', JSON.stringify(base.coefs, (_, v) => typeof v === 'number' ? +v.toFixed(2) : v));
 const pb = readFileSync('public/data/pums.bin');
-const ctx: any = { base, idIntercepts: idLackIntercepts(base, sets.states), pums: decodePums(JSON.parse(readFileSync('public/data/pums.json', 'utf8')), pb.buffer.slice(pb.byteOffset, pb.byteOffset + pb.byteLength)), states: sets.states };
+const ctx: any = { base, idIntercepts: idLackIntercepts(base, sets.states), pums: decodePums(JSON.parse(readFileSync('public/data/pums.json', 'utf8')), pb.buffer.slice(pb.byteOffset, pb.byteOffset + pb.byteLength)), states: sets.states, xwalk: JSON.parse(readFileSync('public/data/xwalk.json', 'utf8')) };
 const county = JSON.parse(readFileSync('data/elections/president_county.json', 'utf8'));
 const contests = buildContests(sets, county);
 const engine = new Engine(sets, ctx, contests);

@@ -77,6 +77,7 @@ const byGeo = new Map<string, Contest[]>(); // "states:06" -> contests
 // ------------------------------------------------------------------------------- boot
 async function boot() {
   const pumsP = loadPumsRaw();
+  const xwalkP = fetch(import.meta.env.BASE_URL + 'data/xwalk.json').then(r => r.json());
   const [states, cds, topo] = await Promise.all([
     loadGeoSet('states'), loadGeoSet('cds'),
     fetch(import.meta.env.BASE_URL + 'data/us.topo.json').then(r => r.json() as Promise<Topology>),
@@ -89,6 +90,7 @@ async function boot() {
   indexContests();
   const [pm, pb] = await pumsP;
   ctx.pums = decodePums(pm, pb);
+  ctx.xwalk = await xwalkP;
   ctx.states = states;
   readHash();
   initPopovers();
