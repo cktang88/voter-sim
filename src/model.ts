@@ -8,6 +8,7 @@ import { geoAdjust } from './joint';
 import PARTIALS from './partials.json';
 import RAKE from './rake_adj.json';
 import NONCIT_STATE from '../data/research/noncit_state.json';
+import FELONY from './felony.json';
 /**
  * Post-calibration raking offsets (scripts/model/rake_national.ts): the base model is fitted on the national pool,
  * but every state is then calibrated to its real result, which moves national group margins. These offsets are
@@ -61,6 +62,12 @@ export const ATTRS: AttrDef[] = [
     cats: ['Native-born citizen', 'Naturalized citizen', 'Green-card holder (LPR)', 'Temporary visa holder', 'Undocumented immigrant'],
     lean: [0, 0.1, 0.15, 0.15, 0.2], rho: [1, 0.86, 0.7, 0.55, 0.5], baseline: [0, 1], defaultAllowed: [0, 1],
     source: 'Citizen vs non-citizen: ACS B05003 (by race, sex, age). Split of non-citizens into LPR / temporary / undocumented is MODELED from DHS OHSS and Pew Research estimates (≈48% / 10% / 42% nationally, varying by race). Non-citizen turnout and lean are assumptions.',
+  },
+  {
+    key: 'felony', label: 'Felony conviction (voting rights)', group: 'Who is eligible',
+    cats: ['No disqualifying felony conviction', 'Finished sentence, still barred (10 states, e.g. FL, TN, VA, AL, MS)', 'On felony probation or parole (barred in 25 states)', 'In prison or jail for a felony (barred everywhere but ME, VT, DC)'],
+    lean: [0, 0, 0, 0], rho: [1, 0.45, 0.35, 0.25], baseline: [0], defaultAllowed: [0], modeled: true,
+    source: 'Counts by state and status: The Sentencing Project, Locked Out 2024 (4.0M people barred under 2024 state law; Tables 2–6 by race and sex). Placed into race × sex × age × education cells with the ACS 2020–24 profile of each state’s correctional population (age by sex, education, race) and national BJS profiles for probation/parole and finished sentences; people in prison or jail are placed in the counties and districts that hold the facilities (2020 Census P5). People with felony records vote at lower rates even where allowed (Burch 2011; Meredith & Morse 2015), so if restored they turn out at an assumed 45% / 35% / 25% of similar people; their lean is that of similar people (MODELED).',
   },
   {
     key: 'voterId', label: 'Voter ID requirement', group: 'Who is eligible',
@@ -499,6 +506,24 @@ export function catShares(def: AttrDef, meta: AttrMeta | undefined, set: GeoSet,
       out[2] = x * sp[0] * sc; out[3] = x * sp[1] * sc; out[4] = x * u;
       return true;
     }
+    case 'felony': {
+      // shares of the cell's adult citizens barred by a felony conviction under current state law
+      const st = (FELONY.states as Record<string, { inc: number[]; sup: number[]; post: number[] }>)[stateFips];
+      if (!st || a === 0) { out[0] = 1; return true; }
+      const i = cellIndex(r, s, a, e), id = set.meta.ids[g];
+      // people in prison / jail are counted where the facility is
+      const where = id.length === 2 ? 1 : (FELONY.corr as Record<string, number>)[id] ?? 0;
+      let inc = 0;
+      if (where > 0 && st.inc[i] > 0) {
+        const ct = set.citizenshipTable(g), cz = set.cells(g)[i] * (ct[3 * i] + ct[3 * i + 1]);
+        inc = cz > 0 ? Math.min(0.9, (st.inc[i] * where) / cz) : 0;
+      }
+      let sup = st.sup[i], post = st.post[i];
+      const tot = inc + sup + post;
+      if (tot > 0.95) { const k = 0.95 / tot; inc *= k; sup *= k; post *= k; }
+      out[0] = 1 - inc - sup - post; out[1] = post; out[2] = sup; out[3] = inc;
+      return true;
+    }
     case 'voterId': {
       if (f.idPolicy === 'current') return false;
       if (f.idPolicy === 'photo' && STRICT_PHOTO_ID_STATES.has(stateFips)) return false;
@@ -574,7 +599,7 @@ function attrMeasures(d: AttrDef, sh: Float64Array, allowed: boolean[], wt: numb
 /** Is the attribute filter (or policy) changing anything? */
 export function activeAttrs(f: Filters): AttrDef[] {
   return ATTRS.filter(d => {
-    if (d.key === 'citizenship') return true; // always needed: defines the eligible base
+    if (d.key === 'citizenship' || d.key === 'felony') return true; // always needed: they define the eligible base
     if (d.key === 'voterId') return f.idPolicy !== 'current';
     return f.attrs[d.key].some(x => !x) || (f.weights[d.key] ?? []).some(w => w !== 1);
   });
@@ -602,7 +627,7 @@ export function computeFactors(set: GeoSet, g: number, f: Filters, ctx: ModelCtx
     const i = cellIndex(r, s, a, e);
     const n = cells[i];
     // m1: head-count x vote weight, m2: head-count; tr: turnout odds ratio of the selected vs baseline mix
-    let m1 = 1, m2 = 1, tr = 1, delta = 0, baseMult = 0;
+    let m1 = 1, m2 = 1, tr = 1, delta = 0, baseMult = 0, felBase = 1;
     const coreOk = f.race[r] && f.sex[s] && f.age[a] && f.edu[e];
     const coreW = W.race[r] * W.sex[s] * W.age[a] * W.edu[e];
     for (let j = 0; j < act.length; j++) {
@@ -610,7 +635,10 @@ export function computeFactors(set: GeoSet, g: number, f: Filters, ctx: ModelCtx
       if (!catShares(d, metas[j], set, g, r, s, a, e, ctx, f, stateFips, sh)) continue;
       const m = attrMeasures(d, sh, allowedOf[j], wtOf[j], leans[j], rhos[j], full);
       if (d.key === 'citizenship') {
-        baseMult = a === 0 ? 0 : m.bas[2]; // real-world electorate: adult citizens
+        baseMult = (a === 0 ? 0 : m.bas[2]) * felBase; // real-world electorate: adult citizens...
+        m1 *= m.sel[1]; m2 *= m.sel[2];
+      } else if (d.key === 'felony') {
+        felBase = m.bas[2]; baseMult *= m.bas[2]; // ...not barred by a felony conviction
         m1 *= m.sel[1]; m2 *= m.sel[2];
       } else {
         if (m.bas[2] <= 0) continue;

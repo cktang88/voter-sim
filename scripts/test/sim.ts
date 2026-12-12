@@ -1,7 +1,7 @@
 // Headless engine check: baseline must reproduce actual results; print a few scenarios.
 import { readFileSync } from 'node:fs';
 import { GeoSet } from '../../src/data';
-import { fitBaseModel, idLackIntercepts, defaultFilters } from '../../src/model';
+import { fitBaseModel, idLackIntercepts, defaultFilters, computeFactors } from '../../src/model';
 import type { Filters } from '../../src/model';
 import { buildContests, Engine, simulate } from '../../src/elections';
 import { decodePums } from '../../src/joint';
@@ -49,6 +49,21 @@ const ff = F(); ff.attrs.citizenship = [true, true, true, false, false]; summary
 const fa = F(); fa.attrs.citizenship = [true, true, true, true, true]; summary('All non-citizens can vote', fa);
 summary('All non-citizens vote, R-leaning bound', { ...fa, noncitSens: -1 });
 summary('All non-citizens vote, D-leaning bound', { ...fa, noncitSens: 1 });
+const fx1 = F(); fx1.attrs.felony = [true, true, false, false]; summary('Felony: restore rights after sentence', fx1);
+const fx2 = F(); fx2.attrs.felony = [true, true, true, false]; summary('Felony: restore all but prison', fx2);
+const fx3 = F(); fx3.attrs.felony = [true, true, true, true]; summary('Felony: everyone incl. prison', fx3);
+{
+  // eligible counts: barred by felony law, nationally and in Florida / Tennessee
+  let all = 0, base = 0; const st: Record<string, [number, number]> = {};
+  for (let g = 0; g < sets.states.count; g++) {
+    const fb = engine.baseline('states', g), fo = computeFactors(sets.states, g, fx3, ctx);
+    let a = 0, b = 0; for (let i = 0; i < fb.basePop.length; i++) { a += fo.elig[i]; b += fb.basePop[i]; }
+    all += a; base += b; st[sets.states.meta.ids[g]] = [a, b];
+  }
+  const fmt = (x: [number, number]) => `${((x[0] - x[1]) / 1e3).toFixed(0)}k barred (${(100 * (x[0] - x[1]) / x[0]).toFixed(2)}%)`;
+  console.log(`
+felony: US ${((all - base) / 1e6).toFixed(2)}M barred of ${(all / 1e6).toFixed(1)}M adult citizens; FL ${fmt(st['12'])}; TN ${fmt(st['47'])}; CA ${fmt(st['06'])}; ME ${fmt(st['23'])}`);
+}
 summary('Strict photo ID', { ...F(), idPolicy: 'photo' });
 summary('SAVE Act (DPOC)', { ...F(), idPolicy: 'dpoc' });
 summary('Passport only', { ...F(), idPolicy: 'passport' });
