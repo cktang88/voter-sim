@@ -1,0 +1,3984 @@
+[
+  {
+    "state": "AK",
+    "stateFips": "02",
+    "year": 2026,
+    "class": 2,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Mary Peltola",
+        "party": "D",
+        "votes": 144583,
+        "pct": 50.14
+      },
+      {
+        "name": "Dan S. Sullivan",
+        "party": "R",
+        "votes": 132022,
+        "pct": 45.78
+      },
+      {
+        "name": "Gerald L. Heikes",
+        "party": "R",
+        "votes": 6107,
+        "pct": 2.12
+      },
+      {
+        "name": "Daniel J. Sullivan Jr.",
+        "party": "I",
+        "votes": 4767,
+        "pct": 1.65
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 886,
+        "pct": 0.31
+      }
+    ],
+    "winner": "Mary Peltola",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 288365,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Alaska"
+  },
+  {
+    "state": "AK",
+    "stateFips": "02",
+    "year": 2022,
+    "class": 3,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Lisa Murkowski",
+        "party": "R",
+        "votes": 113495,
+        "pct": 43.37
+      },
+      {
+        "name": "Kelly Tshibaka",
+        "party": "R",
+        "votes": 111480,
+        "pct": 42.6
+      },
+      {
+        "name": "Pat Chesbro",
+        "party": "D",
+        "votes": 27145,
+        "pct": 10.37
+      },
+      {
+        "name": "Buzz Kelley",
+        "party": "R",
+        "votes": 7557,
+        "pct": 2.89
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 2028,
+        "pct": 0.77
+      }
+    ],
+    "winner": "Lisa Murkowski",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 261705,
+    "notes": "Ranked-choice; first-choice votes shown. Final (round 3) result: Murkowski 136,330 (53.70%) vs Tshibaka 117,534 (46.30%). Buzz Kelley withdrew but remained on the ballot.",
+    "source": "https://en.wikipedia.org/wiki/2022_United_States_Senate_election_in_Alaska"
+  },
+  {
+    "state": "AL",
+    "stateFips": "01",
+    "year": 2026,
+    "class": 2,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Barry Moore",
+        "party": "R",
+        "votes": 918207,
+        "pct": 54.68
+      },
+      {
+        "name": "Everett Wess",
+        "party": "D",
+        "votes": 759018,
+        "pct": 45.2
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 2042,
+        "pct": 0.12
+      }
+    ],
+    "winner": "Barry Moore",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 1679267,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Alabama"
+  },
+  {
+    "state": "AL",
+    "stateFips": "01",
+    "year": 2022,
+    "class": 3,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Katie Britt",
+        "party": "R",
+        "votes": 942154,
+        "pct": 66.62
+      },
+      {
+        "name": "Will Boyd",
+        "party": "D",
+        "votes": 436746,
+        "pct": 30.88
+      },
+      {
+        "name": "John Sophocleus",
+        "party": "L",
+        "votes": 32879,
+        "pct": 2.32
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 2459,
+        "pct": 0.17
+      }
+    ],
+    "winner": "Katie Britt",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 1414238,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2022_United_States_Senate_election_in_Alabama"
+  },
+  {
+    "state": "AR",
+    "stateFips": "05",
+    "year": 2026,
+    "class": 2,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Tom Cotton",
+        "party": "R",
+        "votes": 481495,
+        "pct": 54.21
+      },
+      {
+        "name": "Hallie Shoffner",
+        "party": "D",
+        "votes": 377108,
+        "pct": 42.46
+      },
+      {
+        "name": "Jeff Wadlin",
+        "party": "L",
+        "votes": 29539,
+        "pct": 3.33
+      }
+    ],
+    "winner": "Tom Cotton",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 888142,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Arkansas"
+  },
+  {
+    "state": "AR",
+    "stateFips": "05",
+    "year": 2022,
+    "class": 3,
+    "special": false,
+    "candidates": [
+      {
+        "name": "John Boozman",
+        "party": "R",
+        "votes": 592437,
+        "pct": 65.73
+      },
+      {
+        "name": "Natalie James",
+        "party": "D",
+        "votes": 280187,
+        "pct": 31.09
+      },
+      {
+        "name": "Kenneth Cates",
+        "party": "L",
+        "votes": 28682,
+        "pct": 3.18
+      }
+    ],
+    "winner": "John Boozman",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 901306,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2022_United_States_Senate_election_in_Arkansas"
+  },
+  {
+    "state": "AZ",
+    "stateFips": "04",
+    "year": 2024,
+    "class": 1,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Ruben Gallego",
+        "party": "D",
+        "votes": 1676335,
+        "pct": 50.06
+      },
+      {
+        "name": "Kari Lake",
+        "party": "R",
+        "votes": 1595761,
+        "pct": 47.65
+      },
+      {
+        "name": "Eduardo Heredia Quintana",
+        "party": "G",
+        "votes": 75868,
+        "pct": 2.27
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 850,
+        "pct": 0.03
+      }
+    ],
+    "winner": "Ruben Gallego",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 3348814,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_Arizona"
+  },
+  {
+    "state": "AZ",
+    "stateFips": "04",
+    "year": 2022,
+    "class": 3,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Mark Kelly",
+        "party": "D",
+        "votes": 1322027,
+        "pct": 51.39
+      },
+      {
+        "name": "Blake Masters",
+        "party": "R",
+        "votes": 1196308,
+        "pct": 46.51
+      },
+      {
+        "name": "Marc Victor",
+        "party": "L",
+        "votes": 53762,
+        "pct": 2.09
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 197,
+        "pct": 0.01
+      }
+    ],
+    "winner": "Mark Kelly",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 2572294,
+    "notes": "Marc Victor withdrew but remained on the ballot.",
+    "source": "https://en.wikipedia.org/wiki/2022_United_States_Senate_election_in_Arizona"
+  },
+  {
+    "state": "CA",
+    "stateFips": "06",
+    "year": 2024,
+    "class": 1,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Adam Schiff",
+        "party": "D",
+        "votes": 9036252,
+        "pct": 58.87
+      },
+      {
+        "name": "Steve Garvey",
+        "party": "R",
+        "votes": 6312594,
+        "pct": 41.13
+      }
+    ],
+    "winner": "Adam Schiff",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 15348846,
+    "notes": "Regular election for full term (a concurrent special for the remainder of the term had the same top two).",
+    "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_California"
+  },
+  {
+    "state": "CA",
+    "stateFips": "06",
+    "year": 2022,
+    "class": 3,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Alex Padilla",
+        "party": "D",
+        "votes": 6621621,
+        "pct": 61.06
+      },
+      {
+        "name": "Mark Meuser",
+        "party": "R",
+        "votes": 4222029,
+        "pct": 38.94
+      }
+    ],
+    "winner": "Alex Padilla",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 10843650,
+    "notes": "Regular election for full term (a concurrent special for the remainder of the term had the same top two).",
+    "source": "https://en.wikipedia.org/wiki/2022_United_States_Senate_election_in_California"
+  },
+  {
+    "state": "CO",
+    "stateFips": "08",
+    "year": 2026,
+    "class": 2,
+    "special": false,
+    "candidates": [
+      {
+        "name": "John Hickenlooper",
+        "party": "D",
+        "votes": 1629604,
+        "pct": 60.5
+      },
+      {
+        "name": "Mark Baisley",
+        "party": "R",
+        "votes": 942159,
+        "pct": 34.98
+      },
+      {
+        "name": "Bob Chew",
+        "party": "FWD",
+        "votes": 70802,
+        "pct": 2.63
+      },
+      {
+        "name": "Blake Huber",
+        "party": "L",
+        "votes": 33143,
+        "pct": 1.23
+      },
+      {
+        "name": "Adam Withrow",
+        "party": "UNI",
+        "votes": 13717,
+        "pct": 0.51
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 4303,
+        "pct": 0.16
+      }
+    ],
+    "winner": "John Hickenlooper",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 2693728,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Colorado"
+  },
+  {
+    "state": "CO",
+    "stateFips": "08",
+    "year": 2022,
+    "class": 3,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Michael Bennet",
+        "party": "D",
+        "votes": 1397170,
+        "pct": 55.88
+      },
+      {
+        "name": "Joe O'Dea",
+        "party": "R",
+        "votes": 1031693,
+        "pct": 41.26
+      },
+      {
+        "name": "Brian Peotter",
+        "party": "L",
+        "votes": 43534,
+        "pct": 1.74
+      },
+      {
+        "name": "T.J. Cole",
+        "party": "UNI",
+        "votes": 16379,
+        "pct": 0.66
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 11425,
+        "pct": 0.46
+      }
+    ],
+    "winner": "Michael Bennet",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 2500201,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2022_United_States_Senate_election_in_Colorado"
+  },
+  {
+    "state": "CT",
+    "stateFips": "09",
+    "year": 2024,
+    "class": 1,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Chris Murphy",
+        "party": "D",
+        "votes": 1000695,
+        "pct": 58.58
+      },
+      {
+        "name": "Matthew Corey",
+        "party": "R",
+        "votes": 678256,
+        "pct": 39.7
+      },
+      {
+        "name": "Robert F. Hyde",
+        "party": "CGG",
+        "votes": 14879,
+        "pct": 0.87
+      },
+      {
+        "name": "Justin Paglino",
+        "party": "G",
+        "votes": 14422,
+        "pct": 0.84
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 7,
+        "pct": 0.0
+      }
+    ],
+    "winner": "Chris Murphy",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 1708259,
+    "notes": "Chris Murphy fusion ticket: Democratic 953,646, Working Families 47,049.",
+    "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_Connecticut"
+  },
+  {
+    "state": "CT",
+    "stateFips": "09",
+    "year": 2022,
+    "class": 3,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Richard Blumenthal",
+        "party": "D",
+        "votes": 723864,
+        "pct": 57.45
+      },
+      {
+        "name": "Leora Levy",
+        "party": "R",
+        "votes": 535943,
+        "pct": 42.54
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 80,
+        "pct": 0.01
+      }
+    ],
+    "winner": "Richard Blumenthal",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 1259887,
+    "notes": "Richard Blumenthal fusion ticket: Democratic 701,175, Working Families 22,689.",
+    "source": "https://en.wikipedia.org/wiki/2022_United_States_Senate_election_in_Connecticut"
+  },
+  {
+    "state": "DE",
+    "stateFips": "10",
+    "year": 2024,
+    "class": 1,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Lisa Blunt Rochester",
+        "party": "D",
+        "votes": 283298,
+        "pct": 56.59
+      },
+      {
+        "name": "Eric Hansen",
+        "party": "R",
+        "votes": 197753,
+        "pct": 39.5
+      },
+      {
+        "name": "Michael Katz",
+        "party": "IPC",
+        "votes": 19555,
+        "pct": 3.91
+      }
+    ],
+    "winner": "Lisa Blunt Rochester",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 500606,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_Delaware"
+  },
+  {
+    "state": "DE",
+    "stateFips": "10",
+    "year": 2026,
+    "class": 2,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Chris Coons",
+        "party": "D",
+        "votes": 240587,
+        "pct": 63.35
+      },
+      {
+        "name": "Michael Katz",
+        "party": "R",
+        "votes": 137837,
+        "pct": 36.3
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 1330,
+        "pct": 0.35
+      }
+    ],
+    "winner": "Chris Coons",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 379754,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Delaware"
+  },
+  {
+    "state": "FL",
+    "stateFips": "12",
+    "year": 2024,
+    "class": 1,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Rick Scott",
+        "party": "R",
+        "votes": 5977706,
+        "pct": 55.57
+      },
+      {
+        "name": "Debbie Mucarsel-Powell",
+        "party": "D",
+        "votes": 4603077,
+        "pct": 42.79
+      },
+      {
+        "name": "Ben Everidge",
+        "party": "I",
+        "votes": 62683,
+        "pct": 0.58
+      },
+      {
+        "name": "Feena Bonoan",
+        "party": "L",
+        "votes": 57363,
+        "pct": 0.53
+      },
+      {
+        "name": "Tuan TQ Nguyen",
+        "party": "I",
+        "votes": 56586,
+        "pct": 0.53
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 13,
+        "pct": 0.0
+      }
+    ],
+    "winner": "Rick Scott",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 10757428,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_Florida"
+  },
+  {
+    "state": "FL",
+    "stateFips": "12",
+    "year": 2026,
+    "class": 3,
+    "special": true,
+    "candidates": [
+      {
+        "name": "Ashley Moody",
+        "party": "R",
+        "votes": 4211733,
+        "pct": 50.86
+      },
+      {
+        "name": "Angie Nixon",
+        "party": "D",
+        "votes": 3975375,
+        "pct": 48.0
+      },
+      {
+        "name": "Neil J. Gillespie",
+        "party": "I",
+        "votes": 94681,
+        "pct": 1.14
+      }
+    ],
+    "winner": "Ashley Moody",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 8281789,
+    "notes": "Special election for the remainder of Marco Rubio's term (ends Jan 2029).",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_special_election_in_Florida"
+  },
+  {
+    "state": "GA",
+    "stateFips": "13",
+    "year": 2026,
+    "class": 2,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Jon Ossoff",
+        "party": "D",
+        "votes": 2469059,
+        "pct": 59.02
+      },
+      {
+        "name": "Mike Collins",
+        "party": "R",
+        "votes": 1713673,
+        "pct": 40.96
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 631,
+        "pct": 0.02
+      }
+    ],
+    "winner": "Jon Ossoff",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 4183363,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Georgia"
+  },
+  {
+    "state": "GA",
+    "stateFips": "13",
+    "year": 2022,
+    "class": 3,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Raphael Warnock",
+        "party": "D",
+        "votes": 1820633,
+        "pct": 51.4
+      },
+      {
+        "name": "Herschel Walker",
+        "party": "R",
+        "votes": 1721244,
+        "pct": 48.6
+      }
+    ],
+    "winner": "Raphael Warnock",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 3541877,
+    "notes": "Dec 6, 2022 runoff. First round (Nov 8): Warnock 1,946,117 (49.44%), Walker 1,908,442 (48.49%), Chase Oliver (L) 81,365 (2.07%).",
+    "source": "https://en.wikipedia.org/wiki/2022_United_States_Senate_election_in_Georgia"
+  },
+  {
+    "state": "HI",
+    "stateFips": "15",
+    "year": 2024,
+    "class": 1,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Mazie Hirono",
+        "party": "D",
+        "votes": 324194,
+        "pct": 64.61
+      },
+      {
+        "name": "Bob McDermott",
+        "party": "R",
+        "votes": 160075,
+        "pct": 31.9
+      },
+      {
+        "name": "Shelby Billionaire",
+        "party": "WTP",
+        "votes": 9224,
+        "pct": 1.84
+      },
+      {
+        "name": "Emma Pohlman",
+        "party": "G",
+        "votes": 8270,
+        "pct": 1.65
+      }
+    ],
+    "winner": "Mazie Hirono",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 501763,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_Hawaii"
+  },
+  {
+    "state": "HI",
+    "stateFips": "15",
+    "year": 2022,
+    "class": 3,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Brian Schatz",
+        "party": "D",
+        "votes": 290894,
+        "pct": 71.21
+      },
+      {
+        "name": "Bob McDermott",
+        "party": "R",
+        "votes": 106358,
+        "pct": 26.04
+      },
+      {
+        "name": "Feena Bonoan",
+        "party": "L",
+        "votes": 4915,
+        "pct": 1.2
+      },
+      {
+        "name": "Emma Jane Pohlman",
+        "party": "G",
+        "votes": 4142,
+        "pct": 1.01
+      },
+      {
+        "name": "Dan Decker",
+        "party": "AA",
+        "votes": 2208,
+        "pct": 0.54
+      }
+    ],
+    "winner": "Brian Schatz",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 408517,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2022_United_States_Senate_election_in_Hawaii"
+  },
+  {
+    "state": "IA",
+    "stateFips": "19",
+    "year": 2026,
+    "class": 2,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Josh Turek",
+        "party": "D",
+        "votes": 688613,
+        "pct": 50.51
+      },
+      {
+        "name": "Ashley Hinson",
+        "party": "R",
+        "votes": 631276,
+        "pct": 46.3
+      },
+      {
+        "name": "Thomas Laehn",
+        "party": "L",
+        "votes": 41829,
+        "pct": 3.07
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 1653,
+        "pct": 0.12
+      }
+    ],
+    "winner": "Josh Turek",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 1363371,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Iowa"
+  },
+  {
+    "state": "IA",
+    "stateFips": "19",
+    "year": 2022,
+    "class": 3,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Chuck Grassley",
+        "party": "R",
+        "votes": 681501,
+        "pct": 56.01
+      },
+      {
+        "name": "Michael Franken",
+        "party": "D",
+        "votes": 533330,
+        "pct": 43.84
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 1815,
+        "pct": 0.15
+      }
+    ],
+    "winner": "Chuck Grassley",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 1216646,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2022_United_States_Senate_election_in_Iowa"
+  },
+  {
+    "state": "ID",
+    "stateFips": "16",
+    "year": 2026,
+    "class": 2,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Jim Risch",
+        "party": "R",
+        "votes": 402983,
+        "pct": 56.5
+      },
+      {
+        "name": "Todd Achilles",
+        "party": "I",
+        "votes": 239422,
+        "pct": 33.57
+      },
+      {
+        "name": "Natalie Fleming",
+        "party": "I",
+        "votes": 50134,
+        "pct": 7.03
+      },
+      {
+        "name": "Matt Loesby",
+        "party": "L",
+        "votes": 20742,
+        "pct": 2.91
+      }
+    ],
+    "winner": "Jim Risch",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 713281,
+    "notes": "Democratic nominee David Roth withdrew (July 28); former Democratic state rep. Todd Achilles ran as an independent. No Democrat on the ballot.",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Idaho"
+  },
+  {
+    "state": "ID",
+    "stateFips": "16",
+    "year": 2022,
+    "class": 3,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Mike Crapo",
+        "party": "R",
+        "votes": 358539,
+        "pct": 60.68
+      },
+      {
+        "name": "David Roth",
+        "party": "D",
+        "votes": 169808,
+        "pct": 28.74
+      },
+      {
+        "name": "Scott Cleveland",
+        "party": "I",
+        "votes": 49917,
+        "pct": 8.45
+      },
+      {
+        "name": "Ray Writz",
+        "party": "C",
+        "votes": 8500,
+        "pct": 1.44
+      },
+      {
+        "name": "Idaho Sierra Law",
+        "party": "L",
+        "votes": 4126,
+        "pct": 0.7
+      }
+    ],
+    "winner": "Mike Crapo",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 590890,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2022_United_States_Senate_election_in_Idaho"
+  },
+  {
+    "state": "IL",
+    "stateFips": "17",
+    "year": 2026,
+    "class": 2,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Juliana Stratton",
+        "party": "D",
+        "votes": 2627752,
+        "pct": 62.07
+      },
+      {
+        "name": "Don Tracy",
+        "party": "R",
+        "votes": 1538203,
+        "pct": 36.33
+      },
+      {
+        "name": "Whitfield Harrington Jr.",
+        "party": "AC",
+        "votes": 67622,
+        "pct": 1.6
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 7,
+        "pct": 0.0
+      }
+    ],
+    "winner": "Juliana Stratton",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 4233584,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Illinois"
+  },
+  {
+    "state": "IL",
+    "stateFips": "17",
+    "year": 2022,
+    "class": 3,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Tammy Duckworth",
+        "party": "D",
+        "votes": 2329136,
+        "pct": 56.82
+      },
+      {
+        "name": "Kathy Salvi",
+        "party": "R",
+        "votes": 1701055,
+        "pct": 41.5
+      },
+      {
+        "name": "Bill Redpath",
+        "party": "L",
+        "votes": 68671,
+        "pct": 1.68
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 34,
+        "pct": 0.0
+      }
+    ],
+    "winner": "Tammy Duckworth",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 4098896,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2022_United_States_Senate_election_in_Illinois"
+  },
+  {
+    "state": "IN",
+    "stateFips": "18",
+    "year": 2024,
+    "class": 1,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Jim Banks",
+        "party": "R",
+        "votes": 1659416,
+        "pct": 58.64
+      },
+      {
+        "name": "Valerie McCray",
+        "party": "D",
+        "votes": 1097061,
+        "pct": 38.77
+      },
+      {
+        "name": "Andrew Horning",
+        "party": "L",
+        "votes": 73233,
+        "pct": 2.59
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 187,
+        "pct": 0.01
+      }
+    ],
+    "winner": "Jim Banks",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 2829897,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_Indiana"
+  },
+  {
+    "state": "IN",
+    "stateFips": "18",
+    "year": 2022,
+    "class": 3,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Todd Young",
+        "party": "R",
+        "votes": 1090165,
+        "pct": 58.62
+      },
+      {
+        "name": "Thomas McDermott Jr.",
+        "party": "D",
+        "votes": 704411,
+        "pct": 37.87
+      },
+      {
+        "name": "James Sceniak",
+        "party": "L",
+        "votes": 63814,
+        "pct": 3.43
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 1461,
+        "pct": 0.08
+      }
+    ],
+    "winner": "Todd Young",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 1859851,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2022_United_States_Senate_election_in_Indiana"
+  },
+  {
+    "state": "KS",
+    "stateFips": "20",
+    "year": 2026,
+    "class": 2,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Adam Hamilton",
+        "party": "D",
+        "votes": 572401,
+        "pct": 51.17
+      },
+      {
+        "name": "Roger Marshall",
+        "party": "R",
+        "votes": 512385,
+        "pct": 45.8
+      },
+      {
+        "name": "David Graham",
+        "party": "L",
+        "votes": 33947,
+        "pct": 3.03
+      }
+    ],
+    "winner": "Adam Hamilton",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 1118733,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Kansas"
+  },
+  {
+    "state": "KS",
+    "stateFips": "20",
+    "year": 2022,
+    "class": 3,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Jerry Moran",
+        "party": "R",
+        "votes": 602976,
+        "pct": 60.0
+      },
+      {
+        "name": "Mark Holland",
+        "party": "D",
+        "votes": 372214,
+        "pct": 37.04
+      },
+      {
+        "name": "David Graham",
+        "party": "L",
+        "votes": 29766,
+        "pct": 2.96
+      }
+    ],
+    "winner": "Jerry Moran",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 1004956,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2022_United_States_Senate_election_in_Kansas"
+  },
+  {
+    "state": "KY",
+    "stateFips": "21",
+    "year": 2026,
+    "class": 2,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Andy Barr",
+        "party": "R",
+        "votes": 784870,
+        "pct": 54.99
+      },
+      {
+        "name": "Charles Booker",
+        "party": "D",
+        "votes": 612357,
+        "pct": 42.9
+      },
+      {
+        "name": "Christopher Campbell",
+        "party": "KY",
+        "votes": 29892,
+        "pct": 2.09
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 261,
+        "pct": 0.02
+      }
+    ],
+    "winner": "Andy Barr",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 1427380,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Kentucky"
+  },
+  {
+    "state": "KY",
+    "stateFips": "21",
+    "year": 2022,
+    "class": 3,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Rand Paul",
+        "party": "R",
+        "votes": 913326,
+        "pct": 61.8
+      },
+      {
+        "name": "Charles Booker",
+        "party": "D",
+        "votes": 564311,
+        "pct": 38.19
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 193,
+        "pct": 0.01
+      }
+    ],
+    "winner": "Rand Paul",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 1477830,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2022_United_States_Senate_election_in_Kentucky"
+  },
+  {
+    "state": "LA",
+    "stateFips": "22",
+    "year": 2026,
+    "class": 2,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Julia Letlow",
+        "party": "R",
+        "votes": 746466,
+        "pct": 50.88
+      },
+      {
+        "name": "Jamie Davis",
+        "party": "D",
+        "votes": 720516,
+        "pct": 49.12
+      }
+    ],
+    "winner": "Julia Letlow",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 1466982,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Louisiana"
+  },
+  {
+    "state": "LA",
+    "stateFips": "22",
+    "year": 2022,
+    "class": 3,
+    "special": false,
+    "candidates": [
+      {
+        "name": "John Kennedy",
+        "party": "R",
+        "votes": 851568,
+        "pct": 61.56
+      },
+      {
+        "name": "Gary Chambers",
+        "party": "D",
+        "votes": 246933,
+        "pct": 17.85
+      },
+      {
+        "name": "Luke Mixon",
+        "party": "D",
+        "votes": 182887,
+        "pct": 13.22
+      },
+      {
+        "name": "Syrita Steib",
+        "party": "D",
+        "votes": 31568,
+        "pct": 2.28
+      },
+      {
+        "name": "Devin Lance Graham",
+        "party": "R",
+        "votes": 25275,
+        "pct": 1.83
+      },
+      {
+        "name": "MV \"Vinny\" Mendoza",
+        "party": "D",
+        "votes": 11910,
+        "pct": 0.86
+      },
+      {
+        "name": "Beryl Billiot",
+        "party": "I",
+        "votes": 9378,
+        "pct": 0.68
+      },
+      {
+        "name": "Salvador P. Rodriguez",
+        "party": "D",
+        "votes": 7767,
+        "pct": 0.56
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 16004,
+        "pct": 1.16
+      }
+    ],
+    "winner": "John Kennedy",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 1383290,
+    "notes": "Louisiana jungle primary (Nov 8, 2022); Kennedy won outright with a majority, no runoff.",
+    "source": "https://en.wikipedia.org/wiki/2022_United_States_Senate_election_in_Louisiana"
+  },
+  {
+    "state": "MA",
+    "stateFips": "25",
+    "year": 2024,
+    "class": 1,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Elizabeth Warren",
+        "party": "D",
+        "votes": 2041668,
+        "pct": 59.81
+      },
+      {
+        "name": "John Deaton",
+        "party": "R",
+        "votes": 1365440,
+        "pct": 40.0
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 6221,
+        "pct": 0.18
+      }
+    ],
+    "winner": "Elizabeth Warren",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 3413329,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_Massachusetts"
+  },
+  {
+    "state": "MA",
+    "stateFips": "25",
+    "year": 2026,
+    "class": 2,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Ed Markey",
+        "party": "D",
+        "votes": 1718276,
+        "pct": 63.68
+      },
+      {
+        "name": "John Deaton",
+        "party": "R",
+        "votes": 855969,
+        "pct": 31.72
+      },
+      {
+        "name": "Shiva Ayyadurai",
+        "party": "I",
+        "votes": 61085,
+        "pct": 2.26
+      },
+      {
+        "name": "Joe Tache",
+        "party": "PSL",
+        "votes": 59097,
+        "pct": 2.19
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 3811,
+        "pct": 0.14
+      }
+    ],
+    "winner": "Ed Markey",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 2698238,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Massachusetts"
+  },
+  {
+    "state": "MD",
+    "stateFips": "24",
+    "year": 2024,
+    "class": 1,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Angela Alsobrooks",
+        "party": "D",
+        "votes": 1650912,
+        "pct": 54.64
+      },
+      {
+        "name": "Larry Hogan",
+        "party": "R",
+        "votes": 1294344,
+        "pct": 42.84
+      },
+      {
+        "name": "Mike Scott",
+        "party": "L",
+        "votes": 69396,
+        "pct": 2.3
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 6726,
+        "pct": 0.22
+      }
+    ],
+    "winner": "Angela Alsobrooks",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 3021378,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_Maryland"
+  },
+  {
+    "state": "MD",
+    "stateFips": "24",
+    "year": 2022,
+    "class": 3,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Chris Van Hollen",
+        "party": "D",
+        "votes": 1316897,
+        "pct": 65.77
+      },
+      {
+        "name": "Chris Chaffee",
+        "party": "R",
+        "votes": 682293,
+        "pct": 34.07
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 3146,
+        "pct": 0.16
+      }
+    ],
+    "winner": "Chris Van Hollen",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 2002336,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2022_United_States_Senate_election_in_Maryland"
+  },
+  {
+    "state": "ME",
+    "stateFips": "23",
+    "year": 2024,
+    "class": 1,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Angus King",
+        "party": "I",
+        "votes": 427331,
+        "pct": 52.06
+      },
+      {
+        "name": "Demi Kouzounas",
+        "party": "R",
+        "votes": 284338,
+        "pct": 34.64
+      },
+      {
+        "name": "David Costello",
+        "party": "D",
+        "votes": 88891,
+        "pct": 10.83
+      },
+      {
+        "name": "Jason Cherry",
+        "party": "I",
+        "votes": 20222,
+        "pct": 2.46
+      }
+    ],
+    "winner": "Angus King",
+    "winnerParty": "I",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 820782,
+    "notes": "King is an independent who caucuses with Democrats.",
+    "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_Maine"
+  },
+  {
+    "state": "ME",
+    "stateFips": "23",
+    "year": 2026,
+    "class": 2,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Troy Jackson",
+        "party": "D",
+        "votes": 379629,
+        "pct": 52.82
+      },
+      {
+        "name": "Susan Collins",
+        "party": "R",
+        "votes": 338596,
+        "pct": 47.11
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 527,
+        "pct": 0.07
+      }
+    ],
+    "winner": "Troy Jackson",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 718752,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Maine"
+  },
+  {
+    "state": "MI",
+    "stateFips": "26",
+    "year": 2024,
+    "class": 1,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Elissa Slotkin",
+        "party": "D",
+        "votes": 2712686,
+        "pct": 48.64
+      },
+      {
+        "name": "Mike Rogers",
+        "party": "R",
+        "votes": 2693680,
+        "pct": 48.3
+      },
+      {
+        "name": "Joseph Solis-Mullen",
+        "party": "L",
+        "votes": 56697,
+        "pct": 1.02
+      },
+      {
+        "name": "Douglas Marsh",
+        "party": "G",
+        "votes": 53978,
+        "pct": 0.97
+      },
+      {
+        "name": "Dave Stein",
+        "party": "UST",
+        "votes": 41363,
+        "pct": 0.74
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 18779,
+        "pct": 0.34
+      }
+    ],
+    "winner": "Elissa Slotkin",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 5577183,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_Michigan"
+  },
+  {
+    "state": "MI",
+    "stateFips": "26",
+    "year": 2026,
+    "class": 2,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Abdul El-Sayed",
+        "party": "D",
+        "votes": 2521908,
+        "pct": 52.56
+      },
+      {
+        "name": "Mike Rogers",
+        "party": "R",
+        "votes": 2180444,
+        "pct": 45.44
+      },
+      {
+        "name": "Lydia Christensen",
+        "party": "L",
+        "votes": 49699,
+        "pct": 1.04
+      },
+      {
+        "name": "Tim Long",
+        "party": "UST",
+        "votes": 26535,
+        "pct": 0.55
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 19817,
+        "pct": 0.41
+      }
+    ],
+    "winner": "Abdul El-Sayed",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 4798403,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Michigan"
+  },
+  {
+    "state": "MN",
+    "stateFips": "27",
+    "year": 2024,
+    "class": 1,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Amy Klobuchar",
+        "party": "D",
+        "votes": 1792441,
+        "pct": 56.2
+      },
+      {
+        "name": "Royce White",
+        "party": "R",
+        "votes": 1291712,
+        "pct": 40.5
+      },
+      {
+        "name": "Rebecca Whiting",
+        "party": "L",
+        "votes": 55215,
+        "pct": 1.73
+      },
+      {
+        "name": "Joyce Lacey",
+        "party": "IND",
+        "votes": 46377,
+        "pct": 1.45
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 3578,
+        "pct": 0.11
+      }
+    ],
+    "winner": "Amy Klobuchar",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 3189323,
+    "notes": "Klobuchar was elected Governor of Minnesota in 2026 and plans to resign in Jan 2027; a DFL governor appoints an interim successor until a Nov 2027 special election.",
+    "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_Minnesota"
+  },
+  {
+    "state": "MN",
+    "stateFips": "27",
+    "year": 2026,
+    "class": 2,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Peggy Flanagan",
+        "party": "D",
+        "votes": 1521835,
+        "pct": 53.72
+      },
+      {
+        "name": "Michele Tafoya",
+        "party": "R",
+        "votes": 1233592,
+        "pct": 43.55
+      },
+      {
+        "name": "Marisa Simonetti",
+        "party": "I",
+        "votes": 41589,
+        "pct": 1.47
+      },
+      {
+        "name": "Rebecca Whiting",
+        "party": "L",
+        "votes": 32500,
+        "pct": 1.15
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 3352,
+        "pct": 0.12
+      }
+    ],
+    "winner": "Peggy Flanagan",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 2832868,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Minnesota"
+  },
+  {
+    "state": "MO",
+    "stateFips": "29",
+    "year": 2024,
+    "class": 1,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Josh Hawley",
+        "party": "R",
+        "votes": 1651907,
+        "pct": 55.57
+      },
+      {
+        "name": "Lucas Kunce",
+        "party": "D",
+        "votes": 1243728,
+        "pct": 41.84
+      },
+      {
+        "name": "W.C. Young",
+        "party": "L",
+        "votes": 35671,
+        "pct": 1.2
+      },
+      {
+        "name": "Jared Young",
+        "party": "BP",
+        "votes": 21111,
+        "pct": 0.71
+      },
+      {
+        "name": "Nathan Kline",
+        "party": "G",
+        "votes": 20123,
+        "pct": 0.68
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 19,
+        "pct": 0.0
+      }
+    ],
+    "winner": "Josh Hawley",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 2972559,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_Missouri"
+  },
+  {
+    "state": "MO",
+    "stateFips": "29",
+    "year": 2022,
+    "class": 3,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Eric Schmitt",
+        "party": "R",
+        "votes": 1146966,
+        "pct": 55.43
+      },
+      {
+        "name": "Trudy Busch Valentine",
+        "party": "D",
+        "votes": 872694,
+        "pct": 42.18
+      },
+      {
+        "name": "Jonathan Dine",
+        "party": "L",
+        "votes": 34821,
+        "pct": 1.68
+      },
+      {
+        "name": "Paul Venable",
+        "party": "C",
+        "votes": 14608,
+        "pct": 0.71
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 41,
+        "pct": 0.0
+      }
+    ],
+    "winner": "Eric Schmitt",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 2069130,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2022_United_States_Senate_election_in_Missouri"
+  },
+  {
+    "state": "MS",
+    "stateFips": "28",
+    "year": 2024,
+    "class": 1,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Roger Wicker",
+        "party": "R",
+        "votes": 763420,
+        "pct": 62.81
+      },
+      {
+        "name": "Ty Pinkins",
+        "party": "D",
+        "votes": 451981,
+        "pct": 37.19
+      }
+    ],
+    "winner": "Roger Wicker",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 1215401,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_Mississippi"
+  },
+  {
+    "state": "MS",
+    "stateFips": "28",
+    "year": 2026,
+    "class": 2,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Scott Colom",
+        "party": "D",
+        "votes": 480153,
+        "pct": 49.36
+      },
+      {
+        "name": "Cindy Hyde-Smith",
+        "party": "R",
+        "votes": 472122,
+        "pct": 48.54
+      },
+      {
+        "name": "Ty Pinkins",
+        "party": "I",
+        "votes": 20469,
+        "pct": 2.1
+      }
+    ],
+    "winner": "Scott Colom",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 972744,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Mississippi"
+  },
+  {
+    "state": "MT",
+    "stateFips": "30",
+    "year": 2024,
+    "class": 1,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Tim Sheehy",
+        "party": "R",
+        "votes": 319682,
+        "pct": 52.64
+      },
+      {
+        "name": "Jon Tester",
+        "party": "D",
+        "votes": 276305,
+        "pct": 45.5
+      },
+      {
+        "name": "Sid Daoud",
+        "party": "L",
+        "votes": 7272,
+        "pct": 1.2
+      },
+      {
+        "name": "Robert Barb",
+        "party": "G",
+        "votes": 4003,
+        "pct": 0.66
+      }
+    ],
+    "winner": "Tim Sheehy",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 607262,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_Montana"
+  },
+  {
+    "state": "MT",
+    "stateFips": "30",
+    "year": 2026,
+    "class": 2,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Kurt Alme",
+        "party": "R",
+        "votes": 235693,
+        "pct": 48.15
+      },
+      {
+        "name": "Seth Bodnar",
+        "party": "I",
+        "votes": 184574,
+        "pct": 37.7
+      },
+      {
+        "name": "Alani Bankhead",
+        "party": "D",
+        "votes": 59984,
+        "pct": 12.25
+      },
+      {
+        "name": "Kyle Austin",
+        "party": "L",
+        "votes": 9018,
+        "pct": 1.84
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 261,
+        "pct": 0.05
+      }
+    ],
+    "winner": "Kurt Alme",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 489530,
+    "notes": "Independent Seth Bodnar ran with support from many local Democrats; Democratic nominee Alani Bankhead stayed on the ballot.",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Montana"
+  },
+  {
+    "state": "NC",
+    "stateFips": "37",
+    "year": 2026,
+    "class": 2,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Roy Cooper",
+        "party": "D",
+        "votes": 2480649,
+        "pct": 58.75
+      },
+      {
+        "name": "Michael Whatley",
+        "party": "R",
+        "votes": 1648867,
+        "pct": 39.05
+      },
+      {
+        "name": "Shannon W. Bray",
+        "party": "L",
+        "votes": 56085,
+        "pct": 1.33
+      },
+      {
+        "name": "Michael Dublin",
+        "party": "G",
+        "votes": 36713,
+        "pct": 0.87
+      }
+    ],
+    "winner": "Roy Cooper",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 4222314,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_North_Carolina"
+  },
+  {
+    "state": "NC",
+    "stateFips": "37",
+    "year": 2022,
+    "class": 3,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Ted Budd",
+        "party": "R",
+        "votes": 1905786,
+        "pct": 50.5
+      },
+      {
+        "name": "Cheri Beasley",
+        "party": "D",
+        "votes": 1784049,
+        "pct": 47.27
+      },
+      {
+        "name": "Shannon W. Bray",
+        "party": "L",
+        "votes": 51640,
+        "pct": 1.37
+      },
+      {
+        "name": "Matthew Hoh",
+        "party": "G",
+        "votes": 29934,
+        "pct": 0.79
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 2515,
+        "pct": 0.07
+      }
+    ],
+    "winner": "Ted Budd",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 3773924,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2022_United_States_Senate_election_in_North_Carolina"
+  },
+  {
+    "state": "ND",
+    "stateFips": "38",
+    "year": 2024,
+    "class": 1,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Kevin Cramer",
+        "party": "R",
+        "votes": 241569,
+        "pct": 66.31
+      },
+      {
+        "name": "Katrina Christiansen",
+        "party": "D",
+        "votes": 121602,
+        "pct": 33.38
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 1156,
+        "pct": 0.32
+      }
+    ],
+    "winner": "Kevin Cramer",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 364327,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_North_Dakota"
+  },
+  {
+    "state": "ND",
+    "stateFips": "38",
+    "year": 2022,
+    "class": 3,
+    "special": false,
+    "candidates": [
+      {
+        "name": "John Hoeven",
+        "party": "R",
+        "votes": 135474,
+        "pct": 56.41
+      },
+      {
+        "name": "Katrina Christiansen",
+        "party": "D",
+        "votes": 59995,
+        "pct": 24.98
+      },
+      {
+        "name": "Rick Becker",
+        "party": "I",
+        "votes": 44406,
+        "pct": 18.49
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 265,
+        "pct": 0.11
+      }
+    ],
+    "winner": "John Hoeven",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 240140,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2022_United_States_Senate_election_in_North_Dakota"
+  },
+  {
+    "state": "NE",
+    "stateFips": "31",
+    "year": 2024,
+    "class": 1,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Deb Fischer",
+        "party": "R",
+        "votes": 499124,
+        "pct": 53.19
+      },
+      {
+        "name": "Dan Osborn",
+        "party": "I",
+        "votes": 436493,
+        "pct": 46.52
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 2719,
+        "pct": 0.29
+      }
+    ],
+    "winner": "Deb Fischer",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 938336,
+    "notes": "No Democratic nominee; Democrats backed independent Dan Osborn, who said he would not caucus with either party.",
+    "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_Nebraska"
+  },
+  {
+    "state": "NE",
+    "stateFips": "31",
+    "year": 2026,
+    "class": 2,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Pete Ricketts",
+        "party": "R",
+        "votes": 382401,
+        "pct": 49.84
+      },
+      {
+        "name": "Dan Osborn",
+        "party": "I",
+        "votes": 338741,
+        "pct": 44.15
+      },
+      {
+        "name": "Robin Richards",
+        "party": "WP",
+        "votes": 20045,
+        "pct": 2.61
+      },
+      {
+        "name": "Mike Marvin",
+        "party": "LMN",
+        "votes": 16737,
+        "pct": 2.18
+      },
+      {
+        "name": "Chuck Conboy",
+        "party": "AF",
+        "votes": 9278,
+        "pct": 1.21
+      }
+    ],
+    "winner": "Pete Ricketts",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 767202,
+    "notes": "Democratic nominee Cindy Burbank withdrew (July 17); state Democratic chair endorsed independent Dan Osborn. No Democrat on the ballot. Mike Marvin withdrew but remained on the ballot.",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Nebraska"
+  },
+  {
+    "state": "NH",
+    "stateFips": "33",
+    "year": 2026,
+    "class": 2,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Chris Pappas",
+        "party": "D",
+        "votes": 356425,
+        "pct": 55.87
+      },
+      {
+        "name": "John E. Sununu",
+        "party": "R",
+        "votes": 268682,
+        "pct": 42.11
+      },
+      {
+        "name": "Edmond J. LaPlante Jr.",
+        "party": "C",
+        "votes": 12081,
+        "pct": 1.89
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 792,
+        "pct": 0.12
+      }
+    ],
+    "winner": "Chris Pappas",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 637980,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_New_Hampshire"
+  },
+  {
+    "state": "NH",
+    "stateFips": "33",
+    "year": 2022,
+    "class": 3,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Maggie Hassan",
+        "party": "D",
+        "votes": 332490,
+        "pct": 53.54
+      },
+      {
+        "name": "Don Bolduc",
+        "party": "R",
+        "votes": 275631,
+        "pct": 44.39
+      },
+      {
+        "name": "Jeremy Kauffman",
+        "party": "L",
+        "votes": 12390,
+        "pct": 2.0
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 464,
+        "pct": 0.07
+      }
+    ],
+    "winner": "Maggie Hassan",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 620975,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2022_United_States_Senate_election_in_New_Hampshire"
+  },
+  {
+    "state": "NJ",
+    "stateFips": "34",
+    "year": 2024,
+    "class": 1,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Andy Kim",
+        "party": "D",
+        "votes": 2161491,
+        "pct": 53.61
+      },
+      {
+        "name": "Curtis Bashaw",
+        "party": "R",
+        "votes": 1773589,
+        "pct": 43.99
+      },
+      {
+        "name": "Christina Khalil",
+        "party": "G",
+        "votes": 45443,
+        "pct": 1.13
+      },
+      {
+        "name": "Kenneth Kaplan",
+        "party": "L",
+        "votes": 24242,
+        "pct": 0.6
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 27030,
+        "pct": 0.67
+      }
+    ],
+    "winner": "Andy Kim",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 4031795,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_New_Jersey"
+  },
+  {
+    "state": "NJ",
+    "stateFips": "34",
+    "year": 2026,
+    "class": 2,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Cory Booker",
+        "party": "D",
+        "votes": 1873538,
+        "pct": 62.64
+      },
+      {
+        "name": "Justin Murphy",
+        "party": "R",
+        "votes": 1038633,
+        "pct": 34.73
+      },
+      {
+        "name": "Veronica Fernandez",
+        "party": "ETC",
+        "votes": 50185,
+        "pct": 1.68
+      },
+      {
+        "name": "Joanne Kuniansky",
+        "party": "SW",
+        "votes": 28485,
+        "pct": 0.95
+      }
+    ],
+    "winner": "Cory Booker",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 2990841,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_New_Jersey"
+  },
+  {
+    "state": "NM",
+    "stateFips": "35",
+    "year": 2024,
+    "class": 1,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Martin Heinrich",
+        "party": "D",
+        "votes": 497333,
+        "pct": 55.06
+      },
+      {
+        "name": "Nella Domenici",
+        "party": "R",
+        "votes": 405978,
+        "pct": 44.94
+      }
+    ],
+    "winner": "Martin Heinrich",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 903311,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_New_Mexico"
+  },
+  {
+    "state": "NM",
+    "stateFips": "35",
+    "year": 2026,
+    "class": 2,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Ben Ray Luján",
+        "party": "D",
+        "votes": 459052,
+        "pct": 63.27
+      },
+      {
+        "name": "Larry Marker",
+        "party": "R",
+        "votes": 266524,
+        "pct": 36.73
+      }
+    ],
+    "winner": "Ben Ray Luján",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 725576,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_New_Mexico"
+  },
+  {
+    "state": "NV",
+    "stateFips": "32",
+    "year": 2024,
+    "class": 1,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Jacky Rosen",
+        "party": "D",
+        "votes": 701105,
+        "pct": 47.87
+      },
+      {
+        "name": "Sam Brown",
+        "party": "R",
+        "votes": 677046,
+        "pct": 46.22
+      },
+      {
+        "name": "Janine Hansen",
+        "party": "IA",
+        "votes": 21316,
+        "pct": 1.46
+      },
+      {
+        "name": "Chris Cunningham",
+        "party": "L",
+        "votes": 20881,
+        "pct": 1.43
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 44380,
+        "pct": 3.03
+      }
+    ],
+    "winner": "Jacky Rosen",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 1464728,
+    "notes": "'Others' includes None of These Candidates (44,380 votes).",
+    "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_Nevada"
+  },
+  {
+    "state": "NV",
+    "stateFips": "32",
+    "year": 2022,
+    "class": 3,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Catherine Cortez Masto",
+        "party": "D",
+        "votes": 498316,
+        "pct": 48.81
+      },
+      {
+        "name": "Adam Laxalt",
+        "party": "R",
+        "votes": 490388,
+        "pct": 48.04
+      },
+      {
+        "name": "Barry Lindemann",
+        "party": "I",
+        "votes": 8075,
+        "pct": 0.79
+      },
+      {
+        "name": "Neil Scott",
+        "party": "L",
+        "votes": 6422,
+        "pct": 0.63
+      },
+      {
+        "name": "Barry Rubinson",
+        "party": "IA",
+        "votes": 5208,
+        "pct": 0.51
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 12441,
+        "pct": 1.22
+      }
+    ],
+    "winner": "Catherine Cortez Masto",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 1020850,
+    "notes": "'Others' includes None of These Candidates (12,441 votes).",
+    "source": "https://en.wikipedia.org/wiki/2022_United_States_Senate_election_in_Nevada"
+  },
+  {
+    "state": "NY",
+    "stateFips": "36",
+    "year": 2024,
+    "class": 1,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Kirsten Gillibrand",
+        "party": "D",
+        "votes": 4711298,
+        "pct": 58.82
+      },
+      {
+        "name": "Mike Sapraicone",
+        "party": "R",
+        "votes": 3246114,
+        "pct": 40.52
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 52905,
+        "pct": 0.66
+      }
+    ],
+    "winner": "Kirsten Gillibrand",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 8010317,
+    "notes": "Kirsten Gillibrand fusion ticket: Democratic 4,318,903, Working Families 392,395. Mike Sapraicone fusion ticket: Republican 2,917,044, Conservative 329,070.",
+    "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_New_York"
+  },
+  {
+    "state": "NY",
+    "stateFips": "36",
+    "year": 2022,
+    "class": 3,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Chuck Schumer",
+        "party": "D",
+        "votes": 3320561,
+        "pct": 56.74
+      },
+      {
+        "name": "Joe Pinion",
+        "party": "R",
+        "votes": 2501151,
+        "pct": 42.73
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 30995,
+        "pct": 0.53
+      }
+    ],
+    "winner": "Chuck Schumer",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 5852707,
+    "notes": "Chuck Schumer fusion ticket: Democratic 3,022,822, Working Families 297,739. Joe Pinion fusion ticket: Republican 2,204,499, Conservative 296,652.",
+    "source": "https://en.wikipedia.org/wiki/2022_United_States_Senate_election_in_New_York"
+  },
+  {
+    "state": "OH",
+    "stateFips": "39",
+    "year": 2024,
+    "class": 1,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Bernie Moreno",
+        "party": "R",
+        "votes": 2857383,
+        "pct": 50.09
+      },
+      {
+        "name": "Sherrod Brown",
+        "party": "D",
+        "votes": 2650949,
+        "pct": 46.47
+      },
+      {
+        "name": "Don Kissick",
+        "party": "L",
+        "votes": 195648,
+        "pct": 3.43
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 640,
+        "pct": 0.01
+      }
+    ],
+    "winner": "Bernie Moreno",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 5704620,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_Ohio"
+  },
+  {
+    "state": "OH",
+    "stateFips": "39",
+    "year": 2026,
+    "class": 3,
+    "special": true,
+    "candidates": [
+      {
+        "name": "Sherrod Brown",
+        "party": "D",
+        "votes": 2354302,
+        "pct": 50.24
+      },
+      {
+        "name": "Jon Husted",
+        "party": "R",
+        "votes": 2104029,
+        "pct": 44.9
+      },
+      {
+        "name": "Bill Redpath",
+        "party": "L",
+        "votes": 130892,
+        "pct": 2.79
+      },
+      {
+        "name": "Greg Levy",
+        "party": "I",
+        "votes": 96506,
+        "pct": 2.06
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 372,
+        "pct": 0.01
+      }
+    ],
+    "winner": "Sherrod Brown",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 4686101,
+    "notes": "Special election for the remainder of JD Vance's term (ends Jan 2029).",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_special_election_in_Ohio"
+  },
+  {
+    "state": "OK",
+    "stateFips": "40",
+    "year": 2026,
+    "class": 2,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Kevin Hern",
+        "party": "R",
+        "votes": 639860,
+        "pct": 57.2
+      },
+      {
+        "name": "N'Kiyla Jasmine Thomas",
+        "party": "D",
+        "votes": 439522,
+        "pct": 39.29
+      },
+      {
+        "name": "Curtis Stinnett",
+        "party": "I",
+        "votes": 14635,
+        "pct": 1.31
+      },
+      {
+        "name": "Ron Meinhardt",
+        "party": "I",
+        "votes": 14504,
+        "pct": 1.3
+      },
+      {
+        "name": "Sevier White",
+        "party": "L",
+        "votes": 10209,
+        "pct": 0.91
+      }
+    ],
+    "winner": "Kevin Hern",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 1118730,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Oklahoma"
+  },
+  {
+    "state": "OK",
+    "stateFips": "40",
+    "year": 2022,
+    "class": 3,
+    "special": false,
+    "candidates": [
+      {
+        "name": "James Lankford",
+        "party": "R",
+        "votes": 739960,
+        "pct": 64.3
+      },
+      {
+        "name": "Madison Horn",
+        "party": "D",
+        "votes": 369370,
+        "pct": 32.1
+      },
+      {
+        "name": "Michael Delaney",
+        "party": "I",
+        "votes": 20907,
+        "pct": 1.82
+      },
+      {
+        "name": "Kenneth Blevins",
+        "party": "L",
+        "votes": 20495,
+        "pct": 1.78
+      }
+    ],
+    "winner": "James Lankford",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 1150732,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2022_United_States_Senate_election_in_Oklahoma"
+  },
+  {
+    "state": "OR",
+    "stateFips": "41",
+    "year": 2026,
+    "class": 2,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Jeff Merkley",
+        "party": "D",
+        "votes": 1151954,
+        "pct": 58.14
+      },
+      {
+        "name": "David Brock Smith",
+        "party": "R",
+        "votes": 762718,
+        "pct": 38.5
+      },
+      {
+        "name": "Chris Henry",
+        "party": "PRO",
+        "votes": 44946,
+        "pct": 2.27
+      },
+      {
+        "name": "Gary Dye",
+        "party": "L",
+        "votes": 20351,
+        "pct": 1.03
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 1366,
+        "pct": 0.07
+      }
+    ],
+    "winner": "Jeff Merkley",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 1981335,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Oregon"
+  },
+  {
+    "state": "OR",
+    "stateFips": "41",
+    "year": 2022,
+    "class": 3,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Ron Wyden",
+        "party": "D",
+        "votes": 1076424,
+        "pct": 55.83
+      },
+      {
+        "name": "Jo Rae Perkins",
+        "party": "R",
+        "votes": 788991,
+        "pct": 40.92
+      },
+      {
+        "name": "Chris Henry",
+        "party": "PRO",
+        "votes": 36883,
+        "pct": 1.91
+      },
+      {
+        "name": "Dan Pulju",
+        "party": "G",
+        "votes": 23454,
+        "pct": 1.22
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 2197,
+        "pct": 0.11
+      }
+    ],
+    "winner": "Ron Wyden",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 1927949,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2022_United_States_Senate_election_in_Oregon"
+  },
+  {
+    "state": "PA",
+    "stateFips": "42",
+    "year": 2024,
+    "class": 1,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Dave McCormick",
+        "party": "R",
+        "votes": 3399295,
+        "pct": 48.78
+      },
+      {
+        "name": "Bob Casey Jr.",
+        "party": "D",
+        "votes": 3384180,
+        "pct": 48.56
+      },
+      {
+        "name": "John Thomas",
+        "party": "L",
+        "votes": 89653,
+        "pct": 1.29
+      },
+      {
+        "name": "Leila Hazou",
+        "party": "G",
+        "votes": 66388,
+        "pct": 0.95
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 29219,
+        "pct": 0.42
+      }
+    ],
+    "winner": "Dave McCormick",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 6968735,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_Pennsylvania"
+  },
+  {
+    "state": "PA",
+    "stateFips": "42",
+    "year": 2022,
+    "class": 3,
+    "special": false,
+    "candidates": [
+      {
+        "name": "John Fetterman",
+        "party": "D",
+        "votes": 2751012,
+        "pct": 51.17
+      },
+      {
+        "name": "Mehmet Oz",
+        "party": "R",
+        "votes": 2487260,
+        "pct": 46.27
+      },
+      {
+        "name": "Erik Gerhardt",
+        "party": "L",
+        "votes": 72887,
+        "pct": 1.36
+      },
+      {
+        "name": "Richard L. Weiss",
+        "party": "G",
+        "votes": 30434,
+        "pct": 0.57
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 34292,
+        "pct": 0.64
+      }
+    ],
+    "winner": "John Fetterman",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 5375885,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2022_United_States_Senate_election_in_Pennsylvania"
+  },
+  {
+    "state": "RI",
+    "stateFips": "44",
+    "year": 2024,
+    "class": 1,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Sheldon Whitehouse",
+        "party": "D",
+        "votes": 294665,
+        "pct": 59.9
+      },
+      {
+        "name": "Patricia Morgan",
+        "party": "R",
+        "votes": 196039,
+        "pct": 39.85
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 1244,
+        "pct": 0.25
+      }
+    ],
+    "winner": "Sheldon Whitehouse",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 491948,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_Rhode_Island"
+  },
+  {
+    "state": "RI",
+    "stateFips": "44",
+    "year": 2026,
+    "class": 2,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Jack Reed",
+        "party": "D",
+        "votes": 240707,
+        "pct": 66.78
+      },
+      {
+        "name": "Raymond McKay",
+        "party": "R",
+        "votes": 105459,
+        "pct": 29.26
+      },
+      {
+        "name": "Michael Bahry",
+        "party": "I",
+        "votes": 13563,
+        "pct": 3.76
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 695,
+        "pct": 0.19
+      }
+    ],
+    "winner": "Jack Reed",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 360424,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Rhode_Island"
+  },
+  {
+    "state": "SC",
+    "stateFips": "45",
+    "year": 2026,
+    "class": 2,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Annie Andrews",
+        "party": "D",
+        "votes": 1044001,
+        "pct": 51.14
+      },
+      {
+        "name": "Darline Graham",
+        "party": "R",
+        "votes": 952191,
+        "pct": 46.64
+      },
+      {
+        "name": "Kasie Whitener",
+        "party": "L",
+        "votes": 23585,
+        "pct": 1.16
+      },
+      {
+        "name": "Mark Hackett",
+        "party": "C",
+        "votes": 16811,
+        "pct": 0.82
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 4899,
+        "pct": 0.24
+      }
+    ],
+    "winner": "Annie Andrews",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 2041487,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_South_Carolina"
+  },
+  {
+    "state": "SC",
+    "stateFips": "45",
+    "year": 2022,
+    "class": 3,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Tim Scott",
+        "party": "R",
+        "votes": 1066274,
+        "pct": 62.88
+      },
+      {
+        "name": "Krystle Matthews",
+        "party": "D",
+        "votes": 627616,
+        "pct": 37.01
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 1812,
+        "pct": 0.11
+      }
+    ],
+    "winner": "Tim Scott",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 1695702,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2022_United_States_Senate_election_in_South_Carolina"
+  },
+  {
+    "state": "SD",
+    "stateFips": "46",
+    "year": 2026,
+    "class": 2,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Mike Rounds",
+        "party": "R",
+        "votes": 184590,
+        "pct": 60.5
+      },
+      {
+        "name": "Brian Bengs",
+        "party": "I",
+        "votes": 120513,
+        "pct": 39.5
+      }
+    ],
+    "winner": "Mike Rounds",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 305103,
+    "notes": "Democratic nominee Julian Beaudion withdrew (Aug 4); Brian Bengs (2022 Democratic nominee) ran as an independent. No Democrat on the ballot.",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_South_Dakota"
+  },
+  {
+    "state": "SD",
+    "stateFips": "46",
+    "year": 2022,
+    "class": 3,
+    "special": false,
+    "candidates": [
+      {
+        "name": "John Thune",
+        "party": "R",
+        "votes": 242316,
+        "pct": 69.63
+      },
+      {
+        "name": "Brian Bengs",
+        "party": "D",
+        "votes": 91007,
+        "pct": 26.15
+      },
+      {
+        "name": "Tamara Lesnar",
+        "party": "L",
+        "votes": 14697,
+        "pct": 4.22
+      }
+    ],
+    "winner": "John Thune",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 348020,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2022_United_States_Senate_election_in_South_Dakota"
+  },
+  {
+    "state": "TN",
+    "stateFips": "47",
+    "year": 2024,
+    "class": 1,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Marsha Blackburn",
+        "party": "R",
+        "votes": 1918743,
+        "pct": 63.8
+      },
+      {
+        "name": "Gloria Johnson",
+        "party": "D",
+        "votes": 1027461,
+        "pct": 34.16
+      },
+      {
+        "name": "Tharon Chandler",
+        "party": "I",
+        "votes": 28444,
+        "pct": 0.95
+      },
+      {
+        "name": "Pamela Moses",
+        "party": "I",
+        "votes": 24682,
+        "pct": 0.82
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 8278,
+        "pct": 0.28
+      }
+    ],
+    "winner": "Marsha Blackburn",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 3007608,
+    "notes": "Blackburn was elected Governor of Tennessee in 2026 and plans to resign in Jan 2027; a successor will be appointed until a Nov 2028 special election.",
+    "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_Tennessee"
+  },
+  {
+    "state": "TN",
+    "stateFips": "47",
+    "year": 2026,
+    "class": 2,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Bill Hagerty",
+        "party": "R",
+        "votes": 1138901,
+        "pct": 55.07
+      },
+      {
+        "name": "Marquita Bradshaw",
+        "party": "D",
+        "votes": 887622,
+        "pct": 42.92
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 41499,
+        "pct": 2.01
+      }
+    ],
+    "winner": "Bill Hagerty",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 2068022,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Tennessee"
+  },
+  {
+    "state": "TX",
+    "stateFips": "48",
+    "year": 2024,
+    "class": 1,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Ted Cruz",
+        "party": "R",
+        "votes": 5990741,
+        "pct": 53.05
+      },
+      {
+        "name": "Colin Allred",
+        "party": "D",
+        "votes": 5031249,
+        "pct": 44.56
+      },
+      {
+        "name": "Ted Brown",
+        "party": "L",
+        "votes": 267039,
+        "pct": 2.36
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 2825,
+        "pct": 0.03
+      }
+    ],
+    "winner": "Ted Cruz",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 11291854,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_Texas"
+  },
+  {
+    "state": "TX",
+    "stateFips": "48",
+    "year": 2026,
+    "class": 2,
+    "special": false,
+    "candidates": [
+      {
+        "name": "James Talarico",
+        "party": "D",
+        "votes": 5469631,
+        "pct": 55.08
+      },
+      {
+        "name": "Ken Paxton",
+        "party": "R",
+        "votes": 4264317,
+        "pct": 42.94
+      },
+      {
+        "name": "Ted Brown",
+        "party": "L",
+        "votes": 190985,
+        "pct": 1.92
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 5620,
+        "pct": 0.06
+      }
+    ],
+    "winner": "James Talarico",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 9930553,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Texas"
+  },
+  {
+    "state": "UT",
+    "stateFips": "49",
+    "year": 2024,
+    "class": 1,
+    "special": false,
+    "candidates": [
+      {
+        "name": "John Curtis",
+        "party": "R",
+        "votes": 914700,
+        "pct": 62.5
+      },
+      {
+        "name": "Caroline Gleich",
+        "party": "D",
+        "votes": 464515,
+        "pct": 31.74
+      },
+      {
+        "name": "Carlton Bowen",
+        "party": "IA",
+        "votes": 83972,
+        "pct": 5.74
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 322,
+        "pct": 0.02
+      }
+    ],
+    "winner": "John Curtis",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 1463509,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_Utah"
+  },
+  {
+    "state": "UT",
+    "stateFips": "49",
+    "year": 2022,
+    "class": 3,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Mike Lee",
+        "party": "R",
+        "votes": 571974,
+        "pct": 53.15
+      },
+      {
+        "name": "Evan McMullin",
+        "party": "I",
+        "votes": 459958,
+        "pct": 42.74
+      },
+      {
+        "name": "James Hansen",
+        "party": "L",
+        "votes": 31784,
+        "pct": 2.95
+      },
+      {
+        "name": "Tommy Williams",
+        "party": "IA",
+        "votes": 12103,
+        "pct": 1.12
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 242,
+        "pct": 0.02
+      }
+    ],
+    "winner": "Mike Lee",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 1076061,
+    "notes": "Utah Democrats endorsed independent Evan McMullin instead of fielding a nominee.",
+    "source": "https://en.wikipedia.org/wiki/2022_United_States_Senate_election_in_Utah"
+  },
+  {
+    "state": "VA",
+    "stateFips": "51",
+    "year": 2024,
+    "class": 1,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Tim Kaine",
+        "party": "D",
+        "votes": 2417115,
+        "pct": 54.37
+      },
+      {
+        "name": "Hung Cao",
+        "party": "R",
+        "votes": 2019911,
+        "pct": 45.44
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 8509,
+        "pct": 0.19
+      }
+    ],
+    "winner": "Tim Kaine",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 4445535,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_Virginia"
+  },
+  {
+    "state": "VA",
+    "stateFips": "51",
+    "year": 2026,
+    "class": 2,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Mark Warner",
+        "party": "D",
+        "votes": 2251718,
+        "pct": 61.6
+      },
+      {
+        "name": "Bert Mizusawa",
+        "party": "R",
+        "votes": 1393864,
+        "pct": 38.13
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 9801,
+        "pct": 0.27
+      }
+    ],
+    "winner": "Mark Warner",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 3655383,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Virginia"
+  },
+  {
+    "state": "VT",
+    "stateFips": "50",
+    "year": 2024,
+    "class": 1,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Bernie Sanders",
+        "party": "I",
+        "votes": 229429,
+        "pct": 63.16
+      },
+      {
+        "name": "Gerald Malloy",
+        "party": "R",
+        "votes": 116512,
+        "pct": 32.07
+      },
+      {
+        "name": "Steve Berry",
+        "party": "I",
+        "votes": 7941,
+        "pct": 2.19
+      },
+      {
+        "name": "Matt Hill",
+        "party": "L",
+        "votes": 4530,
+        "pct": 1.25
+      },
+      {
+        "name": "Justin Schoville",
+        "party": "GMPJ",
+        "votes": 3339,
+        "pct": 0.92
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 1502,
+        "pct": 0.41
+      }
+    ],
+    "winner": "Bernie Sanders",
+    "winnerParty": "I",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 363253,
+    "notes": "Sanders runs as independent (wins Democratic nomination and declines it); caucuses with Democrats.",
+    "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_Vermont"
+  },
+  {
+    "state": "VT",
+    "stateFips": "50",
+    "year": 2022,
+    "class": 3,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Peter Welch",
+        "party": "D",
+        "votes": 196575,
+        "pct": 68.47
+      },
+      {
+        "name": "Gerald Malloy",
+        "party": "R",
+        "votes": 80468,
+        "pct": 28.03
+      },
+      {
+        "name": "Dawn Marie Ellis",
+        "party": "I",
+        "votes": 2752,
+        "pct": 0.96
+      },
+      {
+        "name": "Natasha Diamondstone-Kohout",
+        "party": "GMPJ",
+        "votes": 1574,
+        "pct": 0.55
+      },
+      {
+        "name": "Kerry Patrick Raheb",
+        "party": "I",
+        "votes": 1532,
+        "pct": 0.53
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 4199,
+        "pct": 1.46
+      }
+    ],
+    "winner": "Peter Welch",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 287100,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2022_United_States_Senate_election_in_Vermont"
+  },
+  {
+    "state": "WA",
+    "stateFips": "53",
+    "year": 2024,
+    "class": 1,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Maria Cantwell",
+        "party": "D",
+        "votes": 2252577,
+        "pct": 59.09
+      },
+      {
+        "name": "Raul Garcia",
+        "party": "R",
+        "votes": 1549187,
+        "pct": 40.64
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 10627,
+        "pct": 0.28
+      }
+    ],
+    "winner": "Maria Cantwell",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 3812391,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_Washington"
+  },
+  {
+    "state": "WA",
+    "stateFips": "53",
+    "year": 2022,
+    "class": 3,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Patty Murray",
+        "party": "D",
+        "votes": 1741827,
+        "pct": 57.15
+      },
+      {
+        "name": "Tiffany Smiley",
+        "party": "R",
+        "votes": 1299322,
+        "pct": 42.63
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 6751,
+        "pct": 0.22
+      }
+    ],
+    "winner": "Patty Murray",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 3047900,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2022_United_States_Senate_election_in_Washington"
+  },
+  {
+    "state": "WI",
+    "stateFips": "55",
+    "year": 2024,
+    "class": 1,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Tammy Baldwin",
+        "party": "D",
+        "votes": 1672777,
+        "pct": 49.33
+      },
+      {
+        "name": "Eric Hovde",
+        "party": "R",
+        "votes": 1643996,
+        "pct": 48.48
+      },
+      {
+        "name": "Phil Anderson",
+        "party": "DTC",
+        "votes": 42315,
+        "pct": 1.25
+      },
+      {
+        "name": "Thomas Leager",
+        "party": "AF",
+        "votes": 28751,
+        "pct": 0.85
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 2948,
+        "pct": 0.09
+      }
+    ],
+    "winner": "Tammy Baldwin",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 3390787,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_Wisconsin"
+  },
+  {
+    "state": "WI",
+    "stateFips": "55",
+    "year": 2022,
+    "class": 3,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Ron Johnson",
+        "party": "R",
+        "votes": 1337185,
+        "pct": 50.41
+      },
+      {
+        "name": "Mandela Barnes",
+        "party": "D",
+        "votes": 1310467,
+        "pct": 49.41
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 4825,
+        "pct": 0.18
+      }
+    ],
+    "winner": "Ron Johnson",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 2652477,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2022_United_States_Senate_election_in_Wisconsin"
+  },
+  {
+    "state": "WV",
+    "stateFips": "54",
+    "year": 2024,
+    "class": 1,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Jim Justice",
+        "party": "R",
+        "votes": 514079,
+        "pct": 68.75
+      },
+      {
+        "name": "Glenn Elliott",
+        "party": "D",
+        "votes": 207548,
+        "pct": 27.76
+      },
+      {
+        "name": "David Moran",
+        "party": "L",
+        "votes": 26075,
+        "pct": 3.49
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 15,
+        "pct": 0.0
+      }
+    ],
+    "winner": "Jim Justice",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 747717,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_West_Virginia"
+  },
+  {
+    "state": "WV",
+    "stateFips": "54",
+    "year": 2026,
+    "class": 2,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Shelley Moore Capito",
+        "party": "R",
+        "votes": 266772,
+        "pct": 58.3
+      },
+      {
+        "name": "Rachel Fetty Anderson",
+        "party": "D",
+        "votes": 173656,
+        "pct": 37.95
+      },
+      {
+        "name": "S. Marshall Wilson",
+        "party": "C",
+        "votes": 17183,
+        "pct": 3.75
+      }
+    ],
+    "winner": "Shelley Moore Capito",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 457611,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_West_Virginia"
+  },
+  {
+    "state": "WY",
+    "stateFips": "56",
+    "year": 2024,
+    "class": 1,
+    "special": false,
+    "candidates": [
+      {
+        "name": "John Barrasso",
+        "party": "R",
+        "votes": 198418,
+        "pct": 75.11
+      },
+      {
+        "name": "Scott Morrow",
+        "party": "D",
+        "votes": 63727,
+        "pct": 24.12
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 2017,
+        "pct": 0.76
+      }
+    ],
+    "winner": "John Barrasso",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 264162,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2024_United_States_Senate_election_in_Wyoming"
+  },
+  {
+    "state": "WY",
+    "stateFips": "56",
+    "year": 2026,
+    "class": 2,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Harriet Hageman",
+        "party": "R",
+        "votes": 122174,
+        "pct": 64.88
+      },
+      {
+        "name": "James Byrd",
+        "party": "D",
+        "votes": 65105,
+        "pct": 34.57
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 1039,
+        "pct": 0.55
+      }
+    ],
+    "winner": "Harriet Hageman",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 188318,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Wyoming"
+  }
+]

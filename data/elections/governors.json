@@ -1,0 +1,1910 @@
+[
+  {
+    "state": "AK",
+    "stateFips": "02",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Jonathan Kreiss-Tomkins",
+        "party": "D",
+        "votes": 145546,
+        "pct": 51.09
+      },
+      {
+        "name": "Bernadette Wilson",
+        "party": "R",
+        "votes": 79363,
+        "pct": 27.86
+      },
+      {
+        "name": "Dave Bronson",
+        "party": "R",
+        "votes": 38785,
+        "pct": 13.61
+      },
+      {
+        "name": "Treg Taylor",
+        "party": "R",
+        "votes": 20383,
+        "pct": 7.15
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 828,
+        "pct": 0.29
+      }
+    ],
+    "winner": "Jonathan Kreiss-Tomkins",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 284905,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_Alaska_gubernatorial_election"
+  },
+  {
+    "state": "AL",
+    "stateFips": "01",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Tommy Tuberville",
+        "party": "R",
+        "votes": 872910,
+        "pct": 51.78
+      },
+      {
+        "name": "Doug Jones",
+        "party": "D",
+        "votes": 806868,
+        "pct": 47.87
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 5924,
+        "pct": 0.35
+      }
+    ],
+    "winner": "Tommy Tuberville",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 1685702,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_Alabama_gubernatorial_election"
+  },
+  {
+    "state": "AR",
+    "stateFips": "05",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Sarah Huckabee Sanders",
+        "party": "R",
+        "votes": 477996,
+        "pct": 53.82
+      },
+      {
+        "name": "Fredrick Love",
+        "party": "D",
+        "votes": 343057,
+        "pct": 38.63
+      },
+      {
+        "name": "Colt Shelby",
+        "party": "L",
+        "votes": 67025,
+        "pct": 7.55
+      }
+    ],
+    "winner": "Sarah Huckabee Sanders",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 888078,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_Arkansas_gubernatorial_election"
+  },
+  {
+    "state": "AZ",
+    "stateFips": "04",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Katie Hobbs",
+        "party": "D",
+        "votes": 1434824,
+        "pct": 55.67
+      },
+      {
+        "name": "Andy Biggs",
+        "party": "R",
+        "votes": 1094393,
+        "pct": 42.46
+      },
+      {
+        "name": "Risa Lombardo",
+        "party": "G",
+        "votes": 24644,
+        "pct": 0.96
+      },
+      {
+        "name": "Teri Ann Hourihan",
+        "party": "NLB",
+        "votes": 23520,
+        "pct": 0.91
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 29,
+        "pct": 0.0
+      }
+    ],
+    "winner": "Katie Hobbs",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 2577410,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_Arizona_gubernatorial_election"
+  },
+  {
+    "state": "CA",
+    "stateFips": "06",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Xavier Becerra",
+        "party": "D",
+        "votes": 8746867,
+        "pct": 65.66
+      },
+      {
+        "name": "Steve Hilton",
+        "party": "R",
+        "votes": 4574419,
+        "pct": 34.34
+      }
+    ],
+    "winner": "Xavier Becerra",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 13321286,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_California_gubernatorial_election"
+  },
+  {
+    "state": "CO",
+    "stateFips": "08",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Phil Weiser",
+        "party": "D",
+        "votes": 1639208,
+        "pct": 61.13
+      },
+      {
+        "name": "Victor Marx",
+        "party": "R",
+        "votes": 890538,
+        "pct": 33.21
+      },
+      {
+        "name": "Greg Lopez",
+        "party": "I",
+        "votes": 74140,
+        "pct": 2.76
+      },
+      {
+        "name": "Erik Mulder",
+        "party": "L",
+        "votes": 44651,
+        "pct": 1.67
+      },
+      {
+        "name": "Stephen T. Hamilton",
+        "party": "C",
+        "votes": 17344,
+        "pct": 0.65
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 15546,
+        "pct": 0.58
+      }
+    ],
+    "winner": "Phil Weiser",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 2681427,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_Colorado_gubernatorial_election"
+  },
+  {
+    "state": "CT",
+    "stateFips": "09",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Ned Lamont",
+        "party": "D",
+        "votes": 772250,
+        "pct": 59.56
+      },
+      {
+        "name": "Ryan Fazio",
+        "party": "R",
+        "votes": 524233,
+        "pct": 40.43
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 65,
+        "pct": 0.01
+      }
+    ],
+    "winner": "Ned Lamont",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 1296548,
+    "notes": "Ned Lamont fusion ticket: Democratic 742,430, Working Families 29,820. Ryan Fazio fusion ticket: Republican 496,466, Independent Party 27,767.",
+    "source": "https://en.wikipedia.org/wiki/2026_Connecticut_gubernatorial_election"
+  },
+  {
+    "state": "DE",
+    "stateFips": "10",
+    "year": 2024,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Matt Meyer",
+        "party": "D",
+        "votes": 279585,
+        "pct": 56.07
+      },
+      {
+        "name": "Mike Ramone",
+        "party": "R",
+        "votes": 219050,
+        "pct": 43.93
+      }
+    ],
+    "winner": "Matt Meyer",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 498635,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2024_Delaware_gubernatorial_election"
+  },
+  {
+    "state": "FL",
+    "stateFips": "12",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Byron Donalds",
+        "party": "R",
+        "votes": 4135955,
+        "pct": 50.0
+      },
+      {
+        "name": "David Jolly",
+        "party": "D",
+        "votes": 4030579,
+        "pct": 48.73
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 105093,
+        "pct": 1.27
+      }
+    ],
+    "winner": "Byron Donalds",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 8271627,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_Florida_gubernatorial_election"
+  },
+  {
+    "state": "GA",
+    "stateFips": "13",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Keisha Lance Bottoms",
+        "party": "D",
+        "votes": 2273918,
+        "pct": 54.33
+      },
+      {
+        "name": "Rick Jackson",
+        "party": "R",
+        "votes": 1910926,
+        "pct": 45.65
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 810,
+        "pct": 0.02
+      }
+    ],
+    "winner": "Keisha Lance Bottoms",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 4185654,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_Georgia_gubernatorial_election"
+  },
+  {
+    "state": "HI",
+    "stateFips": "15",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Josh Green",
+        "party": "D",
+        "votes": 279445,
+        "pct": 72.64
+      },
+      {
+        "name": "Gary Cordery",
+        "party": "R",
+        "votes": 105258,
+        "pct": 27.36
+      }
+    ],
+    "winner": "Josh Green",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 384703,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_Hawaii_gubernatorial_election"
+  },
+  {
+    "state": "IA",
+    "stateFips": "19",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Rob Sand",
+        "party": "D",
+        "votes": 759570,
+        "pct": 55.47
+      },
+      {
+        "name": "Zach Lahn",
+        "party": "R",
+        "votes": 608025,
+        "pct": 44.4
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 1756,
+        "pct": 0.13
+      }
+    ],
+    "winner": "Rob Sand",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 1369351,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_Iowa_gubernatorial_election"
+  },
+  {
+    "state": "ID",
+    "stateFips": "16",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Brad Little",
+        "party": "R",
+        "votes": 408547,
+        "pct": 56.92
+      },
+      {
+        "name": "Terri Pickens",
+        "party": "D",
+        "votes": 231485,
+        "pct": 32.25
+      },
+      {
+        "name": "John Stegner",
+        "party": "I",
+        "votes": 54860,
+        "pct": 7.64
+      },
+      {
+        "name": "Paul Sand",
+        "party": "L",
+        "votes": 11568,
+        "pct": 1.61
+      },
+      {
+        "name": "Pro-Life",
+        "party": "C",
+        "votes": 9508,
+        "pct": 1.32
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 1790,
+        "pct": 0.25
+      }
+    ],
+    "winner": "Brad Little",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 717758,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_Idaho_gubernatorial_election"
+  },
+  {
+    "state": "IL",
+    "stateFips": "17",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "JB Pritzker",
+        "party": "D",
+        "votes": 2582134,
+        "pct": 60.79
+      },
+      {
+        "name": "Darren Bailey",
+        "party": "R",
+        "votes": 1520909,
+        "pct": 35.81
+      },
+      {
+        "name": "Collin Corbett",
+        "party": "I",
+        "votes": 143014,
+        "pct": 3.37
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 1518,
+        "pct": 0.04
+      }
+    ],
+    "winner": "JB Pritzker",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 4247575,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_Illinois_gubernatorial_election"
+  },
+  {
+    "state": "IN",
+    "stateFips": "18",
+    "year": 2024,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Mike Braun",
+        "party": "R",
+        "votes": 1566081,
+        "pct": 54.38
+      },
+      {
+        "name": "Jennifer McCormick",
+        "party": "D",
+        "votes": 1183741,
+        "pct": 41.11
+      },
+      {
+        "name": "Donald Rainwater",
+        "party": "L",
+        "votes": 129781,
+        "pct": 4.51
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 52,
+        "pct": 0.0
+      }
+    ],
+    "winner": "Mike Braun",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 2879655,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2024_Indiana_gubernatorial_election"
+  },
+  {
+    "state": "KS",
+    "stateFips": "20",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Cindy Holscher",
+        "party": "D",
+        "votes": 562367,
+        "pct": 50.5
+      },
+      {
+        "name": "Ty Masterson",
+        "party": "R",
+        "votes": 551225,
+        "pct": 49.5
+      }
+    ],
+    "winner": "Cindy Holscher",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 1113592,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_Kansas_gubernatorial_election"
+  },
+  {
+    "state": "KY",
+    "stateFips": "21",
+    "year": 2023,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Andy Beshear",
+        "party": "D",
+        "votes": 694482,
+        "pct": 52.53
+      },
+      {
+        "name": "Daniel Cameron",
+        "party": "R",
+        "votes": 627457,
+        "pct": 47.46
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 83,
+        "pct": 0.01
+      }
+    ],
+    "winner": "Andy Beshear",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 1322022,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2023_Kentucky_gubernatorial_election"
+  },
+  {
+    "state": "LA",
+    "stateFips": "22",
+    "year": 2023,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Jeff Landry",
+        "party": "R",
+        "votes": 547827,
+        "pct": 51.56
+      },
+      {
+        "name": "Shawn Wilson",
+        "party": "D",
+        "votes": 275525,
+        "pct": 25.93
+      },
+      {
+        "name": "Stephen Waguespack",
+        "party": "R",
+        "votes": 62287,
+        "pct": 5.86
+      },
+      {
+        "name": "John Schroder",
+        "party": "R",
+        "votes": 56654,
+        "pct": 5.33
+      },
+      {
+        "name": "Hunter Lundy",
+        "party": "I",
+        "votes": 52165,
+        "pct": 4.91
+      },
+      {
+        "name": "Danny Cole",
+        "party": "D",
+        "votes": 27662,
+        "pct": 2.6
+      },
+      {
+        "name": "Sharon Hewitt",
+        "party": "R",
+        "votes": 18468,
+        "pct": 1.74
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 21910,
+        "pct": 2.06
+      }
+    ],
+    "winner": "Jeff Landry",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 1062498,
+    "notes": "Louisiana jungle primary (Oct 14, 2023); Landry won outright with a majority, no runoff. Richard Nelson withdrew but remained on the ballot.",
+    "source": "https://en.wikipedia.org/wiki/2023_Louisiana_gubernatorial_election"
+  },
+  {
+    "state": "MA",
+    "stateFips": "25",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Maura Healey",
+        "party": "D",
+        "votes": 1691156,
+        "pct": 62.31
+      },
+      {
+        "name": "Michael Minogue",
+        "party": "R",
+        "votes": 930508,
+        "pct": 34.28
+      },
+      {
+        "name": "Andrea C. James",
+        "party": "I",
+        "votes": 89951,
+        "pct": 3.31
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 2496,
+        "pct": 0.09
+      }
+    ],
+    "winner": "Maura Healey",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 2714111,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_Massachusetts_gubernatorial_election"
+  },
+  {
+    "state": "MD",
+    "stateFips": "24",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Wes Moore",
+        "party": "D",
+        "votes": 1477881,
+        "pct": 65.38
+      },
+      {
+        "name": "Dan Cox",
+        "party": "R",
+        "votes": 684056,
+        "pct": 30.26
+      },
+      {
+        "name": "Andy Ellis",
+        "party": "G",
+        "votes": 48826,
+        "pct": 2.16
+      },
+      {
+        "name": "Cathy White",
+        "party": "WC",
+        "votes": 43863,
+        "pct": 1.94
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 5979,
+        "pct": 0.26
+      }
+    ],
+    "winner": "Wes Moore",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 2260605,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_Maryland_gubernatorial_election"
+  },
+  {
+    "state": "ME",
+    "stateFips": "23",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Hannah Pingree",
+        "party": "D",
+        "votes": 391364,
+        "pct": 54.17
+      },
+      {
+        "name": "Robert B. Charles",
+        "party": "R",
+        "votes": 272710,
+        "pct": 37.75
+      },
+      {
+        "name": "Rick Bennett",
+        "party": "I",
+        "votes": 58241,
+        "pct": 8.06
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 109,
+        "pct": 0.02
+      }
+    ],
+    "winner": "Hannah Pingree",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 722424,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_Maine_gubernatorial_election"
+  },
+  {
+    "state": "MI",
+    "stateFips": "26",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Jocelyn Benson",
+        "party": "D",
+        "votes": 2615251,
+        "pct": 54.57
+      },
+      {
+        "name": "John James",
+        "party": "R",
+        "votes": 2094566,
+        "pct": 43.71
+      },
+      {
+        "name": "Anthony Hudson",
+        "party": "L",
+        "votes": 44497,
+        "pct": 0.93
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 37808,
+        "pct": 0.79
+      }
+    ],
+    "winner": "Jocelyn Benson",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 4792122,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_Michigan_gubernatorial_election"
+  },
+  {
+    "state": "MN",
+    "stateFips": "27",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Amy Klobuchar",
+        "party": "D",
+        "votes": 1570672,
+        "pct": 55.48
+      },
+      {
+        "name": "Lisa Demuth",
+        "party": "R",
+        "votes": 1206705,
+        "pct": 42.62
+      },
+      {
+        "name": "Steven Young",
+        "party": "G",
+        "votes": 51432,
+        "pct": 1.82
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 2458,
+        "pct": 0.09
+      }
+    ],
+    "winner": "Amy Klobuchar",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 2831267,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_Minnesota_gubernatorial_election"
+  },
+  {
+    "state": "MO",
+    "stateFips": "29",
+    "year": 2024,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Mike Kehoe",
+        "party": "R",
+        "votes": 1750802,
+        "pct": 59.14
+      },
+      {
+        "name": "Crystal Quade",
+        "party": "D",
+        "votes": 1146173,
+        "pct": 38.72
+      },
+      {
+        "name": "Bill Slantz",
+        "party": "L",
+        "votes": 40908,
+        "pct": 1.38
+      },
+      {
+        "name": "Paul Lehmann",
+        "party": "G",
+        "votes": 22359,
+        "pct": 0.76
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 24,
+        "pct": 0.0
+      }
+    ],
+    "winner": "Mike Kehoe",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 2960266,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2024_Missouri_gubernatorial_election"
+  },
+  {
+    "state": "MS",
+    "stateFips": "28",
+    "year": 2023,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Tate Reeves",
+        "party": "R",
+        "votes": 418233,
+        "pct": 50.94
+      },
+      {
+        "name": "Brandon Presley",
+        "party": "D",
+        "votes": 391614,
+        "pct": 47.7
+      },
+      {
+        "name": "Gwendolyn Gray",
+        "party": "I",
+        "votes": 11153,
+        "pct": 1.36
+      }
+    ],
+    "winner": "Tate Reeves",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 821000,
+    "notes": "Gwendolyn Gray withdrew but remained on the ballot.",
+    "source": "https://en.wikipedia.org/wiki/2023_Mississippi_gubernatorial_election"
+  },
+  {
+    "state": "MT",
+    "stateFips": "30",
+    "year": 2024,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Greg Gianforte",
+        "party": "R",
+        "votes": 354569,
+        "pct": 58.86
+      },
+      {
+        "name": "Ryan Busse",
+        "party": "D",
+        "votes": 232644,
+        "pct": 38.62
+      },
+      {
+        "name": "Kaiser Leib",
+        "party": "L",
+        "votes": 15191,
+        "pct": 2.52
+      }
+    ],
+    "winner": "Greg Gianforte",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 602404,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2024_Montana_gubernatorial_election"
+  },
+  {
+    "state": "NC",
+    "stateFips": "37",
+    "year": 2024,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Josh Stein",
+        "party": "D",
+        "votes": 3069496,
+        "pct": 54.9
+      },
+      {
+        "name": "Mark Robinson",
+        "party": "R",
+        "votes": 2241309,
+        "pct": 40.08
+      },
+      {
+        "name": "Mike Ross",
+        "party": "L",
+        "votes": 176392,
+        "pct": 3.15
+      },
+      {
+        "name": "Vinny Smith",
+        "party": "C",
+        "votes": 54738,
+        "pct": 0.98
+      },
+      {
+        "name": "Wayne Turner",
+        "party": "G",
+        "votes": 49612,
+        "pct": 0.89
+      }
+    ],
+    "winner": "Josh Stein",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 5591547,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2024_North_Carolina_gubernatorial_election"
+  },
+  {
+    "state": "ND",
+    "stateFips": "38",
+    "year": 2024,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Kelly Armstrong",
+        "party": "R",
+        "votes": 247056,
+        "pct": 68.26
+      },
+      {
+        "name": "Merrill Piepkorn",
+        "party": "D",
+        "votes": 94043,
+        "pct": 25.98
+      },
+      {
+        "name": "Michael Coachman",
+        "party": "I",
+        "votes": 20322,
+        "pct": 5.61
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 530,
+        "pct": 0.15
+      }
+    ],
+    "winner": "Kelly Armstrong",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 361951,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2024_North_Dakota_gubernatorial_election"
+  },
+  {
+    "state": "NE",
+    "stateFips": "31",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Jim Pillen",
+        "party": "R",
+        "votes": 385502,
+        "pct": 50.18
+      },
+      {
+        "name": "Lynne Walz",
+        "party": "D",
+        "votes": 328306,
+        "pct": 42.73
+      },
+      {
+        "name": "Brett Lindstrom",
+        "party": "AF",
+        "votes": 33765,
+        "pct": 4.39
+      },
+      {
+        "name": "Rick Beard",
+        "party": "LMN",
+        "votes": 20694,
+        "pct": 2.69
+      }
+    ],
+    "winner": "Jim Pillen",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 768267,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_Nebraska_gubernatorial_election"
+  },
+  {
+    "state": "NH",
+    "stateFips": "33",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Kelly Ayotte",
+        "party": "R",
+        "votes": 324734,
+        "pct": 51.39
+      },
+      {
+        "name": "Cinde Warmington",
+        "party": "D",
+        "votes": 296834,
+        "pct": 46.97
+      },
+      {
+        "name": "Stephen Villee",
+        "party": "L",
+        "votes": 9630,
+        "pct": 1.52
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 745,
+        "pct": 0.12
+      }
+    ],
+    "winner": "Kelly Ayotte",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 631943,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_New_Hampshire_gubernatorial_election"
+  },
+  {
+    "state": "NJ",
+    "stateFips": "34",
+    "year": 2025,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Mikie Sherrill",
+        "party": "D",
+        "votes": 1896610,
+        "pct": 56.88
+      },
+      {
+        "name": "Jack Ciattarelli",
+        "party": "R",
+        "votes": 1417705,
+        "pct": 42.52
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 20044,
+        "pct": 0.6
+      }
+    ],
+    "winner": "Mikie Sherrill",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 3334359,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2025_New_Jersey_gubernatorial_election"
+  },
+  {
+    "state": "NM",
+    "stateFips": "35",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Deb Haaland",
+        "party": "D",
+        "votes": 416455,
+        "pct": 57.36
+      },
+      {
+        "name": "Gregg Hull",
+        "party": "R",
+        "votes": 309547,
+        "pct": 42.64
+      }
+    ],
+    "winner": "Deb Haaland",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 726002,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_New_Mexico_gubernatorial_election"
+  },
+  {
+    "state": "NV",
+    "stateFips": "32",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Aaron Ford",
+        "party": "D",
+        "votes": 568433,
+        "pct": 51.72
+      },
+      {
+        "name": "Joe Lombardo",
+        "party": "R",
+        "votes": 482325,
+        "pct": 43.89
+      },
+      {
+        "name": "Danielle Ford",
+        "party": "I",
+        "votes": 32028,
+        "pct": 2.91
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 16228,
+        "pct": 1.48
+      }
+    ],
+    "winner": "Aaron Ford",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 1099014,
+    "notes": "'Others' includes None of These Candidates (16,228 votes).",
+    "source": "https://en.wikipedia.org/wiki/2026_Nevada_gubernatorial_election"
+  },
+  {
+    "state": "NY",
+    "stateFips": "36",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Kathy Hochul",
+        "party": "D",
+        "votes": 3795641,
+        "pct": 60.17
+      },
+      {
+        "name": "Bruce Blakeman",
+        "party": "R",
+        "votes": 2499721,
+        "pct": 39.62
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 13257,
+        "pct": 0.21
+      }
+    ],
+    "winner": "Kathy Hochul",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 6308619,
+    "notes": "Kathy Hochul fusion ticket: Democratic 3,403,171, Working Families 392,470. Bruce Blakeman fusion ticket: Republican 2,216,076, Conservative 241,298, Vote Affordable 42,347.",
+    "source": "https://en.wikipedia.org/wiki/2026_New_York_gubernatorial_election"
+  },
+  {
+    "state": "OH",
+    "stateFips": "39",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Amy Acton",
+        "party": "D",
+        "votes": 2460474,
+        "pct": 52.56
+      },
+      {
+        "name": "Vivek Ramaswamy",
+        "party": "R",
+        "votes": 2065047,
+        "pct": 44.11
+      },
+      {
+        "name": "Don Kissick",
+        "party": "L",
+        "votes": 154560,
+        "pct": 3.3
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 1517,
+        "pct": 0.03
+      }
+    ],
+    "winner": "Amy Acton",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 4681598,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_Ohio_gubernatorial_election"
+  },
+  {
+    "state": "OK",
+    "stateFips": "40",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Mike Mazzei",
+        "party": "R",
+        "votes": 582039,
+        "pct": 51.92
+      },
+      {
+        "name": "Cyndi Munson",
+        "party": "D",
+        "votes": 514776,
+        "pct": 45.92
+      },
+      {
+        "name": "Robert E. Brooks Sr.",
+        "party": "I",
+        "votes": 11660,
+        "pct": 1.04
+      },
+      {
+        "name": "Jerry Griffin",
+        "party": "I",
+        "votes": 7441,
+        "pct": 0.66
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 5014,
+        "pct": 0.45
+      }
+    ],
+    "winner": "Mike Mazzei",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 1120930,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_Oklahoma_gubernatorial_election"
+  },
+  {
+    "state": "OR",
+    "stateFips": "41",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Tina Kotek",
+        "party": "D",
+        "votes": 1062797,
+        "pct": 53.32
+      },
+      {
+        "name": "Christine Drazan",
+        "party": "R",
+        "votes": 869594,
+        "pct": 43.63
+      },
+      {
+        "name": "Brett Smith",
+        "party": "G",
+        "votes": 58308,
+        "pct": 2.93
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 2402,
+        "pct": 0.12
+      }
+    ],
+    "winner": "Tina Kotek",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 1993101,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_Oregon_gubernatorial_election"
+  },
+  {
+    "state": "PA",
+    "stateFips": "42",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Josh Shapiro",
+        "party": "D",
+        "votes": 3039839,
+        "pct": 60.56
+      },
+      {
+        "name": "Stacy Garrity",
+        "party": "R",
+        "votes": 1914502,
+        "pct": 38.14
+      },
+      {
+        "name": "Ken Krawchuk",
+        "party": "L",
+        "votes": 64994,
+        "pct": 1.29
+      }
+    ],
+    "winner": "Josh Shapiro",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 5019335,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_Pennsylvania_gubernatorial_election"
+  },
+  {
+    "state": "RI",
+    "stateFips": "44",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Helena Buonanno Foulkes",
+        "party": "D",
+        "votes": 207600,
+        "pct": 57.71
+      },
+      {
+        "name": "Kenneth Block",
+        "party": "I",
+        "votes": 99835,
+        "pct": 27.75
+      },
+      {
+        "name": "Aaron C. Guckian",
+        "party": "R",
+        "votes": 47402,
+        "pct": 13.18
+      },
+      {
+        "name": "C.D. Reynolds",
+        "party": "I",
+        "votes": 2050,
+        "pct": 0.57
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 2822,
+        "pct": 0.78
+      }
+    ],
+    "winner": "Helena Buonanno Foulkes",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 359709,
+    "notes": "Independent Ken Block finished second, ahead of the Republican nominee.",
+    "source": "https://en.wikipedia.org/wiki/2026_Rhode_Island_gubernatorial_election"
+  },
+  {
+    "state": "SC",
+    "stateFips": "45",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Alan Wilson",
+        "party": "R",
+        "votes": 1051334,
+        "pct": 51.58
+      },
+      {
+        "name": "Jermaine Johnson",
+        "party": "D",
+        "votes": 960534,
+        "pct": 47.13
+      },
+      {
+        "name": "Michael Addison",
+        "party": "UC",
+        "votes": 16125,
+        "pct": 0.79
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 10221,
+        "pct": 0.5
+      }
+    ],
+    "winner": "Alan Wilson",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 2038214,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_South_Carolina_gubernatorial_election"
+  },
+  {
+    "state": "SD",
+    "stateFips": "46",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Larry Rhoden",
+        "party": "R",
+        "votes": 193335,
+        "pct": 63.49
+      },
+      {
+        "name": "Dan Ahlers",
+        "party": "D",
+        "votes": 111161,
+        "pct": 36.51
+      }
+    ],
+    "winner": "Larry Rhoden",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 304496,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_South_Dakota_gubernatorial_election"
+  },
+  {
+    "state": "TN",
+    "stateFips": "47",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Marsha Blackburn",
+        "party": "R",
+        "votes": 957136,
+        "pct": 45.52
+      },
+      {
+        "name": "Jerri Green",
+        "party": "D",
+        "votes": 902953,
+        "pct": 42.95
+      },
+      {
+        "name": "David Hatley",
+        "party": "I",
+        "votes": 195564,
+        "pct": 9.3
+      },
+      {
+        "name": "Lauren Pinkston",
+        "party": "I",
+        "votes": 26200,
+        "pct": 1.25
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 20621,
+        "pct": 0.98
+      }
+    ],
+    "winner": "Marsha Blackburn",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 2102474,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_Tennessee_gubernatorial_election"
+  },
+  {
+    "state": "TX",
+    "stateFips": "48",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Gina Hinojosa",
+        "party": "D",
+        "votes": 5253023,
+        "pct": 52.81
+      },
+      {
+        "name": "Greg Abbott",
+        "party": "R",
+        "votes": 4540462,
+        "pct": 45.65
+      },
+      {
+        "name": "Pat Dixon",
+        "party": "L",
+        "votes": 148618,
+        "pct": 1.49
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 4593,
+        "pct": 0.05
+      }
+    ],
+    "winner": "Gina Hinojosa",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 9946696,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_Texas_gubernatorial_election"
+  },
+  {
+    "state": "UT",
+    "stateFips": "49",
+    "year": 2024,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Spencer Cox",
+        "party": "R",
+        "votes": 781431,
+        "pct": 52.89
+      },
+      {
+        "name": "Brian King",
+        "party": "D",
+        "votes": 420514,
+        "pct": 28.46
+      },
+      {
+        "name": "Phil Lyman",
+        "party": "R",
+        "votes": 200551,
+        "pct": 13.57
+      },
+      {
+        "name": "J. Robert Latham",
+        "party": "L",
+        "votes": 41164,
+        "pct": 2.79
+      },
+      {
+        "name": "Tommy Williams",
+        "party": "IA",
+        "votes": 27480,
+        "pct": 1.86
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 6317,
+        "pct": 0.43
+      }
+    ],
+    "winner": "Spencer Cox",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 1477457,
+    "notes": "Phil Lyman (Republican, lost the primary) ran as a write-in candidate. Phil Lyman was a write-in candidate (party code R).",
+    "source": "https://en.wikipedia.org/wiki/2024_Utah_gubernatorial_election"
+  },
+  {
+    "state": "VA",
+    "stateFips": "51",
+    "year": 2025,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Abigail Spanberger",
+        "party": "D",
+        "votes": 1976857,
+        "pct": 57.58
+      },
+      {
+        "name": "Winsome Earle-Sears",
+        "party": "R",
+        "votes": 1449586,
+        "pct": 42.22
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 6897,
+        "pct": 0.2
+      }
+    ],
+    "winner": "Abigail Spanberger",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 3433340,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2025_Virginia_gubernatorial_election"
+  },
+  {
+    "state": "VT",
+    "stateFips": "50",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Phil Scott",
+        "party": "R",
+        "votes": 162048,
+        "pct": 52.43
+      },
+      {
+        "name": "Amanda Janoo",
+        "party": "D",
+        "votes": 141631,
+        "pct": 45.83
+      },
+      {
+        "name": "Brian Judd",
+        "party": "I",
+        "votes": 2614,
+        "pct": 0.85
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 2762,
+        "pct": 0.89
+      }
+    ],
+    "winner": "Phil Scott",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 309055,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_Vermont_gubernatorial_election"
+  },
+  {
+    "state": "WA",
+    "stateFips": "53",
+    "year": 2024,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Bob Ferguson",
+        "party": "D",
+        "votes": 2143368,
+        "pct": 55.51
+      },
+      {
+        "name": "Dave Reichert",
+        "party": "R",
+        "votes": 1709818,
+        "pct": 44.28
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 8202,
+        "pct": 0.21
+      }
+    ],
+    "winner": "Bob Ferguson",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 3861388,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2024_Washington_gubernatorial_election"
+  },
+  {
+    "state": "WI",
+    "stateFips": "55",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "David Crowley",
+        "party": "D",
+        "votes": 1441175,
+        "pct": 53.9
+      },
+      {
+        "name": "Tom Tiffany",
+        "party": "R",
+        "votes": 1227984,
+        "pct": 45.93
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 4650,
+        "pct": 0.17
+      }
+    ],
+    "winner": "David Crowley",
+    "winnerParty": "D",
+    "caucus": "D",
+    "uncontested": false,
+    "totalVotes": 2673809,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2026_Wisconsin_gubernatorial_election"
+  },
+  {
+    "state": "WV",
+    "stateFips": "54",
+    "year": 2024,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Patrick Morrisey",
+        "party": "R",
+        "votes": 459300,
+        "pct": 61.99
+      },
+      {
+        "name": "Steve Williams",
+        "party": "D",
+        "votes": 233976,
+        "pct": 31.58
+      },
+      {
+        "name": "Erika Kolenich",
+        "party": "L",
+        "votes": 21228,
+        "pct": 2.87
+      },
+      {
+        "name": "S. Marshall Wilson",
+        "party": "C",
+        "votes": 16828,
+        "pct": 2.27
+      },
+      {
+        "name": "Chase Linko-Looper",
+        "party": "MTN",
+        "votes": 9596,
+        "pct": 1.3
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 10,
+        "pct": 0.0
+      }
+    ],
+    "winner": "Patrick Morrisey",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 740938,
+    "notes": "",
+    "source": "https://en.wikipedia.org/wiki/2024_West_Virginia_gubernatorial_election"
+  },
+  {
+    "state": "WY",
+    "stateFips": "56",
+    "year": 2026,
+    "special": false,
+    "candidates": [
+      {
+        "name": "Eric Barlow",
+        "party": "R",
+        "votes": 128496,
+        "pct": 68.12
+      },
+      {
+        "name": "Rebecca Bextel",
+        "party": "C",
+        "votes": 31444,
+        "pct": 16.67
+      },
+      {
+        "name": "Kenneth Casner",
+        "party": "D",
+        "votes": 27472,
+        "pct": 14.56
+      },
+      {
+        "name": "Others",
+        "party": "O",
+        "votes": 1212,
+        "pct": 0.64
+      }
+    ],
+    "winner": "Eric Barlow",
+    "winnerParty": "R",
+    "caucus": "R",
+    "uncontested": false,
+    "totalVotes": 188624,
+    "notes": "Constitution Party nominee finished second, ahead of the Democratic nominee.",
+    "source": "https://en.wikipedia.org/wiki/2026_Wyoming_gubernatorial_election"
+  }
+]
