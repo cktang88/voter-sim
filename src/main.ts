@@ -24,6 +24,37 @@ const marginStr = (dShare: number) => {
   return m >= 0 ? `D+${m.toFixed(1)}` : `R+${(-m).toFixed(1)}`;
 };
 
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+/** Small ⓘ button; its text appears in the shared popover on hover, focus or tap. */
+const info = (text: string, label = 'About this') => `<button class="info" type="button" aria-label="${esc(label)}" data-tip="${esc(text)}">i</button>`;
+function initPopovers() {
+  const pop = $('pop');
+  let pinned: HTMLElement | null = null;
+  const show = (b: HTMLElement) => {
+    pop.innerHTML = esc(b.dataset.tip!).replace(/^(Source|Modeled|MODELED)( —|:)?/, '<b>$1</b>$2');
+    pop.classList.add('show');
+    const r = b.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+    let x = Math.min(window.innerWidth - pw - 8, Math.max(8, r.left + r.width / 2 - pw / 2));
+    let y = r.bottom + 8;
+    if (y + ph > window.innerHeight - 8) y = r.top - ph - 8;
+    pop.style.left = `${x}px`; pop.style.top = `${Math.max(8, y)}px`;
+  };
+  const hide = () => { pop.classList.remove('show'); pinned?.classList.remove('on'); pinned = null; };
+  const tipOf = (t: EventTarget | null) => (t as HTMLElement | null)?.closest?.<HTMLElement>('.info[data-tip]') ?? null;
+  document.addEventListener('mouseover', ev => { const b = tipOf(ev.target); if (b) show(b); else if (!pinned) pop.classList.remove('show'); });
+  document.addEventListener('focusin', ev => { const b = tipOf(ev.target); if (b) show(b); });
+  document.addEventListener('focusout', ev => { if (tipOf(ev.target) && !pinned) pop.classList.remove('show'); });
+  document.addEventListener('click', ev => {
+    const b = tipOf(ev.target);
+    if (!b) { if (pinned) hide(); return; }
+    ev.preventDefault(); ev.stopPropagation(); // don't toggle the <details> it sits in
+    if (pinned === b) { hide(); return; }
+    pinned?.classList.remove('on'); pinned = b; b.classList.add('on'); show(b);
+  }, true);
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape') hide(); });
+  document.addEventListener('scroll', hide, true);
+}
+
 const state = {
   filters: defaultFilters(),
   view: 'president' as View,
@@ -52,6 +83,7 @@ async function boot() {
   engine = new Engine(sets, ctx, buildContests(sets));
   indexContests();
   readHash();
+  initPopovers();
   buildFilters();
   buildTabs();
   buildPresets();
@@ -156,21 +188,42 @@ function buildFilters() {
       isDefault: () => F().attrs[d.key].every((x, i) => x === (d.defaultAllowed ? d.defaultAllowed.includes(i) : true)),
     });
   }
+  const head = document.createElement('div');
+  head.className = 'ballot-head';
+  head.innerHTML = `<h2>Who can vote? ${info('Untick a group to take away its vote, or open “Vote weights” to make its votes count more or less. The percentage beside each option is that group’s share of U.S. adults (16+ for age). “Modeled” marks data the Census does not collect.')}</h2>
+    <p>Mark the groups allowed to vote.</p><div class="changes" id="changes"></div>`;
+  root.appendChild(head);
+  head.querySelector('#changes')!.addEventListener('click', ev => {
+    const k = (ev.target as HTMLElement).closest<HTMLElement>('[data-reset]')?.dataset.reset;
+    if (k) { resetPart(k); schedule(); }
+  });
   const groups = ['Core demographics', 'Who is eligible', 'Economics', 'Life & family', 'Heritage & language', 'Education & ability'];
   for (const g of groups) {
-    const t = document.createElement('div');
-    t.className = 'fgroup-title';
-    t.textContent = g;
+    const t = document.createElement('details');
+    t.className = 'fgroup';
+    t.dataset.group = g;
+    t.open = g === 'Core demographics' || g === 'Who is eligible';
+    t.innerHTML = `<summary>${g}<span class="gcount" hidden></span></summary>`;
+    const body = document.createElement('div');
+    body.className = 'fgroup-body';
+    if (g === 'Who is eligible') body.appendChild(policyControls());
+    for (const c of cards.filter(c => c.group === g)) body.appendChild(cardEl(c));
+    if (g === 'Education & ability') body.appendChild(iqCard());
+    t.appendChild(body);
     root.appendChild(t);
-    if (g === 'Who is eligible') root.appendChild(policyControls());
-    for (const c of cards.filter(c => c.group === g)) root.appendChild(cardEl(c));
-    if (g === 'Education & ability') root.appendChild(iqCard());
   }
-  const foot = document.createElement('div');
-  foot.className = 'src';
-  foot.style.marginTop = '14px';
-  foot.innerHTML = 'Percentages next to each option are the share of U.S. residents 18+ (16+ for age) in that group. Orange “modeled” badges mark data the Census does not collect.';
-  root.appendChild(foot);
+}
+
+function resetPart(k: string) {
+  const d = defaultFilters();
+  if (k === 'voterId') state.filters.idPolicy = d.idPolicy;
+  else if (k === 'turnout') state.filters.fullTurnout = false;
+  else if (k === 'iq') state.filters.iq = d.iq;
+  else {
+    const c = cards.find(c => c.id === k)!;
+    c.set(k in d.attrs ? d.attrs[k].slice() : (d as any)[k].slice());
+    state.filters.weights[k] = c.cats.map(() => 1);
+  }
 }
 
 function cardEl(c: CardSpec): HTMLElement {
@@ -178,7 +231,7 @@ function cardEl(c: CardSpec): HTMLElement {
   el.className = 'fcard';
   el.dataset.card = c.id;
   if (['race', 'sex', 'age', 'edu', 'citizenship'].includes(c.id)) el.open = true;
-  el.innerHTML = `<summary><span class="caret">▸</span>${c.title}${c.modeled ? '<span class="badge model">modeled</span>' : ''}<span class="badge act" style="display:none">filtered</span><span class="badge wtb" style="display:none">weighted</span></summary>`;
+  el.innerHTML = `<summary><span class="caret">▸</span>${c.title}<span class="tagrow">${c.modeled ? '<span class="badge model">modeled</span>' : ''}<span class="badge act" style="display:none">changed</span><span class="badge wtb" style="display:none">weighted</span>${c.source ? info((c.modeled ? '' : 'Source: ') + c.source, `Source for ${c.title}`) : ''}</span></summary>`;
   const body = document.createElement('div');
   body.className = 'fbody';
   const quick = document.createElement('div');
@@ -224,12 +277,6 @@ function cardEl(c: CardSpec): HTMLElement {
   wfoot.innerHTML = `Each person's vote counts this many times (1× = one person, one vote; 0× = vote doesn't count). <button data-q="w1">Reset weights</button>`;
   wfoot.querySelector('button')!.addEventListener('click', () => { state.filters.weights[c.id] = c.cats.map(() => 1); syncCard(el, c); schedule(); });
   body.appendChild(wfoot);
-  if (c.source) {
-    const s = document.createElement('div');
-    s.className = 'src';
-    s.textContent = 'Source: ' + c.source;
-    body.appendChild(s);
-  }
   el.appendChild(body);
   syncCard(el, c);
   return el;
@@ -255,9 +302,8 @@ function policyControls(): HTMLElement {
   id.dataset.card = 'voterId';
   id.open = true;
   const opts: [string, string][] = [['current', 'Current law in each state (real world)'], ...Object.entries(ID_TARGETS).map(([k, v]) => [k, v.label] as [string, string])];
-  id.innerHTML = `<summary><span class="caret">▸</span>Voter ID requirement (nationwide)<span class="badge model">modeled</span><span class="badge act" style="display:none">policy</span></summary>
-    <div class="fbody"><div class="radio-row">${opts.map(([k, l]) => `<label class="opt"><input type="radio" name="idp" value="${k}"> <span>${l}</span></label>`).join('')}</div>
-    <div class="src">${ATTRS.find(a => a.key === 'voterId')!.source} Already-strict photo-ID states: ${[...STRICT_PHOTO_ID_STATES].map(f => STATE_ABBR[f]).join(', ')}.</div></div>`;
+  id.innerHTML = `<summary><span class="caret">▸</span>Voter ID law<span class="tagrow"><span class="badge model">modeled</span><span class="badge act" style="display:none">changed</span>${info(`${ATTRS.find(a => a.key === 'voterId')!.source} States that already require photo ID: ${[...STRICT_PHOTO_ID_STATES].map(f => STATE_ABBR[f]).join(', ')}.`, 'Source for voter ID')}</span></summary>
+    <div class="fbody"><div class="radio-row">${opts.map(([k, l]) => `<label class="opt"><input type="radio" name="idp" value="${k}"> <span>${l}</span></label>`).join('')}</div></div>`;
   id.querySelectorAll<HTMLInputElement>('input[name=idp]').forEach(inp => {
     inp.checked = inp.value === state.filters.idPolicy;
     inp.addEventListener('change', () => { state.filters.idPolicy = inp.value as any; schedule(); });
@@ -266,7 +312,7 @@ function policyControls(): HTMLElement {
   const t = document.createElement('label');
   t.className = 'toggle';
   t.dataset.card = 'turnout';
-  t.innerHTML = `<input type="checkbox" id="fullturnout"> <span><b>Everyone eligible votes</b> (100% turnout / compulsory voting)</span>`;
+  t.innerHTML = `<input type="checkbox" id="fullturnout"> <span><b>Everyone eligible votes</b><br>100% turnout, like compulsory voting</span>`;
   const cb = t.querySelector('input')!;
   cb.checked = state.filters.fullTurnout;
   cb.addEventListener('change', () => { state.filters.fullTurnout = cb.checked; schedule(); });
@@ -278,12 +324,11 @@ function iqCard(): HTMLElement {
   const el = document.createElement('details');
   el.className = 'fcard';
   el.dataset.card = 'iq';
-  el.innerHTML = `<summary><span class="caret">▸</span>IQ range<span class="badge model">modeled</span><span class="badge act" style="display:none">filtered</span></summary>
+  el.innerHTML = `<summary><span class="caret">▸</span>IQ range<span class="tagrow"><span class="badge model">modeled</span><span class="badge act" style="display:none">changed</span>${info('Modeled — the Census does not measure IQ. IQ is assumed normally distributed (SD 12) within each education level, with means of 87 / 95 / 100 / 107 / 113 from no diploma to graduate degree (NLSY / GSS wordsum studies); 16–17 year-olds use the population distribution (100, SD 15). IQ has no effect on vote choice beyond what education already captures, so this filter works by reshaping the education mix.', 'How IQ is modeled')}</span></summary>
   <div class="fbody">
     <div class="range-row">Min <input type="range" id="iqmin" min="55" max="145" step="1"><b id="iqminv"></b></div>
     <div class="range-row">Max <input type="range" id="iqmax" min="55" max="145" step="1"><b id="iqmaxv"></b></div>
-    <div class="src" id="iqshare"></div>
-    <div class="src">MODELED — the Census does not measure IQ. IQ is assumed normally distributed (SD 12) within each education level with means of 87 / 95 / 100 / 107 / 113 (no HS diploma → graduate degree), consistent with NLSY / GSS wordsum studies; 16–17 year-olds use the population distribution (100, SD 15). IQ has no separate effect on vote choice here beyond what education already captures, so this filter mostly works by reshaping the education mix.</div>
+    <p class="muted" id="iqshare"></p>
   </div>`;
   const mn = el.querySelector<HTMLInputElement>('#iqmin')!, mx = el.querySelector<HTMLInputElement>('#iqmax')!;
   const sync = () => {
@@ -336,6 +381,21 @@ function refreshFilterBadges() {
   iq.classList.toggle('active', iqAct);
   iq.querySelector<HTMLElement>('.badge.act')!.style.display = iqAct ? '' : 'none';
   (iq as any)._sync?.();
+  // "your changes" strip + per-group counts
+  const chips: [string, string, string][] = []; // key, label, group
+  for (const c of cards) {
+    const v = c.get(), on = v.filter(x => x).length, w = weighted(c.id);
+    if (!c.isDefault()) chips.push([c.id, on === 1 ? `${c.title}: ${c.cats[v.indexOf(true)].replace(/ \(.*\)$/, '')} only` : `${c.title}: ${on} of ${c.cats.length}`, c.group]);
+    else if (w) chips.push([c.id, `${c.title}: weighted`, c.group]);
+  }
+  if (state.filters.idPolicy !== 'current') chips.push(['voterId', ID_TARGETS[state.filters.idPolicy as keyof typeof ID_TARGETS]?.label ?? 'Voter ID', 'Who is eligible']);
+  if (state.filters.fullTurnout) chips.push(['turnout', '100% turnout', 'Who is eligible']);
+  if (iqAct) chips.push(['iq', `IQ ${state.filters.iq[0] <= 40 ? '' : state.filters.iq[0]}–${state.filters.iq[1] >= 160 ? '' : state.filters.iq[1]}`, 'Education & ability']);
+  $('changes').innerHTML = chips.map(([k, l]) => `<button class="change" data-reset="${k}" title="Undo this change">${esc(l)}</button>`).join('');
+  document.querySelectorAll<HTMLElement>('.fgroup').forEach(g => {
+    const n = chips.filter(c => c[2] === g.dataset.group).length, b = g.querySelector<HTMLElement>('.gcount')!;
+    b.hidden = !n; b.textContent = `${n} changed`;
+  });
 }
 
 function buildPresets() {
@@ -412,11 +472,13 @@ function renderScoreboard() {
     const actPv = t.actPvD / Math.max(t.actPvD + t.actPvR, 1);
     const none = t.total - t.D - t.R;
     return `<div class="score ${state.view === view ? 'sel' : ''}" data-view="${view}">
-      <h3><span>${title}</span><span class="who">${winner === 'D' ? '<span class="d">Democrats win</span>' : winner === 'R' ? '<span class="r">Republicans win</span>' : winner === 'tie' ? '50–50 tie' : 'No majority'}</span></h3>
-      <div class="nums"><b class="d">${t.D}</b><span class="need">${need} to win</span><b class="r">${t.R}</b></div>
+      <h3>${title}</h3>
+      <div class="who">${winner === 'D' ? '<span class="d">Democrats win</span>' : winner === 'R' ? '<span class="r">Republicans win</span>' : winner === 'tie' ? '50–50 tie' : 'No majority'}</div>
+      <div class="nums"><b class="d">${t.D}</b><b class="r">${t.R}</b></div>
+      <div class="needline">${need} to win</div>
       <div class="bar"><div class="bd" style="width:${(100 * t.D) / t.total}%"></div><div class="bo" style="width:${(100 * none) / t.total}%"></div><div class="br" style="width:${(100 * t.R) / t.total}%"></div><div class="mid"></div></div>
       <div class="foot"><span>Actual <span class="d">${t.actD}</span>–<span class="r">${t.actR}</span> ${dd !== 0 ? `<span class="delta ${dd > 0 ? 'dd' : 'rr'}">${dd > 0 ? 'D+' + dd : 'R+' + -dd}</span>` : ''}</span>
-      <span title="${office === 'president' ? 'National popular vote' : 'All votes in these races summed'}">${office === 'president' ? 'Pop.' : 'Votes'} <b>${marginStr(pvShare)}</b> <span style="color:var(--ink-3)">(${marginStr(actPv)})</span></span></div>
+      <span title="${office === 'president' ? 'National popular vote' : 'All votes in these races summed'}">${office === 'president' ? 'Pop.' : 'Votes'} <b>${marginStr(pvShare)}</b> <span class="need">(real ${marginStr(actPv)})</span></span></div>
     </div>`;
   }).join('');
   el.querySelectorAll<HTMLElement>('.score').forEach(s => s.addEventListener('click', () => setView(s.dataset.view as View)));
@@ -609,7 +671,7 @@ function raceCard(r: ContestResult) {
   const title = c.office === 'president' ? `President 2024${c.ev ? ` · ${c.ev} electoral vote${c.ev > 1 ? 's' : ''}` : ''}` : c.office === 'presCounty' ? 'President 2024 (county)' : c.office === 'senate' ? `Senate · ${c.year}${c.seatClass ? ` · class ${c.seatClass}` : ''}` : c.office === 'governor' ? `Governor · ${c.year}` : `House · ${c.year}`;
   const ds = isFinite(r.dShare) ? r.dShare : 0.5;
   return `<div class="race-card">
-    <div class="t"><span>${title}</span>${r.flipped ? `<span class="flip" style="background:${r.winner === 'D' ? 'var(--d-soft)' : 'var(--r-soft)'};color:${r.winner === 'D' ? 'var(--d)' : 'var(--r)'}">FLIPS ${r.winner}</span>` : ''}</div>
+    <div class="t"><span>${title}</span>${r.flipped ? `<span class="flip" style="background:${r.winner === 'D' ? 'var(--d)' : 'var(--r)'}">Flips ${r.winner}</span>` : ''}</div>
     <div class="names"><span class="d">${c.dName} <small>(${c.dLabel})</small></span><span class="r">${c.rName} <small>(${c.rLabel})</small></span></div>
     <div class="bar"><div class="bd" style="width:${100 * ds}%"></div><div class="br" style="width:${100 * (1 - ds)}%"></div><div class="mid"></div></div>
     <div class="t"><span>Simulated <b>${marginStr(r.dShare)}</b> (${fmtM(r.total)} votes)</span><span>Actual ${marginStr(r.actualShare)}</span></div>
@@ -630,7 +692,7 @@ function composition(contests: ContestResult[]) {
   const dimsOf = (i: number) => [Math.floor(i / (NE * NA * NS)), Math.floor(i / (NE * NA)) % NS, Math.floor(i / NE) % NA, i % NE];
   const groups: [string, string[], number][] = [['Race / ethnicity', RACES, 0], ['Age', AGES, 2], ['Education', EDUS, 3], ['Sex', SEXES, 1]];
   const totS = sim.reduce((a, b) => a + b, 0), totB = base.reduce((a, b) => a + b, 0);
-  let html = `<div class="comp"><div class="comp-legend"><span><i style="background:#c7ccd6"></i>Real 2024 electorate</span><span><i style="background:var(--accent)"></i>Simulated electorate</span><span>· right: group's simulated margin</span></div>`;
+  let html = `<div class="comp"><div class="comp-legend"><span><i style="background:#c4c4c4"></i>Real 2024 electorate</span><span><i style="background:var(--ink)"></i>Simulated electorate</span><span>Right: how the group votes</span></div>`;
   for (const [title, labels, di] of groups) {
     html += `<h4>${title}</h4>`;
     const s = new Float64Array(labels.length), sd = new Float64Array(labels.length), b = new Float64Array(labels.length);
@@ -640,7 +702,7 @@ function composition(contests: ContestResult[]) {
       const ss = s[k] / Math.max(totS, 1), bb = b[k] / Math.max(totB, 1);
       if (bb < 0.0005 && ss < 0.0005) return;
       const lean = s[k] > 0 ? sd[k] / s[k] : NaN;
-      html += `<div class="comp-row"><span title="${l}">${l.length > 15 ? l.slice(0, 14) + '…' : l}</span><div class="bars"><div class="b1" style="width:${(100 * bb) / max}%"></div><div class="b2" style="width:${(100 * ss) / max}%"></div></div><span class="lean" style="color:${lean > 0.5 ? 'var(--d)' : 'var(--r)'}">${isFinite(lean) ? marginStr(lean) : ''}</span></div>`;
+      html += `<div class="comp-row"><span title="${l}">${l}</span><div class="bars"><div class="b1" style="width:${(100 * bb) / max}%"></div><div class="b2" style="width:${(100 * ss) / max}%"></div></div><span class="lean" style="color:${lean > 0.5 ? 'var(--d)' : 'var(--r)'}">${isFinite(lean) ? marginStr(lean) : ''}</span></div>`;
     });
   }
   return html + '</div>';
@@ -676,16 +738,16 @@ function profileHtml(set: GeoSet, gs: number[], key: string) {
   const loc = profileOf(set, gs, key);
   const nat = profileOf(sets.states, d3.range(sets.states.count), 'nation');
   const defs = ATTRS.filter(d => d.key !== 'voterId');
-  let html = `<details class="fcard" style="margin-top:14px"><summary><span class="caret">▸</span>Census profile (adults 18+)<span class="badge">vs U.S.</span></summary><div class="fbody comp">`;
+  let html = `<details class="fcard profile"><summary><span class="caret">▸</span>Census profile (adults 18+)<span class="badge">vs U.S.</span></summary><div class="fbody comp">`;
   defs.forEach((d, j) => {
-    html += `<h4>${d.label}${d.modeled ? ' <span class="badge model" style="font-size:10px">modeled</span>' : ''}</h4>`;
+    html += `<h4>${d.label}${d.modeled ? ' <span class="badge model">modeled</span>' : ''}</h4>`;
     const max = Math.max(...loc[j], ...nat[j], 0.01);
     d.cats.forEach((c, k) => {
       if (loc[j][k] < 0.0005 && nat[j][k] < 0.0005) return;
-      html += `<div class="comp-row"><span title="${c}">${c.length > 15 ? c.slice(0, 14) + '…' : c}</span><div class="bars"><div class="b1" style="width:${(100 * nat[j][k]) / max}%"></div><div class="b2" style="width:${(100 * loc[j][k]) / max}%;background:#2a9d8f"></div></div><span class="lean" style="color:var(--ink-2)">${pct(loc[j][k])}</span></div>`;
+      html += `<div class="comp-row"><span title="${c}">${c}</span><div class="bars"><div class="b1" style="width:${(100 * nat[j][k]) / max}%"></div><div class="b2" style="width:${(100 * loc[j][k]) / max}%"></div></div><span class="lean" style="color:var(--ink-2)">${pct(loc[j][k])}</span></div>`;
     });
   });
-  return html + `<div class="comp-legend"><span><i style="background:#c7ccd6"></i>United States</span><span><i style="background:#2a9d8f"></i>This place</span></div></div></details>`;
+  return html + `<div class="comp-legend"><span><i style="background:#c4c4c4"></i>United States</span><span><i style="background:var(--ink)"></i>This place</span></div></div></details>`;
 }
 
 function weightsActive() { return Object.values(state.filters.weights).some(v => v.some(x => x !== 1)); }
@@ -712,7 +774,7 @@ function renderDetail() {
         <div class="bar"><div class="bd" style="width:${(100 * t.pvD) / (t.pvD + t.pvR)}%"></div><div class="br" style="width:${(100 * t.pvR) / (t.pvD + t.pvR)}%"></div><div class="mid"></div></div>
         <div class="t"><span>Electoral votes: <b class="d">${t.D}</b> – <b class="r">${t.R}</b></span><span>Actual 226–312</span></div></div>
       <div class="note">Click any state, district or county on the map for its own breakdown. Two-party simulation: third-party votes are left out.</div>
-      <h3 style="font-size:14px;margin:12px 0 0">Who votes in this scenario?</h3>${composition(pres)}${profileHtml(sets.states, d3.range(sets.states.count), 'nation')}`;
+      <h3 class="sec">Who votes in this scenario?</h3>${composition(pres)}${profileHtml(sets.states, d3.range(sets.states.count), 'nation')}`;
     return;
   }
   if (s.kind === 'state') {
@@ -732,7 +794,7 @@ function renderDetail() {
         <div class="names"><span class="d">D ${hD}</span><span class="r">R ${hR}</span></div>
         <div class="t"><span>Actual D ${hAD} – R ${house.length - hAD}</span><a href="#" id="see-house">see districts →</a></div></div>
       ${STRICT_PHOTO_ID_STATES.has(fips) ? `<div class="note">${ab} already requires strict photo ID, so its real results already reflect that.</div>` : ''}
-      <h3 style="font-size:14px;margin:12px 0 0">Who votes here (presidential electorate)?</h3>${composition(pres)}${profileHtml(sets.states, [sets.states.index.get(fips)!], 's' + fips)}`;
+      <h3 class="sec">Who votes here (presidential electorate)?</h3>${composition(pres)}${profileHtml(sets.states, [sets.states.index.get(fips)!], 's' + fips)}`;
     el.querySelector('#see-house')?.addEventListener('click', e => { e.preventDefault(); setView('house'); zoomTo(fips, null); });
     return;
   }
@@ -743,13 +805,13 @@ function renderDetail() {
       ${statBlock(h, d3.sum(h, r => r.c.actualTotal))}
       ${list.map(raceCard).join('')}
       <a href="#" id="to-state">← ${sets.states.meta.names[sets.states.index.get(s.id.slice(0, 2))!]}</a>
-      <h3 style="font-size:14px;margin:12px 0 0">Who votes here (House electorate)?</h3>${composition(h)}${profileHtml(sets.cds, [sets.cds.index.get(s.id)!], 'c' + s.id)}`;
+      <h3 class="sec">Who votes here (House electorate)?</h3>${composition(h)}${profileHtml(sets.cds, [sets.cds.index.get(s.id)!], 'c' + s.id)}`;
     el.querySelector('#to-state')?.addEventListener('click', e => { e.preventDefault(); select({ kind: 'state', fips: s.id.slice(0, 2) }); });
     return;
   }
   const r = get('presCounty-' + s.id);
   el.innerHTML = `<div class="kicker">County</div><h2>${nameFor('counties', s.id)}</h2>
-    ${r ? statBlock([r], r.c.actualTotal) + raceCard(r) + `<h3 style="font-size:14px;margin:12px 0 0">Who votes here?</h3>${composition([r])}${profileHtml(sets.counties, [sets.counties.index.get(s.id)!], 'k' + s.id)}` : `<p>${countiesReady ? 'No 2024 presidential results are reported for this area (Alaska reports by state house district, not borough).' : 'County data loading…'}</p>`}
+    ${r ? statBlock([r], r.c.actualTotal) + raceCard(r) + `<h3 class="sec">Who votes here?</h3>${composition([r])}${profileHtml(sets.counties, [sets.counties.index.get(s.id)!], 'k' + s.id)}` : `<p>${countiesReady ? 'No 2024 presidential results are reported for this area (Alaska reports by state house district, not borough).' : 'County data loading…'}</p>`}
     <a href="#" id="to-state">← ${sets.states.meta.names[sets.states.index.get(s.id.slice(0, 2))!]}</a>`;
   el.querySelector('#to-state')?.addEventListener('click', e => { e.preventDefault(); select({ kind: 'state', fips: s.id.slice(0, 2) }); });
 }
@@ -777,8 +839,8 @@ function renderAnalysis() {
   const swings = all.filter(r => !r.c.fixed && isFinite(r.dShare)).sort((a, b) => Math.abs(b.dShare - b.actualShare) - Math.abs(a.dShare - a.actualShare)).slice(0, 8);
   el.innerHTML = `
     <div class="panel"><h2>Seats that change hands <small>(${flips.length})</small></h2>
-      ${flips.length ? `<div class="flip-list">${flips.map(chip).join('')}</div>` : '<p style="color:var(--ink-3)">None — every race goes the way it actually did. Try removing a group in the filters.</p>'}
-      ${tip ? `<p style="font-size:12.5px;color:var(--ink-2);margin:10px 0 0">Tipping-point state: <b>${tip.c.state}</b> (${marginStr(tip.dShare)}) — the state that delivers the 270th electoral vote when states are ordered by margin.</p>` : ''}
+      ${flips.length ? `<div class="flip-list">${flips.map(chip).join('')}</div>` : '<p class="empty">None — every race goes the way it actually did. Try removing a group in the filters.</p>'}
+      ${tip ? `<p class="note">Tipping-point state: <b>${tip.c.state}</b> (${marginStr(tip.dShare)}) — the state that delivers the 270th electoral vote when states are ordered by margin.</p>` : ''}
     </div>
     <div class="panel"><h2>Closest races in this scenario</h2>
       <table class="tbl"><tr><th>Race</th><th>Sim</th><th>Actual</th></tr>
@@ -789,7 +851,7 @@ function renderAnalysis() {
     <div class="panel"><h2>Votes by office <small>(two-party, all races summed)</small></h2>
       <table class="tbl"><tr><th>Office</th><th>Sim D share</th><th>Actual</th><th>Sim votes</th></tr>
       ${(['president', 'senate', 'house', 'governor'] as const).map(o => { const t = tally(o); return `<tr><td>${{ president: 'President', senate: 'Senate', house: 'House', governor: 'Governor' }[o]}</td><td>${pct(t.pvD / Math.max(t.pvD + t.pvR, 1))}</td><td>${pct(t.actPvD / (t.actPvD + t.actPvR))}</td><td>${fmtM(t.pvD + t.pvR)}</td></tr>`; }).join('')}</table>
-      <p class="src">Senate and governor races span 2022–2026 (latest race for each seat); House is the 2024 election on the current (119th Congress) map, the one the Census publishes district demographics for.</p></div>`;
+      <p class="muted">Senate and governor races span 2022–2026 (latest race for each seat); House is the 2024 election on the current (119th Congress) map, the one the Census publishes district demographics for.</p></div>`;
   el.querySelectorAll<HTMLElement>('[data-geo]').forEach(n => n.addEventListener('click', () => {
     const geo = n.dataset.geo as GeoKind, id = n.dataset.id!;
     if (geo === 'states') { select({ kind: 'state', fips: id }); zoomTo(id, null); }
