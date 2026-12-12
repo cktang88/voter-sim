@@ -132,9 +132,11 @@ export const PREF_TARGETS = {
   race: [0.44, 0.85, 0.52, 0.60, 0.43, 0.52],
   sex: [0.44, 0.53],
   age: [0.56, 0.55, 0.52, 0.50, 0.44, 0.49],
-  edu: [0.41, 0.36, 0.44, 0.55, 0.63],
-  whiteCollege: [0.33, 0.54], // white without / with a 4-year degree
+  /** education among WHITE voters; other groups get a damped version of the same gradient (EDU_SLOPE_BY_RACE) */
+  whiteEdu: [0.31, 0.30, 0.37, 0.52, 0.60],
 };
+/** education's partisan effect is much smaller among non-white voters (Pew/Catalist 2020–24); white voters get the full effect plus the white x college term */
+export const EDU_SLOPE_BY_RACE = [1, 0.15, 0.35, 0.45, 0.6, 0.6];
 /** how much of a place's local partisan shift applies to each race (racially polarized regions) */
 export const RACE_SHIFT_DAMP = [1.0, 0.35, 0.7, 0.6, 0.8, 0.8];
 
@@ -169,14 +171,13 @@ export function fitBaseModel(states: GeoSet): BaseModel {
   // 16-17 year-olds: no turnout history; use 18-24 minus a little (first-time voter effect)
   tc.age[0] = tc.age[1] - 0.25;
   computeTurn();
-  const pc = { race: new Array(NR).fill(0), sex: [0, 0], age: new Array(NA).fill(0), edu: new Array(NE).fill(0), whiteCollege: [0, 0] };
+  const pc = { race: new Array(NR).fill(0), sex: [0, 0], age: new Array(NA).fill(0), whiteEdu: new Array(NE).fill(0) };
   const pref = new Float64Array(NCELL);
-  const wc = (d: ReturnType<typeof dims>) => (d.r === 0 ? (d.e >= 3 ? 1 : 0) : -1);
-  const computePref = () => { for (let i = 0; i < NCELL; i++) { const d = dims(i); const w = wc(d); pref[i] = pc.race[d.r] + pc.sex[d.s] + pc.age[d.a] + pc.edu[d.e] + (w >= 0 ? pc.whiteCollege[w] : 0); } };
-  type PKey = Key | 'whiteCollege';
-  const pKeyOf: Record<PKey, (d: ReturnType<typeof dims>) => number> = { ...keyOf, whiteCollege: wc };
+  const computePref = () => { for (let i = 0; i < NCELL; i++) { const d = dims(i); pref[i] = pc.race[d.r] + pc.sex[d.s] + pc.age[d.a] + (pc.whiteEdu[d.e] - pc.whiteEdu[1]) * EDU_SLOPE_BY_RACE[d.r]; } };
+  type PKey = 'race' | 'sex' | 'age' | 'whiteEdu';
+  const pKeyOf: Record<PKey, (d: ReturnType<typeof dims>) => number> = { race: d => d.r, sex: d => d.s, age: d => d.a, whiteEdu: d => (d.r === 0 ? d.e : -1) };
   for (let it = 0; it < 300; it++) {
-    for (const k of ['race', 'sex', 'age', 'edu', 'whiteCollege'] as PKey[]) {
+    for (const k of ['race', 'sex', 'age', 'whiteEdu'] as PKey[]) {
       computePref();
       const n = pc[k].length, num = new Float64Array(n), den = new Float64Array(n);
       for (let i = 0; i < NCELL; i++) { const j = pKeyOf[k](dims(i)); if (j < 0) continue; const v = pool[i] * turn[i]; num[j] += v * sigmoid(pref[i]); den[j] += v; }

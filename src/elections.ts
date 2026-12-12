@@ -50,16 +50,22 @@ function sides(r: RawRace): { dName: string; rName: string; dLabel: string; rLab
   let D = cands.filter(c => isDside(c) || indAlign(c));
   let R = cands.filter(c => c.party === 'R');
   let dLabel = 'D', rLabel = 'R';
-  if (D.length === 0) {
-    const nonR = cands.filter(c => c.party !== 'R').sort((a, b) => val(b) - val(a));
-    if (nonR.length) { D = [nonR[0]]; dLabel = `${nonR[0].party} (anti-R side)`; }
+  const nonR = cands.filter(c => c.party !== 'R').sort((a, b) => val(b) - val(a));
+  const bestD = D.length ? Math.max(...D.map(val)) : 0;
+  if (nonR.length && !D.includes(nonR[0]) && val(nonR[0]) > bestD && R.length) {
+    // an independent led the non-Republican field (e.g. Osborn NE, McMullin UT, Bodnar MT): independent + any Democrats form the anti-R side
+    D = [nonR[0]];
+    dLabel = `${nonR[0].party} (anti-R side)`;
   } else if (D.some(c => c.party !== 'D')) dLabel = D[0].party === 'I' ? 'I (caucuses D)' : D[0].party;
   if (R.length === 0) {
     const nonD = cands.filter(c => !D.includes(c)).sort((a, b) => val(b) - val(a));
     if (nonD.length) { R = [nonD[0]]; rLabel = `${nonD[0].party} (anti-D side)`; }
   }
-  const sum = (xs: Cand[]) => xs.reduce((s, c) => s + val(c), 0);
+  // head-to-head between the leading candidate on each side (so the real winner is always one of the two)
   const top = (xs: Cand[]) => xs.slice().sort((a, b) => val(b) - val(a))[0];
+  if (D.length > 1) D = [top(D)];
+  if (R.length > 1) R = [top(R)];
+  const sum = (xs: Cand[]) => xs.reduce((s, c) => s + val(c), 0);
   const d = sum(D), rr = sum(R);
   let fixed = false, why: string | undefined;
   if (r.uncontested || D.length === 0 || R.length === 0 || d === 0 || rr === 0) { fixed = true; why = 'Uncontested by one side — winner held fixed'; }

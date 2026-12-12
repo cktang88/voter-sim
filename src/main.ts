@@ -367,7 +367,7 @@ function renderScoreboard() {
     ['house', 'House', 'house', 218, 'seats'],
     ['governor', 'Governors', 'governor', 26, 'governorships'],
   ];
-  el.innerHTML = specs.map(([view, title, office, need, unit]) => {
+  el.innerHTML = specs.map(([view, title, office, need]) => {
     const t = tally(office);
     const dd = t.D - t.actD;
     const winner = t.D >= need ? 'D' : t.R >= need ? 'R' : office === 'senate' && t.D === 50 ? 'tie' : '—';
