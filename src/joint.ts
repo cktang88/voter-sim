@@ -39,9 +39,6 @@ export function codeMix(key: string, code: number, rsa: number, noncitSplit: num
   return [[code, 1]];
 }
 
-/** Per-attribute lookup tables for one filter state: indexed [race * 16 + code]. */
-interface Tab { s: Float64Array; b: Float64Array; ls: Float64Array; lb: Float64Array; s1: Float64Array; b1: Float64Array }
-
 export interface JointInput {
   defs: AttrDef[];                 // active attributes that exist in the microdata
   allowed: (d: AttrDef) => boolean[];
@@ -52,141 +49,165 @@ export interface JointInput {
   noncitSplit: number[][][];
   /**
    * The per-geography model's one-attribute factors for each state x cell, from the ACS geography tables
-   * (which condition only on age / sex / race): pass-rate F, shift D and head-count pass-rate F1, indexed
+   * (which condition only on age / sex / race), per measure (see NM), and shift D; indexed
    * [attribute][state * NCELL + cell]. The microdata replaces them with cell-specific values.
    */
-  acs?: { F: Float64Array[]; D: Float64Array[]; F1: Float64Array[] };
+  acs?: { F: Float64Array[][]; D: Float64Array[] };
 }
 
-/** Correction per [state 0..56][cell]: multiply population by C, add D to the D log-odds. */
-export interface JointCorr { C: Float32Array; D: Float32Array; /** same as C for head-counts (no turnout or vote weights) */ C1: Float32Array }
+/**
+ * Three "measures" of who passes the filters, each selected-over-baseline:
+ *   0 = turnout-weighted with vote weights (expected counted votes), 1 = head-count with vote weights,
+ *   2 = plain head-count (people allowed to vote).
+ * Correction per [state][cell]: C[m] multiplies the measure, D is added to the D log-odds.
+ */
+export const NM = 3;
+export interface JointCorr { C: Float32Array[]; D: Float32Array }
 
-const KAPPA = 30; // records' worth of shrinkage toward the national cell value
+const KAPPA = 30; // records' worth of shrinkage: state -> Census division -> nation
+
+/** Census divisions by state FIPS (for shrinkage of thin state x cell groups). */
+const DIVISION: Record<number, number> = {};
+[[9, 23, 25, 33, 44, 50], [34, 36, 42], [17, 18, 26, 39, 55], [19, 20, 27, 29, 31, 38, 46], [10, 11, 12, 13, 24, 37, 45, 51, 54], [1, 21, 28, 47], [5, 22, 40, 48], [4, 8, 16, 30, 32, 35, 49, 56], [2, 6, 15, 41, 53]]
+  .forEach((l, d) => l.forEach(f => (DIVISION[f] = d)));
 
 export function jointCorrection(p: Pums, inp: JointInput): JointCorr {
-  const J = inp.defs.length;
-  const tabs: Tab[] = inp.defs.map(d => {
-    const z = () => new Float64Array(NRSA * 16);
-    const t: Tab = { s: z(), b: z(), ls: z(), lb: z(), s1: z(), b1: z() };
+  const J = inp.defs.length, T = NRSA * 16;
+  // per attribute, per (race x sex x age, code): selected & baseline amount for each measure, and mean lean
+  const sel = inp.defs.map(() => Array.from({ length: NM }, () => new Float64Array(T)));
+  const bas = inp.defs.map(() => Array.from({ length: NM }, () => new Float64Array(T)));
+  const ls = inp.defs.map(() => new Float64Array(T)), lb = inp.defs.map(() => new Float64Array(T));
+  inp.defs.forEach((d, j) => {
     const al = inp.allowed(d), wt = inp.weight(d), le = inp.lean(d), rh = inp.rho(d);
     for (let r = 0; r < NRSA; r++) for (let code = 0; code < 16; code++) {
       if (code >= (p.meta.K[d.key] ?? d.cats.length)) continue;
-      let s = 0, b = 0, ls = 0, lb = 0, s1 = 0, b1 = 0;
+      const ix = r * 16 + code;
+      let sl = 0, bl = 0;
       for (const [k, pk] of codeMix(d.key, code, r, inp.noncitSplit)) {
-        if (al[k]) s1 += pk;
-        if (d.baseline ? d.baseline.includes(k) : true) b1 += pk;
-        const rho = inp.full ? 1 : rh[k];
+        const rho = inp.full ? 1 : rh[k], w = wt ? wt[k] : 1;
         const inBase = d.baseline ? d.baseline.includes(k) : true;
-        if (al[k]) { const v = pk * rho * (wt ? wt[k] : 1); s += v; ls += v * le[k]; }
-        if (inBase) { const v = pk * rho; b += v; lb += v * le[k]; }
+        if (al[k]) { sel[j][0][ix] += pk * rho * w; sel[j][1][ix] += pk * w; sel[j][2][ix] += pk; sl += pk * rho * w * le[k]; }
+        if (inBase) { bas[j][0][ix] += pk * rho; bas[j][1][ix] += pk; bas[j][2][ix] += pk; bl += pk * rho * le[k]; }
       }
-      const i = r * 16 + code;
-      t.s1[i] = s1; t.b1[i] = b1; t.s[i] = s; t.b[i] = b; t.ls[i] = s > 0 ? ls / s : 0; t.lb[i] = b > 0 ? lb / b : 0;
+      ls[j][ix] = sel[j][0][ix] > 0 ? sl / sel[j][0][ix] : 0; lb[j][ix] = bas[j][0][ix] > 0 ? bl / bas[j][0][ix] : 0;
     }
-    return t;
   });
-  // sums per group: [0] = joint S, [1] = joint B, [2] = S*Ls, [3] = B*Lb, then per attribute (s, b, s*ls, b*lb), [last] = count
-  const NG = 57 * NCELL, width = 4 + 4 * J + 2;
-  const acc = new Float64Array(NG * width);
-  const nat = new Float64Array(NCELL * width);
-  const w1 = 2 + 2 * J; // head-count version: joint S1, B1, then per attribute s1, b1
-  const acc1 = new Float64Array(NG * w1), nat1 = new Float64Array(NCELL * w1);
+  // accumulator layout per group: joint sel[m], joint bas[m] (2*NM), joint S0*Ls, B0*Lb (2),
+  // then per attribute sel[m], bas[m], s0*ls, b0*lb (2*NM+2 each), then weight, count
+  const A = 2 * NM + 2, width = A + J * A + 2;
+  const NGS = 57 * NCELL;
+  const acc = new Float64Array(NGS * width);
   const codes = inp.defs.map(d => p.a[d.key]);
+  const S = new Float64Array(NM), B = new Float64Array(NM);
   for (let i = 0; i < p.n; i++) {
-    const c = p.cell[i], w = p.w[i], r = rsaOfCell(c);
-    let S = 1, B = 1, LS = 0, LB = 0, S1 = 1, B1 = 1;
-    const o = (p.st[i] * NCELL + c) * width, on = c * width;
-    const o1 = (p.st[i] * NCELL + c) * w1, on1 = c * w1;
+    const c = p.cell[i], w = p.w[i], r = rsaOfCell(c) * 16;
+    const o = (p.st[i] * NCELL + c) * width;
+    S.fill(1); B.fill(1);
+    let LS = 0, LB = 0;
     for (let j = 0; j < J; j++) {
-      const t = tabs[j], ix = r * 16 + codes[j][i];
-      const s = t.s[ix], b = t.b[ix];
-      S *= s; B *= b; LS += t.ls[ix]; LB += t.lb[ix];
-      S1 *= t.s1[ix]; B1 *= t.b1[ix];
-      acc1[o1 + 2 + 2 * j] += w * t.s1[ix]; acc1[o1 + 3 + 2 * j] += w * t.b1[ix];
-      nat1[on1 + 2 + 2 * j] += w * t.s1[ix]; nat1[on1 + 3 + 2 * j] += w * t.b1[ix];
-      const q = 4 + 4 * j;
-      acc[o + q] += w * s; acc[o + q + 1] += w * b; acc[o + q + 2] += w * s * t.ls[ix]; acc[o + q + 3] += w * b * t.lb[ix];
-      nat[on + q] += w * s; nat[on + q + 1] += w * b; nat[on + q + 2] += w * s * t.ls[ix]; nat[on + q + 3] += w * b * t.lb[ix];
-    }
-    acc[o] += w * S; acc[o + 1] += w * B; acc[o + 2] += w * S * LS; acc[o + 3] += w * B * LB;
-    nat[on] += w * S; nat[on + 1] += w * B; nat[on + 2] += w * S * LS; nat[on + 3] += w * B * LB;
-    acc1[o1] += w * S1; acc1[o1 + 1] += w * B1; nat1[on1] += w * S1; nat1[on1 + 1] += w * B1;
-    acc[o + width - 2] += w; nat[on + width - 2] += w;
-    acc[o + width - 1] += 1; nat[on + width - 1] += 1;
-  }
-  const corr = (a: Float64Array, o: number): [number, number] => {
-    // joint pass-rate / product of marginal pass-rates, and joint shift minus summed marginal shifts
-    const W = a[o + width - 2];
-    if (W <= 0 || a[o + 1] <= 0) return [1, 0];
-    const Fj = a[o] / a[o + 1];
-    let prod = 1, dsum = 0;
-    for (let j = 0; j < J; j++) {
-      const q = o + 4 + 4 * j;
-      if (a[q + 1] <= 0) return [1, 0];
-      prod *= a[q] / a[q + 1];
-      dsum += (a[q] > 0 ? a[q + 2] / a[q] : 0) - a[q + 3] / a[q + 1];
-    }
-    if (prod <= 0) return [1, 0];
-    const dj = (a[o] > 0 ? a[o + 2] / a[o] : 0) - a[o + 3] / a[o + 1];
-    return [Fj / prod, a[o] > 0 ? dj - dsum : 0];
-  };
-  const corr1 = (a: Float64Array, o: number) => {
-    if (a[o + 1] <= 0) return 1;
-    let prod = 1;
-    for (let j = 0; j < J; j++) { if (a[o + 3 + 2 * j] <= 0) return 1; prod *= a[o + 2 + 2 * j] / a[o + 3 + 2 * j]; }
-    return prod > 0 ? a[o] / a[o + 1] / prod : 1;
-  };
-  const C1 = new Float32Array(NG).fill(1), natC1 = new Float64Array(NCELL);
-  for (let c = 0; c < NCELL; c++) natC1[c] = corr1(nat1, c * w1);
-  const C = new Float32Array(NG).fill(1), D = new Float32Array(NG);
-  const natC = new Float64Array(NCELL), natD = new Float64Array(NCELL);
-  for (let c = 0; c < NCELL; c++) [natC[c], natD[c]] = corr(nat, c * width);
-  for (let s = 0; s < 57; s++) for (let c = 0; c < NCELL; c++) {
-    const g = s * NCELL + c, o = g * width, cnt = acc[o + width - 1];
-    const [cs, ds] = cnt > 0 ? corr(acc, o) : [1, 0];
-    C[g] = (cnt * cs + KAPPA * natC[c]) / (cnt + KAPPA);
-    D[g] = (cnt * ds + KAPPA * natD[c]) / (cnt + KAPPA);
-    C1[g] = (cnt * (cnt > 0 ? corr1(acc1, g * w1) : 1) + KAPPA * natC1[c]) / (cnt + KAPPA);
-  }
-  // 2) the geography tables give each attribute's distribution by age (sometimes sex / race) only, not
-  //    by education: replace those one-attribute factors with the microdata's cell-specific ones.
-  if (inp.acs) {
-    const { F, D: AD, F1 } = inp.acs;
-    for (let j = 0; j < J; j++) {
-      if (inp.defs[j].key === 'citizenship') continue; // already cell-specific (raked to CVAP by age x education)
-      const q = 4 + 4 * j, q1 = 2 + 2 * j;
-      // national reference: PUMS national vs. population-weighted ACS state factors
-      const aF = new Float64Array(NCELL), aD = new Float64Array(NCELL), aF1 = new Float64Array(NCELL), aw = new Float64Array(NCELL);
-      for (let s = 0; s < 57; s++) for (let c = 0; c < NCELL; c++) {
-        const g = s * NCELL + c, W = acc[g * width + width - 2];
-        if (W <= 0) continue;
-        aF[c] += W * F[j][g]; aD[c] += W * AD[j][g]; aF1[c] += W * F1[j][g]; aw[c] += W;
+      const ix = r + codes[j][i], q = o + A + j * A;
+      for (let m = 0; m < NM; m++) {
+        const a = sel[j][m][ix], b = bas[j][m][ix];
+        S[m] *= a; B[m] *= b;
+        acc[q + m] += w * a; acc[q + NM + m] += w * b;
       }
-      const ratio = (a: Float64Array, o: number, qq: number) => (a[o + qq + 1] > 0 ? a[o + qq] / a[o + qq + 1] : 1);
-      const shift = (o: number) => (acc[o + q] > 0 ? acc[o + q + 2] / acc[o + q] : 0) - (acc[o + q + 1] > 0 ? acc[o + q + 3] / acc[o + q + 1] : 0);
-      const natM = new Float64Array(NCELL), natMD = new Float64Array(NCELL), natM1 = new Float64Array(NCELL);
-      for (let c = 0; c < NCELL; c++) {
-        const o = c * width, o1 = c * w1;
-        if (aw[c] <= 0) { natM[c] = 1; natM1[c] = 1; continue; }
-        const f = aF[c] / aw[c], f1 = aF1[c] / aw[c];
-        natM[c] = f > 0 ? ratio(nat, o, q) / f : 1;
-        natM1[c] = f1 > 0 ? ratio(nat1, o1, q1) / f1 : 1;
-        natMD[c] = ((nat[o + q] > 0 ? nat[o + q + 2] / nat[o + q] : 0) - (nat[o + q + 1] > 0 ? nat[o + q + 3] / nat[o + q + 1] : 0)) - aD[c] / aw[c];
+      LS += ls[j][ix]; LB += lb[j][ix];
+      acc[q + 2 * NM] += w * sel[j][0][ix] * ls[j][ix]; acc[q + 2 * NM + 1] += w * bas[j][0][ix] * lb[j][ix];
+    }
+    for (let m = 0; m < NM; m++) { acc[o + m] += w * S[m]; acc[o + NM + m] += w * B[m]; }
+    acc[o + 2 * NM] += w * S[0] * LS; acc[o + 2 * NM + 1] += w * B[0] * LB;
+    acc[o + width - 2] += w; acc[o + width - 1] += 1;
+  }
+  // division and nation sums
+  const div = new Float64Array(9 * NCELL * width), nat = new Float64Array(NCELL * width);
+  for (let st = 0; st < 57; st++) {
+    const dv = DIVISION[st];
+    if (dv === undefined) continue;
+    for (let c = 0; c < NCELL; c++) {
+      const o = (st * NCELL + c) * width;
+      if (acc[o + width - 1] === 0) continue;
+      const od = (dv * NCELL + c) * width, on = c * width;
+      for (let k = 0; k < width; k++) { div[od + k] += acc[o + k]; nat[on + k] += acc[o + k]; }
+    }
+  }
+  const rat = (a: Float64Array, o: number) => (a[o + 1] > 0 ? a[o] / a[o + 1] : NaN);
+  /** joint/product ratio for each measure, the extra shift, and the one-attribute values (for the ACS swap) */
+  const corr = (a: Float64Array, o: number) => {
+    const C = new Array(NM).fill(1); let D = 0;
+    const marg = inp.defs.map(() => ({ F: new Array(NM).fill(1), D: 0 }));
+    if (a[o + width - 2] <= 0) return { C, D, marg, ok: false };
+    for (let m = 0; m < NM; m++) {
+      let prod = 1;
+      for (let j = 0; j < J; j++) {
+        const q = o + A + j * A, f = a[q + NM + m] > 0 ? a[q + m] / a[q + NM + m] : 1;
+        marg[j].F[m] = f; prod *= f;
       }
-      for (let s = 0; s < 57; s++) for (let c = 0; c < NCELL; c++) {
-        const g = s * NCELL + c, o = g * width, o1 = g * w1, cnt = acc[o + width - 1];
-        let m = natM[c], md = natMD[c], m1 = natM1[c];
-        if (cnt > 0) {
-          const ms = F[j][g] > 0 ? ratio(acc, o, q) / F[j][g] : 1, m1s = F1[j][g] > 0 ? ratio(acc1, o1, q1) / F1[j][g] : 1;
-          m = (cnt * ms + KAPPA * m) / (cnt + KAPPA);
-          m1 = (cnt * m1s + KAPPA * m1) / (cnt + KAPPA);
-          md = (cnt * (shift(o) - AD[j][g]) + KAPPA * md) / (cnt + KAPPA);
+      const fj = a[o + NM + m] > 0 ? a[o + m] / a[o + NM + m] : 1;
+      C[m] = prod > 0 ? fj / prod : 1;
+    }
+    let dsum = 0;
+    for (let j = 0; j < J; j++) {
+      const q = o + A + j * A;
+      marg[j].D = (a[q] > 0 ? a[q + 2 * NM] / a[q] : 0) - (a[q + NM] > 0 ? a[q + 2 * NM + 1] / a[q + NM] : 0);
+      dsum += marg[j].D;
+    }
+    D = a[o] > 0 ? (a[o + 2 * NM] / a[o] - (a[o + NM] > 0 ? a[o + 2 * NM + 1] / a[o + NM] : 0)) - dsum : 0;
+    return { C, D, marg, ok: true };
+  };
+  void rat;
+  const blend = (x: number, n: number, prior: number) => (n * x + KAPPA * prior) / (n + KAPPA);
+  const out: JointCorr = { C: Array.from({ length: NM }, () => new Float32Array(NGS).fill(1)), D: new Float32Array(NGS) };
+  const acs = inp.acs;
+  // ACS-weighted references at division / nation level for the one-attribute swap
+  const acsRef = (lvl: 'div' | 'nat', key: number, c: number, j: number, m: number | 'D') => {
+    let num = 0, den = 0;
+    for (let st = 0; st < 57; st++) {
+      if (DIVISION[st] === undefined || (lvl === 'div' && DIVISION[st] !== key)) continue;
+      const g = st * NCELL + c, W = acc[g * width + width - 2];
+      if (W <= 0) continue;
+      num += W * (m === 'D' ? acs!.D[j][g] : acs!.F[j][m][g]); den += W;
+    }
+    return den > 0 ? num / den : (m === 'D' ? 0 : 1);
+  };
+  for (let c = 0; c < NCELL; c++) {
+    const n0 = corr(nat, c * width), nCnt = nat[c * width + width - 1];
+    const dvs = Array.from({ length: 9 }, (_, d) => ({ r: corr(div, (d * NCELL + c) * width), cnt: div[(d * NCELL + c) * width + width - 1] }));
+    // swap factors (microdata one-attribute value / ACS one-attribute value), per level
+    const swap = (r: ReturnType<typeof corr>, lvl: 'div' | 'nat' | number, key: number) => {
+      const F = new Array(NM).fill(1); let D = 0;
+      if (!acs) return { F, D };
+      inp.defs.forEach((d, j) => {
+        if (d.key === 'citizenship') return; // already cell-specific (raked to CVAP by age x education)
+        for (let m = 0; m < NM; m++) {
+          const ref = typeof lvl === 'number' ? acs.F[j][m][lvl] : acsRef(lvl, key, c, j, m);
+          F[m] *= ref > 0 ? r.marg[j].F[m] / ref : 1;
         }
-        C[g] *= m; C1[g] *= m1; D[g] += md;
+        D += r.marg[j].D - (typeof lvl === 'number' ? acs.D[j][lvl] : acsRef(lvl, key, c, j, 'D'));
+      });
+      return { F, D };
+    };
+    const natSw = swap(n0, 'nat', 0);
+    const natTot = { C: n0.C.map((v, m) => v * natSw.F[m]), D: n0.D + natSw.D };
+    const divTot = dvs.map((dv, d) => {
+      if (!dv.cnt) return natTot;
+      const sw = swap(dv.r, 'div', d);
+      return { C: dv.r.C.map((v, m) => blend(v * sw.F[m], dv.cnt, natTot.C[m])), D: blend(dv.r.D + sw.D, dv.cnt, natTot.D) };
+    });
+    void nCnt;
+    for (let st = 0; st < 57; st++) {
+      const dv = DIVISION[st];
+      if (dv === undefined) continue;
+      const g = st * NCELL + c, cnt = acc[g * width + width - 1], prior = divTot[dv];
+      let C = prior.C, D = prior.D;
+      if (cnt > 0) {
+        const r = corr(acc, g * width), sw = swap(r, g, 0);
+        C = r.C.map((v, m) => blend(v * sw.F[m], cnt, prior.C[m])); D = blend(r.D + sw.D, cnt, prior.D);
       }
+      for (let m = 0; m < NM; m++) out.C[m][g] = C[m];
+      out.D[g] = D;
     }
   }
-  return { C, D, C1 };
+  return out;
 }
 
 /**

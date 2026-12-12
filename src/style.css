@@ -79,7 +79,7 @@ select { border: 2px solid var(--ink); border-radius: 4px; padding: 6px 8px; bac
 .fcard > summary { list-style: none; cursor: pointer; padding: 10px 12px; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; }
 .fcard > summary .caret { font-size: 13px; color: var(--ink-3); transition: transform .15s; width: 10px; }
 .fcard[open] > summary .caret { transform: rotate(90deg); }
-.fcard .tagrow { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+.fcard .tagrow { flex: none; margin-left: auto; display: flex; gap: 6px; align-items: center; }
 .badge { font-size: 13px; font-weight: 700; padding: 1px 7px; border-radius: 3px; background: var(--hi); color: var(--ink); }
 .badge.model { background: transparent; border: 1.5px dashed var(--ink-3); color: var(--ink-2); font-weight: 600; }
 .badge.wtb { background: var(--ink); color: var(--hi); }

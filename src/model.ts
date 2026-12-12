@@ -2,9 +2,12 @@
 // group is to vote and how it leans, and the filters / policy scenarios that change who may vote.
 import { NR, NS, NA, NE, NCELL, cellIndex } from './data';
 import type { GeoSet, AttrMeta } from './data';
-import { jointCorrection } from './joint';
+import { jointCorrection, NM } from './joint';
 import type { Pums, JointCorr } from './joint';
 import PARTIALS from './partials.json';
+import CES_BASE from '../data/research/ces_base_model.json';
+import IQ_TOP from '../data/research/iq_top100_params.json';
+import { STATE_ABBR as STATE_ABBR_M } from './data';
 
 /** Mutually adjusted (partial) effects fitted on Census microdata — see src/joint.ts fitPartials. */
 const PART = PARTIALS as Record<string, { lean: number[]; rho: number[] }>;
@@ -28,6 +31,8 @@ export interface AttrDef {
   rho: number[];
   source: string;
   modeled?: boolean;
+  /** from a survey (CES), attached to Census records by statistical matching */
+  survey?: boolean;
   /** categories in the real-world (baseline) electorate; default all */
   baseline?: number[];
   defaultAllowed?: number[];
@@ -48,34 +53,34 @@ export const ATTRS: AttrDef[] = [
   {
     key: 'income', label: 'Household income', group: 'Economics',
     cats: ['Under $25k', '$25–50k', '$50–75k', '$75–100k', '$100–150k', '$150–200k', '$200k+'],
-    lean: [0.25, 0.1, 0, -0.05, -0.1, -0.1, -0.05], rho: [0.72, 0.86, 0.96, 1.03, 1.08, 1.12, 1.15],
-    source: 'ACS B19037 (household income by age of householder), applied to people by age; 16–24 year-olds partly assigned their parents’ household income.',
+    lean: [0.144, 0.171, -0.048, -0.12, -0.078, -0.121, 0.167], rho: [0.927, 0.968, 0.984, 1.033, 1.045, 1.059, 1.07],
+    source: 'ACS B19037 (household income by age of householder), made education- and race-specific with ACS 2024 PUMS microdata. Partisan lean and turnout: CES 2024 validated voters, within-cell single-attribute estimates.',
   },
   {
     key: 'poverty', label: 'Poverty status', group: 'Economics', cats: ['Below poverty line', 'At or above poverty line'],
-    lean: [0.25, 0], rho: [0.72, 1.03], source: 'ACS B17001 (by sex and age).',
+    lean: [0.12, 0], rho: [0.92, 1], source: 'ACS B17001 (by sex and age) + PUMS. Lean/turnout set from the CES under-$25k estimate (CES does not ask poverty status).',
   },
   {
     key: 'occupation', label: 'Work & occupation', group: 'Economics',
     cats: ['Management / professional / science / arts', 'Service', 'Sales & office', 'Construction / natural resources / maintenance', 'Production / transportation', 'Active-duty military', 'Unemployed', 'Not in labor force (retired, student, homemaker…)'],
-    lean: [0.15, 0.1, 0, -0.45, -0.25, -0.4, 0.2, 0], rho: [1.08, 0.88, 1, 0.86, 0.86, 0.6, 0.78, 1.0],
-    source: 'ACS B23001 (employment by sex & age) × C24010 (occupation by sex).',
+    lean: [0.07, 0.14, -0.14, -0.65, -0.36, -0.4, 0.09, 0.05], rho: [1.0, 1.0, 0.98, 0.88, 0.95, 0.66, 0.925, 1.01],
+    source: 'ACS B23001 (employment by sex & age) × C24010 (occupation by sex) + PUMS. Lean/turnout mapped from CES 2024 industry & work-status estimates (CES asks industry, not occupation); military is an assumption.',
   },
   {
     key: 'homeowner', label: 'Homeowner or renter', group: 'Economics', cats: ['Owns home', 'Rents'],
-    lean: [-0.15, 0.25], rho: [1.1, 0.8], source: 'ACS B25007 (tenure by age of householder), applied to people by age.',
+    lean: [-0.135, 0.247], rho: [1.013, 0.959], source: 'ACS B25007 (tenure by age of householder) + PUMS. Partisan lean and turnout: CES 2024 validated voters, within-cell single-attribute estimates.',
   },
   {
     key: 'insurance', label: 'Health insurance', group: 'Economics', cats: ['Insured', 'Uninsured'],
-    lean: [0, 0], rho: [1.02, 0.7], source: 'ACS B27001 (by sex and age).',
+    lean: [0.005, -0.078], rho: [1.007, 0.913], source: 'ACS B27001 (by sex and age) + PUMS. Partisan lean and turnout: CES 2024 validated voters, within-cell single-attribute estimates.',
   },
   {
     key: 'veteran', label: 'Veteran status', group: 'Life & family', cats: ['Veteran', 'Not a veteran'],
-    lean: [-0.45, 0], rho: [1.12, 1], source: 'ACS B21001 (by sex and age).',
+    lean: [-0.562, 0.068], rho: [1.04, 0.995], source: 'ACS B21001 (by sex and age) + PUMS. Partisan lean and turnout: CES 2024 validated voters, within-cell single-attribute estimates.',
   },
   {
     key: 'marital', label: 'Marital status', group: 'Life & family', cats: ['Never married', 'Married', 'Divorced / separated', 'Widowed'],
-    lean: [0.3, -0.25, 0.1, 0.05], rho: [0.88, 1.08, 0.95, 1], source: 'ACS B12002 (by sex and age).',
+    lean: [0.485, -0.301, 0.056, -0.098], rho: [0.965, 1.038, 0.959, 0.988], source: 'ACS B12002 (by sex and age) + PUMS. Partisan lean and turnout: CES 2024 validated voters, within-cell single-attribute estimates.',
   },
   {
     key: 'disability', label: 'Disability', group: 'Life & family', cats: ['Has a disability', 'No disability'],
@@ -117,10 +122,80 @@ export const ATTRS: AttrDef[] = [
   {
     key: 'top100', label: 'Top-100 university graduate', group: 'Education & ability',
     cats: ['Graduated from a top-100 university', 'Other 4-year college graduate', 'No 4-year degree'],
-    lean: [0.35, -0.05, 0], rho: [1.1, 1, 1], modeled: true,
-    source: "MODELED — the Census does not ask where you went to school. Assumes ≈14% of bachelor's holders and ≈24% of graduate-degree holders attended a top-100 (U.S. News national) university, based on degree-completion counts (IPEDS).",
+    lean: [0.28, 0, 0], rho: [1.05, 1, 1], modeled: true,
+    source: "MODELED — the Census does not ask where you went to school. Top-100 (U.S. News 2026 national universities) schools confer 20–25% of U.S. bachelor's degrees (IPEDS completions 1985–2023), so ≈19–23% of bachelor's holders by age and ≈39–46% of graduate-degree holders (any degree) are assumed to hold one, adjusted by race and sex (IPEDS conferrals) and by state (graduate-degree concentration; an assumption). Lean +0.28 log-odds vs. other graduates (Firoozi 2026 UC admissions study; CIRP freshman surveys), turnout ×1.05: both assumptions, no survey records the college.",
   },
 ];
+
+export const SURVEY_ATTRS: AttrDef[] = [
+  {
+    key: 'religion', label: 'Religion', group: 'Religion & identity', survey: true,
+    cats: ["Protestant", "Roman Catholic", "Mormon (LDS)", "Orthodox Christian", "Jewish", "Muslim", "Other religion (Buddhist/Hindu/something else)", "Atheist / agnostic", "Nothing in particular"],
+    lean: [-0.842, -0.39, -0.764, -0.506, 0.51, -0.043, -0.186, 1.887, 0.549], rho: [1.019, 0.931, 0.974, 0.906, 1.056, 0.816, 0.989, 1.076, 0.985],
+    source: 'Cooperative Election Study (CES) 2024, validated voters: within race × sex × age × education cells and state. Not a Census item: each Census person record borrows it from a matched CES respondent (same race, sex, age, education, income, marital status, renting, veteran status, region).',
+  },
+  {
+    key: 'evang', label: 'Born-again / evangelical', group: 'Religion & identity', survey: true,
+    cats: ["Not born-again / evangelical", "Born-again / evangelical (white)", "Born-again / evangelical (people of color)"],
+    lean: [0.627, -1.439, -0.863], rho: [1.002, 0.994, 0.997],
+    source: 'Cooperative Election Study (CES) 2024, validated voters: within race × sex × age × education cells and state. Not a Census item: each Census person record borrows it from a matched CES respondent (same race, sex, age, education, income, marital status, renting, veteran status, region).',
+  },
+  {
+    key: 'attend', label: 'Religious service attendance', group: 'Religion & identity', survey: true,
+    cats: ["Weekly or more", "Monthly", "A few times a year / seldom", "Never"],
+    lean: [-1.234, -0.406, -0.04, 1.018], rho: [1.005, 0.927, 0.997, 1.015],
+    source: 'Cooperative Election Study (CES) 2024, validated voters: within race × sex × age × education cells and state. Not a Census item: each Census person record borrows it from a matched CES respondent (same race, sex, age, education, income, marital status, renting, veteran status, region).',
+  },
+  {
+    key: 'lgbt', label: 'LGBT identity', group: 'Religion & identity', survey: true,
+    cats: ["Straight, not transgender", "LGBT", "Prefer not to say"],
+    lean: [-0.238, 1.736, 0.575], rho: [0.991, 1.074, 1.01],
+    source: 'Cooperative Election Study (CES) 2024, validated voters: within race × sex × age × education cells and state. Not a Census item: each Census person record borrows it from a matched CES respondent (same race, sex, age, education, income, marital status, renting, veteran status, region).',
+  },
+  {
+    key: 'gun', label: 'Gun ownership', group: 'Community & lifestyle', survey: true,
+    cats: ["Personally owns a gun", "Someone else at home owns one", "No gun at home", "Not sure"],
+    lean: [-0.762, -0.03, 0.556, -1.42], rho: [1.061, 0.966, 0.976, 1.027],
+    source: 'Cooperative Election Study (CES) 2024, validated voters: within race × sex × age × education cells and state. Not a Census item: each Census person record borrows it from a matched CES respondent (same race, sex, age, education, income, marital status, renting, veteran status, region).',
+  },
+  {
+    key: 'union', label: 'Union household', group: 'Community & lifestyle', survey: true,
+    cats: ["Current union household", "Former union household", "Never union"],
+    lean: [0.18, 0.133, -0.078], rho: [0.996, 1.053, 0.986],
+    source: 'Cooperative Election Study (CES) 2024, validated voters: within race × sex × age × education cells and state. Not a Census item: each Census person record borrows it from a matched CES respondent (same race, sex, age, education, income, marital status, renting, veteran status, region).',
+  },
+  {
+    key: 'urban', label: 'City, suburb or rural', group: 'Community & lifestyle', survey: true,
+    cats: ["City", "Suburb", "Town", "Rural area"],
+    lean: [0.383, 0.063, -0.129, -0.468], rho: [0.936, 1.016, 1.051, 1.019],
+    source: 'Cooperative Election Study (CES) 2024, validated voters: within race × sex × age × education cells and state. Not a Census item: each Census person record borrows it from a matched CES respondent (same race, sex, age, education, income, marital status, renting, veteran status, region). Varies by state but not yet by county or district within a state.',
+  },
+  {
+    key: 'parent', label: 'Parent of a child under 18', group: 'Community & lifestyle', survey: true,
+    cats: ["Not a parent of a minor", "Parent / guardian of a child under 18"],
+    lean: [0.108, -0.461], rho: [1.023, 0.918],
+    source: 'Cooperative Election Study (CES) 2024, validated voters: within race × sex × age × education cells and state. Not a Census item: each Census person record borrows it from a matched CES respondent (same race, sex, age, education, income, marital status, renting, veteran status, region).',
+  },
+  {
+    key: 'milhh', label: 'Military family', group: 'Community & lifestyle', survey: true,
+    cats: ["No family military service", "Immediate family serves / served"],
+    lean: [-0.002, 0.003], rho: [0.979, 1.034],
+    source: 'Cooperative Election Study (CES) 2024, validated voters: within race × sex × age × education cells and state. Not a Census item: each Census person record borrows it from a matched CES respondent (same race, sex, age, education, income, marital status, renting, veteran status, region).',
+  },
+  {
+    key: 'newsint', label: 'Follows politics', group: 'Media & news', survey: true,
+    cats: ["Most of the time", "Some of the time", "Now and then / hardly at all"],
+    lean: [0.125, -0.079, -0.347], rho: [1.106, 0.983, 0.804],
+    source: 'Cooperative Election Study (CES) 2024, validated voters: within race × sex × age × education cells and state. Not a Census item: each Census person record borrows it from a matched CES respondent (same race, sex, age, education, income, marital status, renting, veteran status, region).',
+  },
+  {
+    key: 'foxnews', label: 'Watches Fox News', group: 'Media & news', survey: true,
+    cats: ["Did not watch Fox News that day", "Watched Fox News that day"],
+    lean: [0.428, -1.913], rho: [1.024, 0.898],
+    source: 'Cooperative Election Study (CES) 2024, validated voters: within race × sex × age × education cells and state. Not a Census item: each Census person record borrows it from a matched CES respondent (same race, sex, age, education, income, marital status, renting, veteran status, region). Media choice largely follows partisanship rather than causing it.',
+  },
+];
+ATTRS.push(...SURVEY_ATTRS);
 
 export const ATTR_BY_KEY = Object.fromEntries(ATTRS.map(a => [a.key, a]));
 
@@ -129,26 +204,40 @@ export const ATTR_BY_KEY = Object.fromEntries(ATTRS.map(a => [a.key, a]));
 // race, sex, age, education and a white x college interaction. Coefficients are fitted at
 // start-up so the nation-wide electorate reproduces these published group figures.
 export const TURNOUT_TARGETS = {
-  // CPS Nov 2024 Voting & Registration supplement (self-reported, share of citizens), approx.
-  race: [0.70, 0.60, 0.51, 0.56, 0.55, 0.58],
-  sex: [0.63, 0.67],
-  age: [0.40, 0.49, 0.57, 0.62, 0.69, 0.74],
-  edu: [0.38, 0.54, 0.65, 0.77, 0.83],
+  // 2024 turnout among citizens. Level and race gaps follow validated-vote studies (Pew validated voters,
+  // Catalist; CPS self-reports overstate turnout, most for Black and Hispanic citizens); age and education
+  // gradients from the CPS Nov 2024 supplement. The cell structure (interactions) comes from CES 2024.
+  race: [0.70, 0.56, 0.48, 0.53, 0.50, 0.56],
+  sex: [0.62, 0.66],
+  age: [0.40, 0.47, 0.56, 0.62, 0.69, 0.74],
+  edu: [0.36, 0.52, 0.64, 0.77, 0.83],
 };
 export const PREF_TARGETS = {
   // two-party Democratic share among 2024 voters (Pew validated voters / Catalist / AP VoteCast blend), approx.
   race: [0.44, 0.85, 0.52, 0.60, 0.43, 0.52],
   sex: [0.44, 0.53],
   age: [0.56, 0.55, 0.52, 0.50, 0.44, 0.49],
-  /** education among WHITE voters; other groups get a damped version of the same gradient (EDU_SLOPE_BY_RACE) */
+  /** education among WHITE voters (other groups' education gradients come from CES 2024) */
   whiteEdu: [0.31, 0.30, 0.37, 0.52, 0.60],
 };
-/** education's partisan effect is much smaller among non-white voters (Pew/Catalist 2020–24); white voters get the full effect plus the white x college term */
-export const EDU_SLOPE_BY_RACE = [1, 0.15, 0.35, 0.45, 0.6, 0.6];
 /** how much of a place's local partisan shift applies to each race (racially polarized regions) */
 export const RACE_SHIFT_DAMP = [1.0, 0.35, 0.7, 0.6, 0.8, 0.8];
+/**
+ * Bound on how far a race's local preference may drift from its state level (log-odds), applied as a
+ * smooth saturation cap*tanh(damp*delta/cap). Without it, a county that votes very differently from its
+ * state pushes the whole gap onto white voters (e.g. 59% D whites in Holmes Co., MS). Once a group hits its
+ * plausible bound, the remaining gap is absorbed by the groups whose local vote actually drives it.
+ */
+export const RACE_SHIFT_CAP = [0.8, 1.5, 2.5, 2.0, 2.5, 2.0];
+export const localShift = (r: number, delta: number) => RACE_SHIFT_CAP[r] * Math.tanh((RACE_SHIFT_DAMP[r] * delta) / RACE_SHIFT_CAP[r]) + 0.08 * delta; // small unbounded part keeps every result reachable
 
 export interface BaseModel { turnLogit: Float64Array; prefLogit: Float64Array; coefs: Record<string, number[]> }
+
+/** State x race offsets (CES 2024, ridge-shrunk toward national race effects): preference and turnout log-odds. */
+export const STATE_RACE_PREF = CES_BASE.stateRacePref as Record<string, number[]>;
+export const STATE_RACE_TURN = CES_BASE.stateRaceTurn as Record<string, number[]>;
+/** age turnout coefficients of the fitted model (for the midterm / off-year turnout shape) */
+export let turnAgeCoef: number[] = [];
 
 export function fitBaseModel(states: GeoSet): BaseModel {
   // national pool of adult citizens per cell
@@ -164,7 +253,12 @@ export function fitBaseModel(states: GeoSet): BaseModel {
   const dims = (i: number) => { const e = i % NE, a = Math.floor(i / NE) % NA, s = Math.floor(i / (NE * NA)) % NS, r = Math.floor(i / (NE * NA * NS)); return { r, s, a, e }; };
   const tc = { race: new Array(NR).fill(0), sex: [0, 0], age: new Array(NA).fill(0), edu: new Array(NE).fill(0) };
   const turn = new Float64Array(NCELL);
-  const computeTurn = () => { for (let i = 0; i < NCELL; i++) { const d = dims(i); turn[i] = sigmoid(tc.race[d.r] + tc.sex[d.s] + tc.age[d.a] + tc.edu[d.e]); } };
+  // CES 2024 cell log-odds (all two-way interactions) as the starting surface; main effects are then raked
+  // to the published national margins, so interactions come from the survey and levels from validated data.
+  const ces = (arr: number[], i: number) => { const d = dims(i); return arr[((d.r * NS + d.s) * 5 + Math.max(d.a - 1, 0)) * NE + d.e]; };
+  const cesT = Float64Array.from({ length: NCELL }, (_, i) => ces(CES_BASE.turn, i));
+  const cesP = Float64Array.from({ length: NCELL }, (_, i) => ces(CES_BASE.pref, i));
+  const computeTurn = () => { for (let i = 0; i < NCELL; i++) { const d = dims(i); turn[i] = sigmoid(cesT[i] + tc.race[d.r] + tc.sex[d.s] + tc.age[d.a] + tc.edu[d.e]); } };
   type Key = 'race' | 'sex' | 'age' | 'edu';
   const keyOf: Record<Key, (d: ReturnType<typeof dims>) => number> = { race: d => d.r, sex: d => d.s, age: d => d.a, edu: d => d.e };
   for (let it = 0; it < 200; it++) {
@@ -178,10 +272,11 @@ export function fitBaseModel(states: GeoSet): BaseModel {
   computeTurn();
   // 16-17 year-olds: no turnout history; use 18-24 minus a little (first-time voter effect)
   tc.age[0] = tc.age[1] - 0.25;
+  turnAgeCoef = tc.age.slice();
   computeTurn();
   const pc = { race: new Array(NR).fill(0), sex: [0, 0], age: new Array(NA).fill(0), whiteEdu: new Array(NE).fill(0) };
   const pref = new Float64Array(NCELL);
-  const computePref = () => { for (let i = 0; i < NCELL; i++) { const d = dims(i); pref[i] = pc.race[d.r] + pc.sex[d.s] + pc.age[d.a] + (pc.whiteEdu[d.e] - pc.whiteEdu[1]) * EDU_SLOPE_BY_RACE[d.r]; } };
+  const computePref = () => { for (let i = 0; i < NCELL; i++) { const d = dims(i); pref[i] = cesP[i] + pc.race[d.r] + pc.sex[d.s] + pc.age[d.a] + (d.r === 0 ? pc.whiteEdu[d.e] : 0); } };
   type PKey = 'race' | 'sex' | 'age' | 'whiteEdu';
   const pKeyOf: Record<PKey, (d: ReturnType<typeof dims>) => number> = { race: d => d.r, sex: d => d.s, age: d => d.a, whiteEdu: d => (d.r === 0 ? d.e : -1) };
   for (let it = 0; it < 300; it++) {
@@ -192,7 +287,7 @@ export function fitBaseModel(states: GeoSet): BaseModel {
       for (let j = 0; j < n; j++) if (den[j] > 0) pc[k][j] += 0.5 * (logit(PREF_TARGETS[k][j]) - logit(num[j] / den[j]));
     }
   }
-  pc.age[0] = pc.age[1] + 0.05;
+  pc.age[0] = pc.age[1] + 0.05; // 16-17: like 18-24 (CES has no 16-17 year-olds; ces() uses the 18-24 row)
   computePref();
   return { turnLogit: Float64Array.from(turn, p => logit(Math.min(Math.max(p, 1e-6), 1 - 1e-6))), prefLogit: pref, coefs: { ...tc, ...pc } as any };
 }
@@ -207,6 +302,8 @@ export interface Filters {
   weights: Record<string, number[]>;
   iq: [number, number];
   idPolicy: IdPolicy;
+  /** share of people lacking the required ID who obtain it in time to vote (0..1) */
+  idAcquire: number;
   fullTurnout: boolean;
 }
 
@@ -217,7 +314,7 @@ export function defaultFilters(): Filters {
   for (const a of ATTRS) weights[a.key] = a.cats.map(() => 1);
   return {
     race: new Array(NR).fill(true), sex: [true, true], age: [false, true, true, true, true, true], edu: new Array(NE).fill(true),
-    attrs, weights, iq: [40, 160], idPolicy: 'current', fullTurnout: false,
+    attrs, weights, iq: [40, 160], idPolicy: 'current', idAcquire: 0.5, fullTurnout: false,
   };
 }
 
@@ -266,9 +363,15 @@ export function idLackIntercepts(base: BaseModel, states: GeoSet): Record<string
   return out;
 }
 
-// IQ (modeled): normal within education level; IQ is not measured by the Census.
-const IQ_MEAN = [87, 95, 100, 107, 113];
-const IQ_SD = 12;
+// IQ (modeled; the Census does not measure IQ). Latent-threshold model (research/REPORT.md): age-normed
+// IQ ~ N(100, 15) correlated 0.55 with a latent schooling propensity whose thresholds are each age band's
+// education shares, giving IQ | education, age ~ N(mean, sd) below. Not race-specific. Kept people's mean
+// IQ shifts turnout (+0.25 log-odds per SD; GSS, Deary et al.) and D lean (+0.25 per SD net of education
+// and income; GSS 2016-2020, Ganzach et al. 2019, Edwards et al. 2024).
+const IQP = IQ_TOP.iq.tables_mean_sd_by_rho['0.55'] as Record<string, number[][]>;
+const IQ_TABLE = ['16-17', '18-24', '25-34', '35-44', '45-64', '65+'].map(k => IQP[k]);
+const IQ_TURN = IQ_TOP.iq.turnout_effect.logodds_per_IQ_SD_net_of_cell_and_income;
+const IQ_LEAN = IQ_TOP.iq.lean_effect.D_logodds_per_IQ_SD_net_of_cell_and_income;
 function normCdf(x: number) {
   // Abramowitz-Stegun
   const t = 1 / (1 + 0.2316419 * Math.abs(x));
@@ -276,16 +379,58 @@ function normCdf(x: number) {
   const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
   return x > 0 ? 1 - p : p;
 }
+const normPdf = (x: number) => 0.3989423 * Math.exp(-x * x / 2);
 export function iqShare(e: number, a: number, lo: number, hi: number) {
-  const mu = a === 0 ? 100 : IQ_MEAN[e], sd = a === 0 ? 15 : IQ_SD;
+  const [mu, sd] = IQ_TABLE[a][e];
   return Math.max(0, normCdf((hi - mu) / sd) - normCdf((lo - mu) / sd));
+}
+/** share of the cell in [lo, hi], and the kept group's turnout odds ratio and D-lean shift */
+export function iqFactors(e: number, a: number, lo: number, hi: number) {
+  const [mu, sd] = IQ_TABLE[a][e];
+  const zl = (lo - mu) / sd, zh = (hi - mu) / sd;
+  const share = Math.max(0, normCdf(zh) - normCdf(zl));
+  if (share < 1e-9) return { share: 0, turnoutRatio: 1, lean: 0 };
+  const meanZ = (normPdf(zl) - normPdf(zh)) / share; // truncated-normal mean, in cell SDs
+  const dSD = (meanZ * sd) / 15; // in population IQ SDs
+  return { share, turnoutRatio: Math.exp(IQ_TURN * dSD), lean: IQ_LEAN * dSD };
+}
+
+// Top-100 university attendance (modeled; IPEDS completions, research/REPORT.md): share of bachelor's /
+// graduate-degree holders by age, times race, sex and state multipliers (renormalised nationally).
+const T100 = IQ_TOP.top100;
+const T_AGE = ['18-24', '18-24', '25-34', '35-44', '45-64', '65+'];
+const T_BA = T_AGE.map(k => (T100.p_top100_given_bachelors_by_age as Record<string, number>)[k]);
+const T_GR = T_AGE.map(k => (T100.p_any_top100_degree_given_graduate_by_age as Record<string, number>)[k]);
+const T_RACE = Object.values(T100.race_multiplier_vs_resident_average) as number[];
+const T_SEX = Object.values(T100.sex_multiplier) as number[];
+const T_STATE = T100.state_multiplier as Record<string, number>;
+let T_NORM: Float64Array | null = null; // [edu 3/4][age] normalisers
+function top100Share(set: GeoSet, r: number, s: number, a: number, e: number, stateFips: string, ctx: ModelCtx) {
+  const st = (fips: string) => T_STATE[STATE_ABBR_M[fips]] ?? 1;
+  const raw = (rr: number, ss: number, aa: number, ee: number, fips: string) => (ee === 3 ? T_BA[aa] : T_GR[aa]) * T_RACE[rr] * T_SEX[ss] * st(fips);
+  if (!T_NORM) {
+    T_NORM = new Float64Array(2 * NA).fill(1);
+    const S = ctx.states ?? set;
+    const num = new Float64Array(2 * NA), den = new Float64Array(2 * NA);
+    for (let g = 0; g < S.count; g++) {
+      const c = S.cells(g), f = S.meta.ids[g].slice(0, 2);
+      for (let rr = 0; rr < NR; rr++) for (let ss = 0; ss < NS; ss++) for (let aa = 0; aa < NA; aa++) for (let ee = 3; ee < 5; ee++) {
+        const n = c[cellIndex(rr, ss, aa, ee)], k = (ee - 3) * NA + aa;
+        num[k] += n * raw(rr, ss, aa, ee, f); den[k] += n * (ee === 3 ? T_BA[aa] : T_GR[aa]);
+      }
+    }
+    for (let k = 0; k < 2 * NA; k++) if (num[k] > 0) T_NORM[k] = den[k] / num[k];
+  }
+  return Math.min(0.6, raw(r, s, a, e, stateFips) * T_NORM[(e - 3) * NA + a]);
 }
 
 // ------------------------------------------------------------------------------------------
 /** Per-geography per-cell multipliers produced by a filter set. */
 export interface CellFactors {
-  /** people in the cell who may vote, weighted by relative turnout propensity (absolute count) */
+  /** people in the cell who may vote, times their vote weight (absolute count) */
   pop: Float32Array;
+  /** shift in turnout log-odds of those voters vs. the cell's real-world electorate (attribute mix) */
+  todds: Float32Array;
   /** baseline eligible (real-world electorate) count used for calibration */
   basePop: Float32Array;
   /** shift in Democratic log-odds from changing the group mix inside the cell */
@@ -332,7 +477,7 @@ export function catShares(def: AttrDef, meta: AttrMeta | undefined, set: GeoSet,
       return true;
     }
     case 'top100': {
-      if (e === 3) { out[0] = 0.14; out[1] = 0.86; } else if (e === 4) { out[0] = 0.24; out[1] = 0.76; } else out[2] = 1;
+      if (e >= 3) { const p = top100Share(set, r, s, a, e, stateFips, ctx); out[0] = p; out[1] = 1 - p; } else out[2] = 1;
       return true;
     }
     case 'field': {
@@ -351,7 +496,8 @@ export function catShares(def: AttrDef, meta: AttrMeta | undefined, set: GeoSet,
       return true;
     }
   }
-  const m = meta!;
+  if (!meta) return false; // survey-only attributes: handled entirely by the microdata (joint.ts)
+  const m = meta;
   const ci = m.cond === 'a' ? a : m.cond === 'sa' ? s * NA + a : m.cond === 'ra' ? r * NA + a : 0;
   const v = set.attr(g, m);
   for (let k = 0; k < K; k++) out[k] = v[ci * m.K + k];
@@ -360,31 +506,38 @@ export function catShares(def: AttrDef, meta: AttrMeta | undefined, set: GeoSet,
 
 /** One-attribute factors (as computeFactors applies them) for every state x cell, from the state ACS tables. */
 function stateMarginals(set: GeoSet, defs: AttrDef[], f: Filters, ctx: ModelCtx) {
-  const J = defs.length, N = 57 * NCELL;
-  const F = defs.map(() => new Float64Array(N).fill(1)), D = defs.map(() => new Float64Array(N)), F1 = defs.map(() => new Float64Array(N).fill(1));
+  const N = 57 * NCELL;
+  const F = defs.map(() => Array.from({ length: NM }, () => new Float64Array(N).fill(1))), D = defs.map(() => new Float64Array(N));
   const metas = defs.map(d => set.meta.attrs.find(m => m.key === d.key));
   const leans = defs.map(leanOf), rhos = defs.map(rhoOf), sh = new Float64Array(16);
   for (let g = 0; g < set.count; g++) {
     const fips = set.meta.ids[g].slice(0, 2), so = +fips * NCELL;
     for (let r = 0; r < NR; r++) for (let s = 0; s < NS; s++) for (let a = 0; a < NA; a++) for (let e = 0; e < NE; e++) {
       const i = cellIndex(r, s, a, e);
-      for (let j = 0; j < J; j++) {
-        const d = defs[j];
-        if (d.key === 'citizenship' || !catShares(d, metas[j], set, g, r, s, a, e, ctx, f, fips, sh)) continue;
-        const allowed = f.attrs[d.key], wt = f.weights[d.key];
-        let sS = 0, sB = 0, dS = 0, dB = 0, s1 = 0, b1 = 0;
-        for (let k = 0; k < d.cats.length; k++) {
-          const w = sh[k] * (f.fullTurnout ? 1 : rhos[j][k]);
-          sB += w; dB += w * leans[j][k]; b1 += sh[k];
-          if (allowed[k]) { const v = w * (wt ? wt[k] : 1); sS += v; dS += v * leans[j][k]; s1 += sh[k]; }
-        }
-        if (sB <= 0) continue;
-        F[j][so + i] = sS / sB; F1[j][so + i] = b1 > 0 ? s1 / b1 : 1;
-        D[j][so + i] = (sS > 0 ? dS / sS : 0) - dB / sB;
-      }
+      defs.forEach((d, j) => {
+        if (d.key === 'citizenship' || !catShares(d, metas[j], set, g, r, s, a, e, ctx, f, fips, sh)) return;
+        const m = attrMeasures(d, sh, f.attrs[d.key], f.weights[d.key], leans[j], rhos[j], f.fullTurnout);
+        if (m.bas[0] <= 0) return;
+        for (let q = 0; q < NM; q++) F[j][q][so + i] = m.bas[q] > 0 ? m.sel[q] / m.bas[q] : 1;
+        D[j][so + i] = m.dS - m.dB;
+      });
     }
   }
-  return { F, D, F1 };
+  return { F, D };
+}
+
+/** Selected and baseline amounts of one attribute in one cell, per measure (see joint.ts NM), and mean leans. */
+function attrMeasures(d: AttrDef, sh: Float64Array, allowed: boolean[], wt: number[] | undefined, lean: number[], rho: number[], full: boolean) {
+  const sel = [0, 0, 0], bas = [0, 0, 0];
+  let ls = 0, lb = 0;
+  for (let k = 0; k < d.cats.length; k++) {
+    const p = sh[k];
+    if (!p) continue;
+    const r = full ? 1 : rho[k], w = wt ? wt[k] : 1;
+    if (allowed[k]) { sel[0] += p * r * w; sel[1] += p * w; sel[2] += p; ls += p * r * w * lean[k]; }
+    if (d.baseline ? d.baseline.includes(k) : true) { bas[0] += p * r; bas[1] += p; bas[2] += p; lb += p * r * lean[k]; }
+  }
+  return { sel, bas, dS: sel[0] > 0 ? ls / sel[0] : 0, dB: bas[0] > 0 ? lb / bas[0] : 0 };
 }
 
 /** Is the attribute filter (or policy) changing anything? */
@@ -397,7 +550,7 @@ export function activeAttrs(f: Filters): AttrDef[] {
 }
 
 export function computeFactors(set: GeoSet, g: number, f: Filters, ctx: ModelCtx, out?: CellFactors): CellFactors {
-  const res = out ?? { pop: new Float32Array(NCELL), basePop: new Float32Array(NCELL), delta: new Float32Array(NCELL), elig: new Float32Array(NCELL) };
+  const res = out ?? { pop: new Float32Array(NCELL), todds: new Float32Array(NCELL), basePop: new Float32Array(NCELL), delta: new Float32Array(NCELL), elig: new Float32Array(NCELL) };
   const cells = set.cells(g);
   const stateFips = set.meta.ids[g].slice(0, 2);
   const act = activeAttrs(f);
@@ -409,43 +562,47 @@ export function computeFactors(set: GeoSet, g: number, f: Filters, ctx: ModelCtx
   const corr = jointFor(f, ctx);
   const cOff = (+stateFips) * NCELL;
   const leans = act.map(leanOf), rhos = act.map(rhoOf);
+  // people lacking the ID count with weight idAcquire (the share who get one in time)
+  const allowedOf = act.map(d => (d.key === 'voterId' ? [true, f.idAcquire > 0] : f.attrs[d.key]));
+  const wtOf = act.map(d => (d.key === 'voterId' ? [1, f.idAcquire] : W[d.key]));
   for (let r = 0; r < NR; r++) for (let s = 0; s < NS; s++) for (let a = 0; a < NA; a++) for (let e = 0; e < NE; e++) {
     const i = cellIndex(r, s, a, e);
     const n = cells[i];
-    let mult = 1, delta = 0, baseMult = 0, mult1 = 1;
+    // m1: head-count x vote weight, m2: head-count; tr: turnout odds ratio of the selected vs baseline mix
+    let m1 = 1, m2 = 1, tr = 1, delta = 0, baseMult = 0;
     const coreOk = f.race[r] && f.sex[s] && f.age[a] && f.edu[e];
     const coreW = W.race[r] * W.sex[s] * W.age[a] * W.edu[e];
     for (let j = 0; j < act.length; j++) {
       const d = act[j];
       if (!catShares(d, metas[j], set, g, r, s, a, e, ctx, f, stateFips, sh)) continue;
-      const allowed = d.key === 'voterId' ? [true, false] : f.attrs[d.key];
-      const wt = d.key === 'voterId' ? undefined : W[d.key];
-      let sS = 0, sB = 0, dS = 0, dB = 0, popB = 0, s1 = 0, b1 = 0;
-      for (let k = 0; k < d.cats.length; k++) {
-        const rho = full ? 1 : rhos[j][k];
-        const w = sh[k] * rho;
-        const inBase = d.baseline ? d.baseline.includes(k) : true;
-        if (inBase) { sB += w; dB += w * leans[j][k]; popB += sh[k] * (full ? 1 : rho); }
-        if (allowed[k]) { const v = w * (wt ? wt[k] : 1); sS += v; dS += v * leans[j][k]; s1 += sh[k]; }
-        if (inBase) b1 += sh[k];
-      }
+      const m = attrMeasures(d, sh, allowedOf[j], wtOf[j], leans[j], rhos[j], full);
       if (d.key === 'citizenship') {
-        // absolute: share of the cell's residents who may vote (turnout-weighted)
-        baseMult = a === 0 ? 0 : popB;
-        mult *= sS; mult1 *= s1;
-        if (sS > 0 && sB > 0) delta += dS / sS - dB / sB; else if (sS > 0) delta += dS / sS;
+        baseMult = a === 0 ? 0 : m.bas[2]; // real-world electorate: adult citizens
+        m1 *= m.sel[1]; m2 *= m.sel[2];
       } else {
-        if (sB <= 0) continue;
-        mult *= sS / sB; mult1 *= b1 > 0 ? s1 / b1 : 0;
-        if (sS > 0) delta += dS / sS - dB / sB;
+        if (m.bas[2] <= 0) continue;
+        m1 *= m.sel[1] / m.bas[1]; m2 *= m.sel[2] / m.bas[2];
       }
+      if (m.sel[1] > 0 && m.bas[1] > 0 && m.bas[0] > 0) tr *= (m.sel[0] / m.sel[1]) / (m.bas[0] / m.bas[1]);
+      if (m.sel[0] > 0) delta += m.dS - m.dB;
     }
-    if (corr) { mult *= corr.C[cOff + i]; delta += corr.D[cOff + i]; mult1 *= corr.C1[cOff + i]; }
-    if (iqActive) { const q = iqShare(e, a, f.iq[0], f.iq[1]); mult *= q; mult1 *= q; }
+    if (corr) {
+      m1 *= corr.C[1][cOff + i]; m2 *= corr.C[2][cOff + i];
+      const c1 = corr.C[1][cOff + i];
+      if (c1 > 0) tr *= corr.C[0][cOff + i] / c1;
+      delta += corr.D[cOff + i];
+    }
+    if (iqActive) {
+      const q = iqFactors(e, a, f.iq[0], f.iq[1]);
+      m1 *= q.share; m2 *= q.share;
+      if (!full) tr *= q.turnoutRatio;
+      delta += q.lean;
+    }
     res.basePop[i] = n * baseMult;
-    res.pop[i] = coreOk ? n * mult * coreW : 0;
+    res.pop[i] = coreOk ? n * m1 * coreW : 0;
+    res.todds[i] = full || !(tr > 0) ? 0 : Math.log(tr);
     res.delta[i] = delta;
-    res.elig[i] = coreOk ? n * mult1 : 0;
+    res.elig[i] = coreOk ? n * m2 : 0;
   }
   return res;
 }

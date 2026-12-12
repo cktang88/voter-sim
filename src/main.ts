@@ -84,16 +84,15 @@ async function boot() {
   ctx = { base, idIntercepts: idLackIntercepts(base, states) };
   engine = new Engine(sets, ctx, buildContests(sets));
   indexContests();
+  const [pm, pb] = await pumsP;
+  ctx.pums = decodePums(pm, pb);
+  ctx.states = states;
   readHash();
   initPopovers();
   buildFilters();
   buildTabs();
   buildPresets();
   initMap(topo);
-  // microdata for the correlation correction (needed before any attribute filter is applied)
-  const [pm, pb] = await pumsP;
-  ctx.pums = decodePums(pm, pb);
-  ctx.states = states;
   $('loading').classList.add('hidden');
   run();
   // counties load in the background
@@ -172,7 +171,14 @@ function coreShares(dim: 'race' | 'sex' | 'age' | 'edu'): number[] {
 const wOf = (id: string) => state.filters.weights[id];
 const weighted = (id: string) => (wOf(id) ?? []).some(w => w !== 1);
 const fmtW = (w: number) => (w === 0 ? '0×' : `${+w.toFixed(2)}×`);
-interface CardSpec { id: string; title: string; group: string; cats: string[]; get: () => boolean[]; set: (v: boolean[]) => void; shares?: number[]; source?: string; modeled?: boolean; isDefault: () => boolean; note?: string }
+/** national adult shares of a survey-matched attribute, from the microdata */
+function pumsShares(d: AttrDef): number[] {
+  const p = ctx.pums!, codes = p.a[d.key], tot = new Float64Array(d.cats.length);
+  for (let i = 0; i < p.n; i++) if (Math.floor(p.cell[i] / NE) % NA > 0) tot[codes[i]] += p.w[i];
+  const sum = tot.reduce((a, b) => a + b, 0);
+  return Array.from(tot, v => v / sum);
+}
+interface CardSpec { survey?: boolean; id: string; title: string; group: string; cats: string[]; get: () => boolean[]; set: (v: boolean[]) => void; shares?: number[]; source?: string; modeled?: boolean; isDefault: () => boolean; note?: string }
 
 const cards: CardSpec[] = [];
 function buildFilters() {
@@ -190,7 +196,7 @@ function buildFilters() {
     if (d.key === 'voterId') continue;
     cards.push({
       id: d.key, title: d.label, group: d.group, cats: d.cats, get: () => F().attrs[d.key], set: v => (F().attrs[d.key] = v),
-      shares: nationalShares(d), source: d.source, modeled: d.modeled,
+      shares: d.survey ? pumsShares(d) : nationalShares(d), source: d.source, modeled: d.modeled, survey: d.survey,
       isDefault: () => F().attrs[d.key].every((x, i) => x === (d.defaultAllowed ? d.defaultAllowed.includes(i) : true)),
     });
   }
@@ -203,7 +209,7 @@ function buildFilters() {
     const k = (ev.target as HTMLElement).closest<HTMLElement>('[data-reset]')?.dataset.reset;
     if (k) { resetPart(k); schedule(); }
   });
-  const groups = ['Core demographics', 'Who is eligible', 'Economics', 'Life & family', 'Heritage & language', 'Education & ability'];
+  const groups = ['Core demographics', 'Who is eligible', 'Economics', 'Life & family', 'Heritage & language', 'Education & ability', 'Religion & identity', 'Community & lifestyle', 'Media & news'];
   for (const g of groups) {
     const t = document.createElement('details');
     t.className = 'fgroup';
@@ -222,7 +228,7 @@ function buildFilters() {
 
 function resetPart(k: string) {
   const d = defaultFilters();
-  if (k === 'voterId') state.filters.idPolicy = d.idPolicy;
+  if (k === 'voterId') { state.filters.idPolicy = d.idPolicy; state.filters.idAcquire = d.idAcquire; }
   else if (k === 'turnout') state.filters.fullTurnout = false;
   else if (k === 'iq') state.filters.iq = d.iq;
   else {
@@ -237,7 +243,7 @@ function cardEl(c: CardSpec): HTMLElement {
   el.className = 'fcard';
   el.dataset.card = c.id;
   if (['race', 'sex', 'age', 'edu', 'citizenship'].includes(c.id)) el.open = true;
-  el.innerHTML = `<summary><span class="caret">▸</span>${c.title}<span class="tagrow">${c.modeled ? '<span class="badge model">modeled</span>' : ''}<span class="badge act" style="display:none">changed</span><span class="badge wtb" style="display:none">weighted</span>${c.source ? info((c.modeled ? '' : 'Source: ') + c.source, `Source for ${c.title}`) : ''}</span></summary>`;
+  el.innerHTML = `<summary><span class="caret">▸</span>${c.title}<span class="tagrow">${c.modeled ? '<span class="badge model">modeled</span>' : c.survey ? '<span class="badge model">survey</span>' : ''}<span class="badge act" style="display:none">changed</span><span class="badge wtb" style="display:none">weighted</span>${c.source ? info((c.modeled ? '' : 'Source: ') + c.source, `Source for ${c.title}`) : ''}</span></summary>`;
   const body = document.createElement('div');
   body.className = 'fbody';
   const quick = document.createElement('div');
@@ -309,7 +315,12 @@ function policyControls(): HTMLElement {
   id.open = true;
   const opts: [string, string][] = [['current', 'Current law in each state (real world)'], ...Object.entries(ID_TARGETS).map(([k, v]) => [k, v.label] as [string, string])];
   id.innerHTML = `<summary><span class="caret">▸</span>Voter ID law<span class="tagrow"><span class="badge model">modeled</span><span class="badge act" style="display:none">changed</span>${info(`${ATTRS.find(a => a.key === 'voterId')!.source} States that already require photo ID: ${[...STRICT_PHOTO_ID_STATES].map(f => STATE_ABBR[f]).join(', ')}.`, 'Source for voter ID')}</span></summary>
-    <div class="fbody"><div class="radio-row">${opts.map(([k, l]) => `<label class="opt"><input type="radio" name="idp" value="${k}"> <span>${l}</span></label>`).join('')}</div></div>`;
+    <div class="fbody"><div class="radio-row">${opts.map(([k, l]) => `<label class="opt"><input type="radio" name="idp" value="${k}"> <span>${l}</span></label>`).join('')}</div>
+    <div class="range-row" style="margin-top:8px"><span>Get the ID in time</span><input type="range" id="idacq" min="0" max="1" step="0.05" aria-label="Share of people without the ID who get one in time"><b id="idacqv"></b>${info('Of the people who lack the required document, the share who obtain one before the election. Studies of real voter-ID laws find small or near-zero turnout effects (Cantoni & Pons 2021, QJE; Grimmer et al. 2018), partly because many people get IDs or already would not have voted; 0% is the strict upper bound on the law’s effect. People lacking ID also vote less often to begin with (turnout ×0.55 in the model).', 'About getting an ID')}</div></div>`;
+  const acq = id.querySelector<HTMLInputElement>('#idacq')!;
+  const syncAcq = () => { acq.value = String(state.filters.idAcquire); id.querySelector('#idacqv')!.textContent = pct(state.filters.idAcquire, 0); };
+  (id as any)._sync = syncAcq; syncAcq();
+  acq.addEventListener('input', () => { state.filters.idAcquire = +acq.value; syncAcq(); schedule(); });
   id.querySelectorAll<HTMLInputElement>('input[name=idp]').forEach(inp => {
     inp.checked = inp.value === state.filters.idPolicy;
     inp.addEventListener('change', () => { state.filters.idPolicy = inp.value as any; schedule(); });
@@ -330,7 +341,7 @@ function iqCard(): HTMLElement {
   const el = document.createElement('details');
   el.className = 'fcard';
   el.dataset.card = 'iq';
-  el.innerHTML = `<summary><span class="caret">▸</span>IQ range<span class="tagrow"><span class="badge model">modeled</span><span class="badge act" style="display:none">changed</span>${info('Modeled — the Census does not measure IQ. IQ is assumed normally distributed (SD 12) within each education level, with means of 87 / 95 / 100 / 107 / 113 from no diploma to graduate degree (NLSY / GSS wordsum studies); 16–17 year-olds use the population distribution (100, SD 15). IQ has no effect on vote choice beyond what education already captures, so this filter works by reshaping the education mix.', 'How IQ is modeled')}</span></summary>
+  el.innerHTML = `<summary><span class="caret">▸</span>IQ range<span class="tagrow"><span class="badge model">modeled</span><span class="badge act" style="display:none">changed</span>${info('Modeled — the Census does not measure IQ. Age-normed IQ (mean 100, SD 15) is assumed to correlate 0.55 with schooling (Strenze 2007 meta-analysis; WAIS norms), so mean IQ is about 85 / 93 / 100 / 105 / 112 from no diploma to graduate degree, varying by age cohort; 16–17 year-olds use 100 ± 15. Not modeled by race. Within a group, higher IQ means higher turnout (+0.25 log-odds per SD, GSS; Deary et al. 2008) and a more Democratic vote in 2016–2024 (+0.25 per SD net of education and income; GSS, Ganzach et al. 2019, Edwards et al. 2024).', 'How IQ is modeled')}</span></summary>
   <div class="fbody">
     <div class="range-row">Min <input type="range" id="iqmin" min="55" max="145" step="1"><b id="iqminv"></b></div>
     <div class="range-row">Max <input type="range" id="iqmax" min="55" max="145" step="1"><b id="iqmaxv"></b></div>
@@ -379,6 +390,7 @@ function refreshFilterBadges() {
   idEl.classList.toggle('active', state.filters.idPolicy !== 'current');
   idEl.querySelector<HTMLElement>('.badge.act')!.style.display = state.filters.idPolicy !== 'current' ? '' : 'none';
   idEl.querySelectorAll<HTMLInputElement>('input[name=idp]').forEach(i => (i.checked = i.value === state.filters.idPolicy));
+  (idEl as any)._sync?.();
   const ft = document.getElementById('fullturnout') as HTMLInputElement;
   ft.checked = state.filters.fullTurnout;
   document.querySelector('[data-card="turnout"]')!.classList.toggle('active', state.filters.fullTurnout);
@@ -425,7 +437,7 @@ function writeHash() {
   const def = defaultFilters();
   const diff: any = {};
   const f = state.filters as any;
-  for (const k of ['race', 'sex', 'age', 'edu', 'iq', 'idPolicy', 'fullTurnout']) if (JSON.stringify(f[k]) !== JSON.stringify((def as any)[k])) diff[k] = f[k];
+  for (const k of ['race', 'sex', 'age', 'edu', 'iq', 'idPolicy', 'idAcquire', 'fullTurnout']) if (JSON.stringify(f[k]) !== JSON.stringify((def as any)[k])) diff[k] = f[k];
   const attrs: any = {};
   for (const [k, v] of Object.entries(f.attrs)) if (JSON.stringify(v) !== JSON.stringify(def.attrs[k])) attrs[k] = (v as boolean[]).map(x => (x ? 1 : 0)).join('');
   if (Object.keys(attrs).length) diff.attrs = attrs;
@@ -471,7 +483,7 @@ function renderEligibility() {
   const diff = (share - realElig) * 100;
   $('elig').innerHTML = `<div class="elig-num"><b>${pct(share, 0)}</b><span>of U.S. adults are allowed to vote</span></div>
     <div class="elig-bar" role="img" aria-label="${pct(share, 0)} of adults may vote; today ${pct(realElig, 0)}"><div class="fill" style="width:${100 * Math.min(1, share)}%"></div><div class="today" style="left:${100 * realElig}%"><span>today ${pct(realElig, 0)}</span></div></div>
-    <div class="elig-facts"><span><b>${fmtM(elig)}</b> eligible of ${fmtM(adults)} adults</span><span>${Math.abs(diff) < 0.5 ? 'same as today' : `<b>${diff > 0 ? '+' : '−'}${Math.abs(diff).toFixed(0)} pts</b> vs today`}</span><span><b>${fmtM(votes)}</b> ${weightsActive() ? 'weighted votes' : 'votes cast'} (real ${fmtM(actual)})</span>${info('Eligible = U.S. residents 18+ (16+ if you lower the voting age) who pass every filter. Today’s rules: adult citizens. Votes cast use each group’s real turnout rate in its own state (or 100% if you turn that on), two-party only. Felony disenfranchisement and registration rules are not modeled.')}</div>`;
+    <div class="elig-facts"><span><b>${fmtM(elig)}</b> eligible of ${fmtM(adults)} adults</span><span>${Math.abs(diff) < 0.5 ? 'same as today' : `<b>${diff > 0 ? '+' : '−'}${Math.abs(diff).toFixed(0)} pts</b> vs today`}</span><span><b>${fmtM(votes)}</b> ${weightsActive() ? 'weighted votes' : 'votes cast'} (real ${fmtM(actual)})</span>${info('Eligible = U.S. residents 18+ (16+ if you lower the voting age) who pass every filter. Today’s rules: adult citizens. Votes cast use each group’s modeled turnout (calibrated so every race’s real vote total is reproduced), or 100% if you turn that on; two-party only. This is a compositional what-if: it assumes people vote like others in their group and place, with the same candidates and campaigns. Felony disenfranchisement and registration rules are not modeled.')}</div>`;
 }
 
 function renderScoreboard() {
@@ -733,7 +745,7 @@ function composition(contests: ContestResult[]) {
   const dimsOf = (i: number) => [Math.floor(i / (NE * NA * NS)), Math.floor(i / (NE * NA)) % NS, Math.floor(i / NE) % NA, i % NE];
   const groups: [string, string[], number][] = [['Race / ethnicity', RACES, 0], ['Age', AGES, 2], ['Education', EDUS, 3], ['Sex', SEXES, 1]];
   const totS = sim.reduce((a, b) => a + b, 0), totB = base.reduce((a, b) => a + b, 0);
-  let html = `<div class="comp"><div class="comp-legend"><span><i style="background:#c4c4c4"></i>Real 2024 electorate</span><span><i style="background:var(--ink)"></i>Simulated electorate</span><span>Right: how the group votes</span></div>`;
+  let html = `<div class="comp"><div class="comp-legend"><span><i style="background:#c4c4c4"></i>Today’s electorate (model)</span><span><i style="background:var(--ink)"></i>Simulated electorate</span><span>Right: how the group votes</span></div>`;
   for (const [title, labels, di] of groups) {
     html += `<h4>${title}</h4>`;
     const s = new Float64Array(labels.length), sd = new Float64Array(labels.length), b = new Float64Array(labels.length);

@@ -1,0 +1,1128 @@
+{
+ "schema": {
+  "iq": "P(IQ | education, age[, income]) tables, turnout and lean effects. Numbers marked computed come from GSS/IPEDS microdata processed by scripts in scripts/research/; literature values are cited in REPORT.md.",
+  "top100": "Shares of degree holders who attended a U.S. News top-100 national university, by age, with race/sex/state multipliers, and proposed lean/rho.",
+  "age_bands": [
+   "16-17",
+   "18-24",
+   "25-34",
+   "35-44",
+   "45-64",
+   "65+"
+  ],
+  "education_order": [
+   "<HS",
+   "HS/GED",
+   "Some college/associate",
+   "Bachelor's",
+   "Graduate"
+  ]
+ },
+ "iq": {
+  "scale": "Age-normed (deviation) IQ: mean 100, SD 15 within each age cohort of the U.S. population. Not race-specific.",
+  "model": {
+   "description": "Latent-threshold (bivariate-normal) model. IQ = 100 + 15 Z; latent schooling propensity S ~ N(0,1) with corr(Z,S) = rho. Within an age band, education category k is S between thresholds implied by that band's national education shares (simulator Census data). IQ | k is approximately normal with mean = 100 + 15 rho E[S|k] and sd = 15 sqrt(1 - rho^2 + rho^2 Var[S|k]). Because thresholds differ by cohort, the same degree implies a higher mean IQ in cohorts where it was rarer.",
+   "rho_central": 0.55,
+   "rho_range": [
+    0.5,
+    0.65
+   ],
+   "rho_basis": "Strenze (2007) meta-analysis r(IQ, education) = .56 for longitudinal studies; WAIS-R/III/IV standardization samples: standardized beta of 5-level education on FSIQ .46-.61 (ages 20-74, Kaufman et al. 2016); GSS Wordsum vs 5-level degree r = .42 observed (computed here), ~.50 after correcting for Wordsum reliability.",
+   "eighteen_to_24": "Attainment incomplete; uses 25-34 thresholds; \"some college\" = mixture of eventual some-college and BA.",
+   "sixteen_17": "N(100, 15): still in school, no attainment information.",
+   "sex": "No adjustment (WAIS male-female FSIQ differences trivial, standardized beta .06-.10; GSS Wordsum female +0.03 SD).",
+   "income_adjustment": {
+    "formula": "IQ | edu, age, income ~ N(mu_ka + 15*gamma*u, sd_ka^2 - (15*gamma)^2), u = z-score of log household income within the (education, age) cell (mean 0, sd 1 within cell).",
+    "gamma": 0.2,
+    "gamma_range": [
+     0.1,
+     0.25
+    ],
+    "basis": "GSS 2010-2024 (computed): Wordsum on degree + age + sex + z(log real family income): +0.16 Wordsum SD per SD log income; divided by Wordsum-g loading (~0.75) gives ~0.2 IQ SD (3 points). Strenze (2007) r(IQ, income) = .20 overall."
+   }
+  },
+  "tables_mean_sd_by_rho": {
+   "order": "per age band: list over education [<HS, HS/GED, some college/associate, BA, graduate] of [mean, sd]",
+   "0.5": {
+    "16-17": [
+     [
+      100.0,
+      15.0
+     ],
+     [
+      100.0,
+      15.0
+     ],
+     [
+      100.0,
+      15.0
+     ],
+     [
+      100.0,
+      15.0
+     ],
+     [
+      100.0,
+      15.0
+     ]
+    ],
+    "18-24": [
+     [
+      85.3,
+      13.3
+     ],
+     [
+      93.1,
+      13.2
+     ],
+     [
+      101.9,
+      13.4
+     ],
+     [
+      104.7,
+      13.1
+     ],
+     [
+      112.1,
+      13.4
+     ]
+    ],
+    "25-34": [
+     [
+      85.3,
+      13.3
+     ],
+     [
+      93.1,
+      13.2
+     ],
+     [
+      99.0,
+      13.1
+     ],
+     [
+      104.7,
+      13.1
+     ],
+     [
+      112.1,
+      13.4
+     ]
+    ],
+    "35-44": [
+     [
+      86.3,
+      13.3
+     ],
+     [
+      93.4,
+      13.1
+     ],
+     [
+      98.9,
+      13.1
+     ],
+     [
+      104.0,
+      13.1
+     ],
+     [
+      111.0,
+      13.4
+     ]
+    ],
+    "45-64": [
+     [
+      87.1,
+      13.4
+     ],
+     [
+      94.4,
+      13.1
+     ],
+     [
+      100.0,
+      13.1
+     ],
+     [
+      105.0,
+      13.1
+     ],
+     [
+      111.6,
+      13.4
+     ]
+    ],
+    "65+": [
+     [
+      87.3,
+      13.4
+     ],
+     [
+      95.0,
+      13.1
+     ],
+     [
+      100.9,
+      13.1
+     ],
+     [
+      105.7,
+      13.1
+     ],
+     [
+      111.9,
+      13.4
+     ]
+    ]
+   },
+   "0.55": {
+    "16-17": [
+     [
+      100.0,
+      15.0
+     ],
+     [
+      100.0,
+      15.0
+     ],
+     [
+      100.0,
+      15.0
+     ],
+     [
+      100.0,
+      15.0
+     ],
+     [
+      100.0,
+      15.0
+     ]
+    ],
+    "18-24": [
+     [
+      83.9,
+      12.9
+     ],
+     [
+      92.4,
+      12.7
+     ],
+     [
+      102.1,
+      13.0
+     ],
+     [
+      105.1,
+      12.7
+     ],
+     [
+      113.3,
+      13.0
+     ]
+    ],
+    "25-34": [
+     [
+      83.9,
+      12.9
+     ],
+     [
+      92.4,
+      12.7
+     ],
+     [
+      98.9,
+      12.6
+     ],
+     [
+      105.1,
+      12.7
+     ],
+     [
+      113.3,
+      13.0
+     ]
+    ],
+    "35-44": [
+     [
+      84.9,
+      13.0
+     ],
+     [
+      92.7,
+      12.7
+     ],
+     [
+      98.8,
+      12.6
+     ],
+     [
+      104.4,
+      12.6
+     ],
+     [
+      112.1,
+      13.1
+     ]
+    ],
+    "45-64": [
+     [
+      85.8,
+      13.0
+     ],
+     [
+      93.8,
+      12.7
+     ],
+     [
+      100.0,
+      12.6
+     ],
+     [
+      105.5,
+      12.6
+     ],
+     [
+      112.8,
+      13.0
+     ]
+    ],
+    "65+": [
+     [
+      86.0,
+      13.0
+     ],
+     [
+      94.5,
+      12.7
+     ],
+     [
+      100.9,
+      12.6
+     ],
+     [
+      106.2,
+      12.6
+     ],
+     [
+      113.1,
+      13.0
+     ]
+    ]
+   },
+   "0.6": {
+    "16-17": [
+     [
+      100.0,
+      15.0
+     ],
+     [
+      100.0,
+      15.0
+     ],
+     [
+      100.0,
+      15.0
+     ],
+     [
+      100.0,
+      15.0
+     ],
+     [
+      100.0,
+      15.0
+     ]
+    ],
+    "18-24": [
+     [
+      82.4,
+      12.5
+     ],
+     [
+      91.8,
+      12.3
+     ],
+     [
+      102.3,
+      12.6
+     ],
+     [
+      105.6,
+      12.2
+     ],
+     [
+      114.6,
+      12.6
+     ]
+    ],
+    "25-34": [
+     [
+      82.4,
+      12.5
+     ],
+     [
+      91.8,
+      12.3
+     ],
+     [
+      98.8,
+      12.1
+     ],
+     [
+      105.6,
+      12.2
+     ],
+     [
+      114.6,
+      12.6
+     ]
+    ],
+    "35-44": [
+     [
+      83.5,
+      12.5
+     ],
+     [
+      92.1,
+      12.2
+     ],
+     [
+      98.7,
+      12.1
+     ],
+     [
+      104.9,
+      12.1
+     ],
+     [
+      113.2,
+      12.7
+     ]
+    ],
+    "45-64": [
+     [
+      84.5,
+      12.6
+     ],
+     [
+      93.3,
+      12.2
+     ],
+     [
+      100.0,
+      12.1
+     ],
+     [
+      106.0,
+      12.1
+     ],
+     [
+      114.0,
+      12.6
+     ]
+    ],
+    "65+": [
+     [
+      84.8,
+      12.6
+     ],
+     [
+      94.0,
+      12.2
+     ],
+     [
+      101.0,
+      12.1
+     ],
+     [
+      106.8,
+      12.1
+     ],
+     [
+      114.3,
+      12.6
+     ]
+    ]
+   },
+   "0.7": {
+    "16-17": [
+     [
+      100.0,
+      15.0
+     ],
+     [
+      100.0,
+      15.0
+     ],
+     [
+      100.0,
+      15.0
+     ],
+     [
+      100.0,
+      15.0
+     ],
+     [
+      100.0,
+      15.0
+     ]
+    ],
+    "18-24": [
+     [
+      79.5,
+      11.4
+     ],
+     [
+      90.4,
+      11.1
+     ],
+     [
+      102.6,
+      11.6
+     ],
+     [
+      106.5,
+      11.0
+     ],
+     [
+      117.0,
+      11.6
+     ]
+    ],
+    "25-34": [
+     [
+      79.5,
+      11.4
+     ],
+     [
+      90.4,
+      11.1
+     ],
+     [
+      98.6,
+      10.9
+     ],
+     [
+      106.5,
+      11.0
+     ],
+     [
+      117.0,
+      11.6
+     ]
+    ],
+    "35-44": [
+     [
+      80.8,
+      11.5
+     ],
+     [
+      90.7,
+      11.0
+     ],
+     [
+      98.4,
+      10.9
+     ],
+     [
+      105.7,
+      10.9
+     ],
+     [
+      115.4,
+      11.7
+     ]
+    ],
+    "45-64": [
+     [
+      81.9,
+      11.6
+     ],
+     [
+      92.1,
+      11.0
+     ],
+     [
+      100.0,
+      10.9
+     ],
+     [
+      107.0,
+      10.9
+     ],
+     [
+      116.3,
+      11.7
+     ]
+    ],
+    "65+": [
+     [
+      82.2,
+      11.6
+     ],
+     [
+      93.0,
+      11.1
+     ],
+     [
+      101.2,
+      10.9
+     ],
+     [
+      107.9,
+      10.9
+     ],
+     [
+      116.7,
+      11.6
+     ]
+    ]
+   }
+  },
+  "current_sim_for_comparison": {
+   "means": [
+    87,
+    95,
+    100,
+    107,
+    113
+   ],
+   "sd": 12
+  },
+  "gss_wordsum_by_degree_computed": {
+   "<HS": {
+    "n": 1360,
+    "mean_z": -0.843,
+    "sd_z": 1.02,
+    "18-29": {
+     "n": 223,
+     "mean_z": -0.894,
+     "sd_z": 0.988
+    },
+    "30-44": {
+     "n": 348,
+     "mean_z": -0.852,
+     "sd_z": 0.984
+    },
+    "45-64": {
+     "n": 422,
+     "mean_z": -0.8,
+     "sd_z": 1.041
+    },
+    "65+": {
+     "n": 367,
+     "mean_z": -0.844,
+     "sd_z": 1.058
+    }
+   },
+   "HS": {
+    "n": 5874,
+    "mean_z": -0.118,
+    "sd_z": 0.909,
+    "18-29": {
+     "n": 1208,
+     "mean_z": -0.238,
+     "sd_z": 0.884
+    },
+    "30-44": {
+     "n": 1461,
+     "mean_z": -0.174,
+     "sd_z": 0.883
+    },
+    "45-64": {
+     "n": 1888,
+     "mean_z": -0.072,
+     "sd_z": 0.888
+    },
+    "65+": {
+     "n": 1317,
+     "mean_z": 0.043,
+     "sd_z": 0.975
+    }
+   },
+   "Associate": {
+    "n": 981,
+    "mean_z": -0.023,
+    "sd_z": 0.909,
+    "18-29": {
+     "n": 134,
+     "mean_z": -0.204,
+     "sd_z": 0.854
+    },
+    "30-44": {
+     "n": 315,
+     "mean_z": -0.056,
+     "sd_z": 0.875
+    },
+    "45-64": {
+     "n": 358,
+     "mean_z": 0.111,
+     "sd_z": 0.898
+    },
+    "65+": {
+     "n": 174,
+     "mean_z": -0.056,
+     "sd_z": 1.015
+    }
+   },
+   "Bachelor's": {
+    "n": 2388,
+    "mean_z": 0.462,
+    "sd_z": 0.86,
+    "18-29": {
+     "n": 322,
+     "mean_z": 0.263,
+     "sd_z": 0.849
+    },
+    "30-44": {
+     "n": 755,
+     "mean_z": 0.409,
+     "sd_z": 0.825
+    },
+    "45-64": {
+     "n": 853,
+     "mean_z": 0.503,
+     "sd_z": 0.851
+    },
+    "65+": {
+     "n": 458,
+     "mean_z": 0.67,
+     "sd_z": 0.895
+    }
+   },
+   "Graduate": {
+    "n": 1378,
+    "mean_z": 0.678,
+    "sd_z": 0.833,
+    "18-29": {
+     "n": 85,
+     "mean_z": 0.526,
+     "sd_z": 0.812
+    },
+    "30-44": {
+     "n": 402,
+     "mean_z": 0.5,
+     "sd_z": 0.885
+    },
+    "45-64": {
+     "n": 519,
+     "mean_z": 0.761,
+     "sd_z": 0.806
+    },
+    "65+": {
+     "n": 372,
+     "mean_z": 0.796,
+     "sd_z": 0.779
+    }
+   }
+  },
+  "gss_note": "GSS degree \"high school\" includes some college without a degree. Wordsum is a 10-item vocabulary test (reliability ~.7, correlation with full-scale IQ ~.7) and is NOT age-normed (vocabulary rises with age).",
+  "turnout_effect": {
+   "logodds_per_IQ_SD_net_of_cell_and_income": 0.25,
+   "range": [
+    0.1,
+    0.4
+   ],
+   "approx_rho_per_SD_at_p0_0_64": 1.087,
+   "basis": {
+    "gss_computed": {
+     "z_coef": 0.296,
+     "z_se": 0.04,
+     "n": 10883
+    },
+    "gss_computed_2016_2020": {
+     "z_coef": 0.284,
+     "z_se": 0.06,
+     "n": 5205
+    },
+    "gss_computed_without_education_controls": {
+     "z_coef": 0.538,
+     "z_se": 0.035,
+     "n": 10883
+    },
+    "literature": "Deary, Batty & Gale (2008, Intelligence 36:548-555; BCS70): +38% prevalence of voting in 2001 per SD of age-10 IQ before adjustment; attenuated by education/social class. Denny & Doyle (2008, BJPolS 38:291-310; NCDS): ability a significant turnout determinant net of education. Aaroe et al. (2021, Nature Human Behaviour): conscription IQ predicts turnout in Denmark."
+   }
+  },
+  "lean_effect": {
+   "D_logodds_per_IQ_SD_net_of_cell_and_income": 0.25,
+   "range": [
+    0.0,
+    0.45
+   ],
+   "basis": {
+    "gss_computed_2016_2020": {
+     "z_coef": 0.309,
+     "z_se": 0.062,
+     "n": 3683
+    },
+    "gss_computed_white_nh_2016_2020": {
+     "z_coef": 0.387,
+     "z_se": 0.074,
+     "n": 2603
+    },
+    "gss_computed_2008_2020_with_trump_era_interaction": {
+     "z_coef": 0.064,
+     "z_se": 0.053,
+     "n": 7477,
+     "z_x_trump_era_coef": 0.314,
+     "z_x_trump_era_se": 0.074,
+     "bachelor_vs_hs": 0.276,
+     "graduate_vs_hs": 0.69
+    },
+    "literature": "Carl (2014, Intelligence 47:3-9): small Republican advantage in GSS Wordsum, largely explained by SES. Ganzach (2016, Intelligence): no meaningful party-ID difference. Ganzach, Hanoch & Choma (2019, SPPS): ANES Wordsum negatively predicts Trump support/vote in 2016 but not Romney in 2012. Edwards et al. (2024, Intelligence 104): within-family IQ/cognitive PGS predict more liberal beliefs."
+   },
+   "note": "Effect is era-specific: ~0 before 2016 (GSS z coef 0.06 +/- 0.05 for 2008/2012) and ~0.3 per Wordsum SD in 2016/2020 net of degree and income. 2024 assumed similar to 2016/2020 (education realignment persisted)."
+  },
+  "how_to_apply": "For each cell (and income), IQ ~ N(mu, sd). A filter [lo, hi] keeps fraction Phi((hi-mu)/sd) - Phi((lo-mu)/sd). The kept group has mean IQ m_kept; apply lean += b_lean*(m_kept - mu)/15 and turnout logit += b_turn*(m_kept - mu)/15 (first-order; integrate over the truncated normal for precision)."
+ },
+ "top100": {
+  "definition": "Attended/graduated from one of the ~104 institutions in the U.S. News 2026 Best National Universities top 100 (ties). Ranks 1-50 verified against a published 2026 list; ranks 51-105 compiled from memory (approximate). List: scripts/research/top100_list.py.",
+  "ipeds_computed": {
+   "by_year": {
+    "1985": {
+     "ba_total": 990877,
+     "ba_share_top100": 0.2521,
+     "ba_share_top50": 0.1338,
+     "ba_share_top100_minus_marginal": 0.2288,
+     "ba_share_top100_men": 0.2731,
+     "ba_share_top100_women": 0.2319,
+     "grad_total": 395747,
+     "grad_share_top100": 0.3723,
+     "grad_share_top50": 0.2286,
+     "grad_share_top100_minus_marginal": 0.3431,
+     "grad_share_top100_men": 0.4002,
+     "grad_share_top100_women": 0.3388,
+     "top100_institutions_found": 103
+    },
+    "1990": {
+     "ba_total": 1068133,
+     "ba_share_top100": 0.2495,
+     "ba_share_top50": 0.1332,
+     "ba_share_top100_minus_marginal": 0.2258,
+     "ba_share_top100_men": 0.272,
+     "ba_share_top100_women": 0.2298,
+     "grad_total": 441093,
+     "grad_share_top100": 0.3667,
+     "grad_share_top50": 0.2235,
+     "grad_share_top100_minus_marginal": 0.3372,
+     "grad_share_top100_men": 0.4061,
+     "grad_share_top100_women": 0.3251,
+     "top100_institutions_found": 103
+    },
+    "1995": {
+     "ba_total": 1182780,
+     "ba_share_top100": 0.2302,
+     "ba_share_top50": 0.1218,
+     "ba_share_top100_minus_marginal": 0.2076,
+     "ba_share_top100_men": 0.255,
+     "ba_share_top100_women": 0.2097,
+     "grad_total": 526115,
+     "grad_share_top100": 0.3464,
+     "grad_share_top50": 0.2077,
+     "grad_share_top100_minus_marginal": 0.3165,
+     "grad_share_top100_men": 0.3856,
+     "grad_share_top100_women": 0.3095,
+     "top100_institutions_found": 103
+    },
+    "2000": {
+     "ba_total": 1259231,
+     "ba_share_top100": 0.2292,
+     "ba_share_top50": 0.1237,
+     "ba_share_top100_minus_marginal": 0.2076,
+     "ba_share_top100_men": 0.2543,
+     "ba_share_top100_women": 0.2105,
+     "grad_total": 588045,
+     "grad_share_top100": 0.3162,
+     "grad_share_top50": 0.1882,
+     "grad_share_top100_minus_marginal": 0.2889,
+     "grad_share_top100_men": 0.3655,
+     "grad_share_top100_women": 0.2761,
+     "top100_institutions_found": 103
+    },
+    "2005": {
+     "ba_total": 1460346,
+     "ba_share_top100": 0.2272,
+     "ba_share_top50": 0.1208,
+     "ba_share_top100_minus_marginal": 0.2047,
+     "ba_share_top100_men": 0.2526,
+     "ba_share_top100_women": 0.2084,
+     "grad_total": 723636,
+     "grad_share_top100": 0.2951,
+     "grad_share_top50": 0.1787,
+     "grad_share_top100_minus_marginal": 0.2701,
+     "grad_share_top100_men": 0.3498,
+     "grad_share_top100_women": 0.2545,
+     "top100_institutions_found": 104
+    },
+    "2010": {
+     "ba_total": 1670412,
+     "ba_share_top100": 0.2159,
+     "ba_share_top50": 0.1131,
+     "ba_share_top100_minus_marginal": 0.1941,
+     "ba_share_top100_men": 0.2413,
+     "ba_share_top100_women": 0.1969,
+     "grad_total": 862968,
+     "grad_share_top100": 0.2754,
+     "grad_share_top50": 0.1697,
+     "grad_share_top100_minus_marginal": 0.2527,
+     "grad_share_top100_men": 0.334,
+     "grad_share_top100_women": 0.2341,
+     "top100_institutions_found": 104
+    },
+    "2015": {
+     "ba_total": 1918406,
+     "ba_share_top100": 0.2039,
+     "ba_share_top50": 0.1046,
+     "ba_share_top100_minus_marginal": 0.182,
+     "ba_share_top100_men": 0.229,
+     "ba_share_top100_women": 0.185,
+     "grad_total": 950053,
+     "grad_share_top100": 0.2854,
+     "grad_share_top50": 0.1784,
+     "grad_share_top100_minus_marginal": 0.2637,
+     "grad_share_top100_men": 0.3396,
+     "grad_share_top100_women": 0.2465,
+     "top100_institutions_found": 104
+    },
+    "2019": {
+     "ba_total": 2036077,
+     "ba_share_top100": 0.2085,
+     "ba_share_top50": 0.1066,
+     "ba_share_top100_minus_marginal": 0.1861,
+     "ba_share_top100_men": 0.2338,
+     "ba_share_top100_women": 0.1898,
+     "grad_total": 1035046,
+     "grad_share_top100": 0.2934,
+     "grad_share_top50": 0.1861,
+     "grad_share_top100_minus_marginal": 0.2716,
+     "grad_share_top100_men": 0.354,
+     "grad_share_top100_women": 0.2524,
+     "top100_institutions_found": 104
+    },
+    "2023": {
+     "ba_total": 1985289,
+     "ba_share_top100": 0.2235,
+     "ba_share_top50": 0.1154,
+     "ba_share_top100_minus_marginal": 0.1997,
+     "ba_share_top100_men": 0.252,
+     "ba_share_top100_women": 0.2033,
+     "grad_total": 1155372,
+     "grad_share_top100": 0.3118,
+     "grad_share_top50": 0.205,
+     "grad_share_top100_minus_marginal": 0.2908,
+     "grad_share_top100_men": 0.3752,
+     "grad_share_top100_women": 0.2707,
+     "top100_institutions_found": 104
+    }
+   },
+   "by_race_resident": {
+    "2010": {
+     "ba_White": 0.1773,
+     "ba_Black": 0.0897,
+     "ba_Hispanic": 0.1338,
+     "ba_Asian": 0.3681,
+     "ba_American Indian/Alaska Native": 0.0818,
+     "ba_Two or more": 0.2257,
+     "ba_Nonresident": 0.2724,
+     "ba_Unknown": 0.1936,
+     "ba_resident_only_top100": 0.2142,
+     "ba_nonresident_fraction_of_all": 0.0285,
+     "grad_White": 0.2106,
+     "grad_Black": 0.124,
+     "grad_Hispanic": 0.1817,
+     "grad_Asian": 0.3878,
+     "grad_American Indian/Alaska Native": 0.1464,
+     "grad_Two or more": 0.2923,
+     "grad_Nonresident": 0.4974,
+     "grad_Unknown": 0.2566,
+     "grad_resident_only_top100": 0.2463,
+     "grad_nonresident_fraction_of_all": 0.1161
+    },
+    "2015": {
+     "ba_White": 0.1957,
+     "ba_Black": 0.1131,
+     "ba_Hispanic": 0.175,
+     "ba_Asian": 0.4168,
+     "ba_American Indian/Alaska Native": 0.0892,
+     "ba_Two or more": 0.2477,
+     "ba_Nonresident": 0.3594,
+     "ba_Unknown": 0.137,
+     "ba_resident_only_top100": 0.1975,
+     "ba_nonresident_fraction_of_all": 0.0395,
+     "grad_White": 0.2529,
+     "grad_Black": 0.1384,
+     "grad_Hispanic": 0.2144,
+     "grad_Asian": 0.3952,
+     "grad_American Indian/Alaska Native": 0.1586,
+     "grad_Two or more": 0.3009,
+     "grad_Nonresident": 0.5134,
+     "grad_Unknown": 0.2459,
+     "grad_resident_only_top100": 0.2462,
+     "grad_nonresident_fraction_of_all": 0.1467
+    },
+    "2019": {
+     "ba_White": 0.1955,
+     "ba_Black": 0.115,
+     "ba_Hispanic": 0.1733,
+     "ba_Asian": 0.4094,
+     "ba_American Indian/Alaska Native": 0.0826,
+     "ba_Two or more": 0.233,
+     "ba_Nonresident": 0.3859,
+     "ba_Unknown": 0.1417,
+     "ba_resident_only_top100": 0.1992,
+     "ba_nonresident_fraction_of_all": 0.0501,
+     "grad_White": 0.2494,
+     "grad_Black": 0.1534,
+     "grad_Hispanic": 0.2195,
+     "grad_Asian": 0.3956,
+     "grad_American Indian/Alaska Native": 0.137,
+     "grad_Two or more": 0.2897,
+     "grad_Nonresident": 0.5517,
+     "grad_Unknown": 0.2294,
+     "grad_resident_only_top100": 0.2454,
+     "grad_nonresident_fraction_of_all": 0.1569
+    },
+    "2023": {
+     "ba_White": 0.2061,
+     "ba_Black": 0.1224,
+     "ba_Hispanic": 0.1837,
+     "ba_Asian": 0.4295,
+     "ba_American Indian/Alaska Native": 0.0804,
+     "ba_Two or more": 0.2579,
+     "ba_Nonresident": 0.4531,
+     "ba_Unknown": 0.1526,
+     "ba_resident_only_top100": 0.2129,
+     "ba_nonresident_fraction_of_all": 0.0442,
+     "grad_White": 0.2597,
+     "grad_Black": 0.1799,
+     "grad_Hispanic": 0.2367,
+     "grad_Asian": 0.424,
+     "grad_American Indian/Alaska Native": 0.1415,
+     "grad_Two or more": 0.3094,
+     "grad_Nonresident": 0.5693,
+     "grad_Unknown": 0.2107,
+     "grad_resident_only_top100": 0.2601,
+     "grad_nonresident_fraction_of_all": 0.1672
+    }
+   },
+   "note": "Share of degrees conferred (first majors) by the top-100 institutions among ALL U.S. institutions. Sensitivity: dropping the 14 least-certain members lowers shares by ~2 points; top-50 alone is ~half."
+  },
+  "adjustments": {
+   "resident_only_factor_ba": 0.967,
+   "resident_only_factor_grad": 0.857,
+   "us_educated_share_assumed_ba": 0.93,
+   "us_educated_share_assumed_grad": 0.88,
+   "note": "International students (45% of top-100 grad degrees) mostly leave; foreign-educated immigrants hold degrees from no U.S. school. U.S.-educated shares are assumptions (ACS/NSCG suggest ~7% of BA and ~12% of graduate holders earned their highest degree abroad; not verified here)."
+  },
+  "p_top100_given_bachelors_by_age": {
+   "18-24": 0.201,
+   "25-34": 0.185,
+   "35-44": 0.199,
+   "45-64": 0.216,
+   "65+": 0.227
+  },
+  "p_any_top100_degree_given_graduate_by_age": {
+   "18-24": 0.405,
+   "25-34": 0.386,
+   "35-44": 0.385,
+   "45-64": 0.429,
+   "65+": 0.46
+  },
+  "p_graduate_degree_from_top100_by_age": {
+   "18-24": 0.235,
+   "25-34": 0.228,
+   "35-44": 0.211,
+   "45-64": 0.25,
+   "65+": 0.279
+  },
+  "graduate_formula": "P(any) = g + b*(1-g)*0.85, g = top-100 share of graduate degrees (adjusted), b = 1.3 x BA share (grad-degree holders are likelier to hold elite BAs; assumption). Use P(graduate from top-100) alone if the filter means 'highest degree from a top-100 university'.",
+  "race_multiplier_vs_resident_average": {
+   "White non-Hispanic": 0.98,
+   "Black": 0.57,
+   "Hispanic": 0.87,
+   "Asian": 2.06,
+   "Native American": 0.41,
+   "Other/Multiracial": 1.21
+  },
+  "race_multiplier_note": "From IPEDS 2015-2023 BA conferrals. Apply to U.S.-educated holders; the Asian multiplier (~2) should be applied only to U.S.-educated Asian adults (foreign-educated immigrants get ~0). Renormalise so the national share by age is preserved.",
+  "sex_multiplier": {
+   "Male": 1.11,
+   "Female": 0.914
+  },
+  "state_multiplier": {
+   "AL": 0.616,
+   "AK": 0.635,
+   "AZ": 0.603,
+   "AR": 0.609,
+   "CA": 1.102,
+   "CO": 0.929,
+   "CT": 1.313,
+   "DE": 1.883,
+   "DC": 2.903,
+   "FL": 1.013,
+   "GA": 1.044,
+   "HI": 0.558,
+   "ID": 0.491,
+   "IL": 1.048,
+   "IN": 1.008,
+   "IA": 0.772,
+   "KS": 0.57,
+   "KY": 0.675,
+   "LA": 0.662,
+   "ME": 0.585,
+   "MD": 1.357,
+   "MA": 1.596,
+   "MI": 1.077,
+   "MN": 0.793,
+   "MS": 0.597,
+   "MO": 0.695,
+   "MT": 0.528,
+   "NE": 0.567,
+   "NV": 0.532,
+   "NH": 0.76,
+   "NJ": 1.202,
+   "NM": 0.737,
+   "NY": 1.222,
+   "NC": 0.967,
+   "ND": 0.416,
+   "OH": 0.901,
+   "OK": 0.546,
+   "OR": 0.911,
+   "PA": 1.2,
+   "RI": 0.898,
+   "SC": 0.825,
+   "SD": 0.461,
+   "TN": 0.856,
+   "TX": 0.883,
+   "UT": 0.553,
+   "VT": 0.746,
+   "VA": 1.162,
+   "WA": 1.069,
+   "WV": 0.63,
+   "WI": 0.885,
+   "WY": 0.592
+  },
+  "state_model": "m_s = min(3, (0.65 + 0.35*prod_s/prod_US) * (gradshare_s/gradshare_US)^1.5), normalised to BA-holder-weighted mean 1. prod_s = top-100 share of BAs conferred in state s (IPEDS 2019+2023); gradshare = graduate / (BA+grad) among adults 25+ (simulator Census data), a proxy for elite-graduate in-migration to high-skill metros. The 0.35 in-state-production weight and the 1.5 exponent are ASSUMPTIONS (no public alumni-residence data by state was found; Chetty, Deming & Friedman 2023 document Ivy-Plus graduates concentrating in a few metros). Cap P at 0.6.",
+  "lean": {
+   "D_logodds_vs_other_BA_same_cell": {
+    "18-44": 0.35,
+    "45-64": 0.25,
+    "65+": 0.12
+   },
+   "range": [
+    0.1,
+    0.6
+   ],
+   "basis": "No U.S. probability survey with vote and college identity was found (CES/GSS/ANES do not record the college). Firoozi (2026 version, \"Education and Partisanship\"; RD on UC admissions): each year at a highly selective UC lowers Republican registration 2-3 pp (=> ~10 pp over 4 years, mostly to non-partisan). Acton, Cook & Ugalde (2025, CIRP freshmen): liberal identification 52.3% at top-SAT-quintile colleges vs 34.6% elsewhere in 2019, but only 25.0% vs 21.3% in 1982 -> cohort gradient. The top-100 includes many large flagships (Texas A&M, Purdue, Clemson, Auburn, Baylor...), diluting the elite effect; an elite (top-25) subset would warrant ~+0.6."
+  },
+  "rho": {
+   "turnout_ratio_vs_other_BA_same_cell": 1.05,
+   "range": [
+    1.0,
+    1.12
+   ],
+   "basis": "Assumption: selective-college graduates vote at higher rates (Bell et al. 2024 find colleges raise post-college voting; Tufts NSLVE campus voting rates are highest at selective privates), net of degree level the gap is modest."
+  }
+ }
+}

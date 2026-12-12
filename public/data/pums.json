@@ -91,6 +91,61 @@
    "name": "field",
    "type": "uint8",
    "offset": 11625348
+  },
+  {
+   "name": "religion",
+   "type": "uint8",
+   "offset": 12178936
+  },
+  {
+   "name": "evang",
+   "type": "uint8",
+   "offset": 12732524
+  },
+  {
+   "name": "attend",
+   "type": "uint8",
+   "offset": 13286112
+  },
+  {
+   "name": "gun",
+   "type": "uint8",
+   "offset": 13839700
+  },
+  {
+   "name": "union",
+   "type": "uint8",
+   "offset": 14393288
+  },
+  {
+   "name": "lgbt",
+   "type": "uint8",
+   "offset": 14946876
+  },
+  {
+   "name": "urban",
+   "type": "uint8",
+   "offset": 15500464
+  },
+  {
+   "name": "parent",
+   "type": "uint8",
+   "offset": 16054052
+  },
+  {
+   "name": "milhh",
+   "type": "uint8",
+   "offset": 16607640
+  },
+  {
+   "name": "newsint",
+   "type": "uint8",
+   "offset": 17161228
+  },
+  {
+   "name": "foxnews",
+   "type": "uint8",
+   "offset": 17714816
   }
  ],
  "attrs": [
@@ -108,7 +163,18 @@
   "language",
   "hispOrigin",
   "asianOrigin",
-  "field"
+  "field",
+  "religion",
+  "evang",
+  "attend",
+  "gun",
+  "union",
+  "lgbt",
+  "urban",
+  "parent",
+  "milhh",
+  "newsint",
+  "foxnews"
  ],
  "K": {
   "citizenship": 3,
@@ -125,7 +191,18 @@
   "language": 5,
   "hispOrigin": 8,
   "asianOrigin": 8,
-  "field": 6
+  "field": 6,
+  "religion": 9,
+  "evang": 3,
+  "attend": 4,
+  "gun": 4,
+  "union": 3,
+  "lgbt": 3,
+  "urban": 4,
+  "parent": 2,
+  "milhh": 2,
+  "newsint": 3,
+  "foxnews": 2
  },
  "nationalShares18": {
   "citizenship": [
@@ -224,6 +301,32 @@
    0.036123969185206065,
    0.07978664751435245,
    0.6579460740058389
+  ]
+ },
+ "matched": {
+  "source": "CES 2024 Common Content (doi:10.7910/DVN/X11EP6), commonweight",
+  "attrs": [
+   "religion",
+   "evang",
+   "attend",
+   "gun",
+   "union",
+   "lgbt",
+   "urban",
+   "parent",
+   "milhh",
+   "newsint",
+   "foxnews"
+  ],
+  "levelCounts": [
+   311152,
+   102053,
+   13063,
+   45336,
+   54770,
+   23419,
+   2011,
+   1784
   ]
  }
 }

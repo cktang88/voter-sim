@@ -387,7 +387,7 @@ def gender_from_text(txt):
     return None, she, he
 
 
-VET_LABELS = re.compile(r"^(Branch/service|Branch|Service/branch|Allegiance|Years of service|Rank|Unit|Battles/wars)$")
+VET_LABELS = re.compile(r"^(Branch/service|Branch|Service/branch|Years of service|Battles/wars)$")
 VET_CATS = re.compile(r"(United States (Army|Navy|Air Force|Marine Corps|Marines|Coast Guard|Space Force)\b|"
                       r"National Guard|Army National Guard|Air National Guard|Army Reserve|Navy Reserve|"
                       r"military personnel|Military personnel|Navy SEALs|Army Rangers|veterans|Green Berets|"

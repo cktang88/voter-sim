@@ -5,7 +5,15 @@ Census attribute the simulator filters on. The browser uses these records to mea
 co-occur *within* a cell and state (e.g. poverty vs. income vs. renting vs. no insurance), so stacked
 filters are not treated as independent.
 
-usage: python3 -I scripts/census/build_pums.py <dir with csv_pus.zip, csv_hus.zip> <out dir>
+Non-Census traits (religion, born-again, worship attendance, guns, union, LGBT, urban/rural, parent,
+military family, news interest, Fox News) are attached by statistical matching: each kept record borrows
+all of them, together, from one randomly drawn CES 2024 respondent (Cooperative Election Study,
+weighted) in the same matching class -- race, sex, age band, education, household income, marital
+status, renter, veteran and Census region -- falling back to coarser classes when a class is empty.
+Drawing every trait from one real person keeps their mutual correlations (born-again <-> weekly
+worship <-> gun ownership) and their correlation with the Census traits used for matching.
+
+usage: python3 -I scripts/census/build_pums.py <dir with csv_pus.zip, csv_hus.zip> <out dir> [ces rec.pkl]
 """
 import json, sys, zipfile
 import numpy as np
@@ -118,6 +126,63 @@ for s in np.unique(st):
 ix = np.where(keep)[0]
 print("kept records:", len(ix))
 
+# ---- statistical matching of CES respondents (non-Census traits)
+CES_ATTRS = ["religion", "evang", "attend", "gun", "union", "lgbt", "urban", "parent", "milhh", "newsint", "foxnews"]
+CES_K = {"religion": 9, "evang": 3, "attend": 4, "gun": 4, "union": 3, "lgbt": 3, "urban": 4, "parent": 2, "milhh": 2, "newsint": 3, "foxnews": 2}
+REGION = {}
+for f in [9, 23, 25, 33, 34, 36, 42, 44, 50]: REGION[f] = 0
+for f in [17, 18, 19, 20, 26, 27, 29, 31, 38, 39, 46, 55]: REGION[f] = 1
+for f in [1, 5, 10, 11, 12, 13, 21, 22, 24, 28, 37, 40, 45, 47, 48, 51, 54]: REGION[f] = 2
+for f in [2, 4, 6, 8, 15, 16, 30, 32, 35, 41, 49, 53, 56]: REGION[f] = 3
+match_level = None
+if len(sys.argv) > 3:
+    ces = pd.read_pickle(sys.argv[3])
+    ces = ces[ces.sex.notna()].reset_index(drop=True)
+    for k in CES_ATTRS:
+        ces[k] = ces[k].fillna(CES_K[k] - 1).astype(int)
+    cw = ces.commonweight.values
+    ck = pd.DataFrame({"race": ces.race, "sex": ces.sex.astype(int), "age": ces.age, "edu": ces.edu,
+                       "inc": ces.income.where(ces.income < 7, -1), "mar": ces.marital, "rent": (ces.homeowner >= 1).astype(int),
+                       "vet": ces.veteran, "reg": ces.region})
+    ck["inc3"] = np.select([ck.inc < 0, ck.inc <= 1, ck.inc <= 4], [-1, 0, 1], 2)
+    pk = pd.DataFrame({"race": race[ix], "sex": sex[ix], "age": np.maximum(age[ix] - 1, 0), "edu": edu[ix],
+                       "inc": attrs["income"][ix], "mar": attrs["marital"][ix], "rent": attrs["homeowner"][ix],
+                       "vet": (attrs["veteran"][ix] == 0).astype(int), "reg": [REGION[v] for v in st[ix]]})
+    pk["inc3"] = np.select([pk.inc <= 1, pk.inc <= 4], [0, 1], 2)
+    LEVELS = [["race", "sex", "age", "edu", "inc", "mar", "rent", "vet", "reg"],
+              ["race", "sex", "age", "edu", "inc", "mar", "rent", "vet"],
+              ["race", "sex", "age", "edu", "inc", "mar", "rent"],
+              ["race", "sex", "age", "edu", "inc3", "mar", "rent"],
+              ["race", "sex", "age", "edu", "inc3"],
+              ["race", "sex", "age", "edu"],
+              ["race", "age", "edu"],
+              ["age", "edu"]]
+    donor = np.full(len(ix), -1)
+    match_level = np.full(len(ix), -1)
+    for L, keys in enumerate(LEVELS):
+        todo = np.where(donor < 0)[0]
+        if not len(todo):
+            break
+        pool_ok = (ck.inc >= 0) if ("inc" in keys or "inc3" in keys) else np.ones(len(ck), bool)
+        pools = {key: idx for key, idx in ck[pool_ok].groupby(keys).groups.items()}
+        for key, ridx in pk.iloc[todo].groupby(keys).groups.items():
+            pidx = pools.get(key)
+            if pidx is None or len(pidx) < 3:
+                continue
+            pidx = np.asarray(pidx); pw = cw[pidx] / cw[pidx].sum()
+            ridx = np.asarray(ridx)
+            donor[ridx] = rng.choice(pidx, size=len(ridx), p=pw)
+            match_level[ridx] = L
+    assert (donor >= 0).all()
+    for k in CES_ATTRS:
+        v = np.zeros(n, np.int64); v[ix] = ces[k].values[donor]; attrs[k] = v
+        K[k] = CES_K[k]
+    ORDER += CES_ATTRS
+    print("match level counts:", np.bincount(match_level).tolist())
+    for k in CES_ATTRS:
+        a = attrs[k][ix]; ww = wout[ix] * (age[ix] >= 1)
+        print(" ", k, [round(100 * ww[a == c].sum() / ww.sum(), 1) for c in range(CES_K[k])])
+
 cols = [("st", st[ix].astype(np.uint8)), ("cell", cell[ix].astype(np.uint16)), ("w", wout[ix].astype(np.float32))]
 cols += [(k, attrs[k][ix].astype(np.uint8)) for k in ORDER]
 buf, meta_cols, off = bytearray(), [], 0
@@ -128,8 +193,10 @@ for name, arr in cols:
     buf += arr.tobytes()
 open(f"{out}/pums.bin", "wb").write(bytes(buf))
 json.dump({"source": "ACS 2024 1-year PUMS (persons 16+, 50 states + DC), weighted subsample",
-           "n": int(len(ix)), "columns": meta_cols, "attrs": ORDER, "K": K, "nationalShares18": shares},
+           "n": int(len(ix)), "columns": meta_cols, "attrs": ORDER, "K": K, "nationalShares18": shares,
+           "matched": None if match_level is None else {"source": "CES 2024 Common Content (doi:10.7910/DVN/X11EP6), commonweight", "attrs": CES_ATTRS,
+                                                         "levelCounts": np.bincount(match_level).tolist()}},
           open(f"{out}/pums.json", "w"), indent=1)
 print("bytes:", len(buf))
-for k in ORDER:
+for k in shares:
     print(k, [round(100 * v, 1) for v in shares[k]])

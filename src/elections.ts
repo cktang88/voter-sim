@@ -5,7 +5,7 @@ import houseData from '../data/elections/house.json';
 import presState from '../data/elections/president_state.json';
 import { NCELL, NR, NS, NA, NE, ABBR_FIPS } from './data';
 import type { GeoSet } from './data';
-import { computeFactors, defaultFilters, RACE_SHIFT_DAMP, sigmoid } from './model';
+import { computeFactors, defaultFilters, localShift, sigmoid, STATE_RACE_PREF, STATE_RACE_TURN, turnAgeCoef } from './model';
 import type { CellFactors, Filters, ModelCtx } from './model';
 
 export type Office = 'president' | 'senate' | 'governor' | 'house' | 'presCounty';
@@ -54,19 +54,22 @@ function sides(r: RawRace): { dName: string; rName: string; dLabel: string; rLab
   const bestD = D.length ? Math.max(...D.map(val)) : 0;
   if (nonR.length && !D.includes(nonR[0]) && val(nonR[0]) > bestD && R.length) {
     // an independent led the non-Republican field (e.g. Osborn NE, McMullin UT, Bodnar MT): independent + any Democrats form the anti-R side
-    D = [nonR[0]];
+    D = [nonR[0], ...D];
     dLabel = `${nonR[0].party} (anti-R side)`;
   } else if (D.some(c => c.party !== 'D')) dLabel = D[0].party === 'I' ? 'I (caucuses D)' : D[0].party;
   if (R.length === 0) {
     const nonD = cands.filter(c => !D.includes(c)).sort((a, b) => val(b) - val(a));
     if (nonD.length) { R = [nonD[0]]; rLabel = `${nonD[0].party} (anti-D side)`; }
   }
-  // head-to-head between the leading candidate on each side (so the real winner is always one of the two)
+  // Each side's votes = its whole party bloc (e.g. all Democrats vs all Republicans in Louisiana's jungle
+  // primary or Alaska's ranked-choice race), so same-side vote splitting doesn't distort the calibrated
+  // margin. If bloc totals would contradict the real winner (a plurality won thanks to a split), fall
+  // back to the head-to-head between each side's leading candidate.
   const top = (xs: Cand[]) => xs.slice().sort((a, b) => val(b) - val(a))[0];
-  if (D.length > 1) D = [top(D)];
-  if (R.length > 1) R = [top(R)];
   const sum = (xs: Cand[]) => xs.reduce((s, c) => s + val(c), 0);
-  const d = sum(D), rr = sum(R);
+  let d = sum(D), rr = sum(R);
+  const winnerD = D.some(c => c.name === r.winner), winnerR = R.some(c => c.name === r.winner);
+  if ((winnerD && d < rr) || (winnerR && rr < d)) { d = D.length ? val(top(D)) : 0; rr = R.length ? val(top(R)) : 0; }
   let fixed = false, why: string | undefined;
   if (r.uncontested || D.length === 0 || R.length === 0 || d === 0 || rr === 0) { fixed = true; why = 'Uncontested by one side — winner held fixed'; }
   if (r.sameParty) { fixed = true; why = 'Both finalists from the same party — winner held fixed'; }
@@ -130,7 +133,7 @@ export class Engine {
   private dampByCell = new Float32Array(NCELL);
   constructor(sets: Record<GeoKind, GeoSet>, ctx: ModelCtx, contests: Contest[]) {
     this.sets = sets; this.ctx = ctx; this.contests = contests;
-    for (let i = 0; i < NCELL; i++) this.dampByCell[i] = RACE_SHIFT_DAMP[Math.floor(i / (NE * NA * NS))];
+    for (let i = 0; i < NCELL; i++) this.dampByCell[i] = Math.floor(i / (NE * NA * NS)); // race of cell
     const def = defaultFilters();
     for (const c of contests) {
       const key = c.geo + c.geoIndex;
@@ -147,13 +150,13 @@ export class Engine {
 
   /** per-cell simulated votes and Democratic votes for one contest */
   cellVotes(c: Contest, f: CellFactors, fullTurnout: boolean) {
-    const T = this.ctx.base.turnLogit, P = this.ctx.base.prefLogit, damp = this.dampByCell;
+    const { T, P } = this.surfaces(c), damp = this.dampByCell;
     const v = new Float64Array(NCELL), d = new Float64Array(NCELL);
     for (let i = 0; i < NCELL; i++) {
       const p = f.pop[i];
       if (p <= 0) continue;
-      v[i] = p * (fullTurnout ? 1 : sigmoid(T[i] + c.tau));
-      d[i] = v[i] * sigmoid(P[i] + damp[i] * c.delta + f.delta[i]);
+      v[i] = p * (fullTurnout ? 1 : sigmoid(T[i] + c.tau + f.todds[i]));
+      d[i] = v[i] * sigmoid(P[i] + localShift(damp[i], c.delta) + f.delta[i]);
     }
     return { v, d };
   }
@@ -165,8 +168,34 @@ export class Engine {
     return f;
   }
 
+  /**
+   * The contest's own base surfaces: national cell model + the state's race-specific offsets (CES 2024;
+   * turnout offsets at half strength because voter-file matching is noisier for minority respondents),
+   * and for midterm / off-year races a steeper age gradient in turnout (CPS 2022: the 18-24 vs 65+
+   * turnout gap is ~1.6x the presidential-year gap in log-odds).
+   */
+  private baseSurfaces = new Map<string, { T: Float64Array; P: Float64Array }>();
+  surfaces(c: Contest) {
+    const key = c.geoId.slice(0, 2) + (c.year % 4 === 0 ? 'p' : 'm');
+    let b = this.baseSurfaces.get(key);
+    if (!b) {
+      const T0 = this.ctx.base.turnLogit, P0 = this.ctx.base.prefLogit;
+      const sp = STATE_RACE_PREF[c.geoId.slice(0, 2)] ?? new Array(NR).fill(0), stt = STATE_RACE_TURN[c.geoId.slice(0, 2)] ?? new Array(NR).fill(0);
+      const mid = c.year % 4 !== 0;
+      const T = new Float64Array(NCELL), P = new Float64Array(NCELL);
+      for (let i = 0; i < NCELL; i++) {
+        const r = Math.floor(i / (NE * NA * NS)), a = Math.floor(i / NE) % NA;
+        T[i] = T0[i] + 0.5 * stt[r] + (mid ? 0.6 * (turnAgeCoef[a] - turnAgeCoef[4]) : 0);
+        P[i] = P0[i] + sp[r];
+      }
+      b = { T, P };
+      this.baseSurfaces.set(key, b);
+    }
+    return b;
+  }
+
   private calibrate(c: Contest, f: CellFactors) {
-    const T = this.ctx.base.turnLogit, P = this.ctx.base.prefLogit;
+    const { T, P } = this.surfaces(c);
     // 1) turnout shift so the modeled electorate casts the actual number of two-party votes
     let eligible = 0;
     for (let i = 0; i < NCELL; i++) eligible += f.basePop[i];
@@ -181,13 +210,13 @@ export class Engine {
     // 2) partisan shift so the modeled two-party Democratic share matches the actual result
     const share = c.actualD / Math.max(c.actualD + c.actualR, 1e-9);
     const tgt = Math.min(Math.max(share, 0.005), 0.995);
-    lo = -12; hi = 12;
+    lo = -40; hi = 40;
     for (let it = 0; it < 50; it++) {
       const mid = (lo + hi) / 2; let v = 0, d = 0;
       for (let i = 0; i < NCELL; i++) {
         if (f.basePop[i] <= 0) continue;
         const w = f.basePop[i] * sigmoid(T[i] + c.tau);
-        v += w; d += w * sigmoid(P[i] + this.dampByCell[i] * mid);
+        v += w; d += w * sigmoid(P[i] + localShift(this.dampByCell[i], mid));
       }
       if (d / v > tgt) hi = mid; else lo = mid;
     }
@@ -200,9 +229,9 @@ export class Engine {
   private contestArrays(c: Contest) {
     let t = this.turnCache.get(c.id), p = this.prefCache.get(c.id);
     if (!t || !p) {
-      const T = this.ctx.base.turnLogit, P = this.ctx.base.prefLogit, damp = this.dampByCell;
+      const { T, P } = this.surfaces(c), damp = this.dampByCell;
       t = new Float32Array(NCELL); p = new Float32Array(NCELL);
-      for (let i = 0; i < NCELL; i++) { t[i] = sigmoid(T[i] + c.tau); p[i] = P[i] + damp[i] * c.delta; }
+      for (let i = 0; i < NCELL; i++) { t[i] = T[i] + c.tau; p[i] = P[i] + localShift(damp[i], c.delta); }
       this.turnCache.set(c.id, t); this.prefCache.set(c.id, p);
     }
     return { t, p };
@@ -214,7 +243,7 @@ export class Engine {
     for (let i = 0; i < NCELL; i++) {
       const p = f.pop[i];
       if (p <= 0) continue;
-      const w = fullTurnout ? p : p * t[i];
+      const w = fullTurnout ? p : p / (1 + Math.exp(-(t[i] + f.todds[i])));
       v += w; d += w / (1 + Math.exp(-(pl[i] + f.delta[i])));
     }
     return { d, r: v - d, total: v };

@@ -33,11 +33,14 @@ export const ABOUT_HTML = () => `
 
 <h3>3. The voter model</h3>
 <ul>
-<li>A national turnout model and a national Democratic-vs-Republican preference model use race, sex, age, education and a white×college interaction. They are fitted to 2024 group figures (Census CPS turnout by group; Pew validated-voter, Catalist and VoteCast vote shares).</li>
-<li><b>Calibration:</b> for every race in every place, two numbers are solved: a turnout shift so the modeled electorate casts the real number of votes, and a partisan shift so it reproduces the real result exactly. The local partisan shift applies more to white voters than to Black and Hispanic voters, reflecting racially polarized voting (e.g. white Mississippians are far more Republican than white Vermonters; Black voters are strongly Democratic in both).</li>
-<li><b>Vote weights</b> (the ⚖ button on each filter) multiply how much each group's votes count: 2× means each of those people's votes is counted twice, 0× is the same as excluding them. Weights stack across filters, and the electorate breakdowns show the weighted share of the vote.</li>
-<li>With no filters, every one of the ~3,700 races reproduces its real result exactly.</li>
-<li><b>Filters</b> remove people from each cell. Characteristics with a known partisan or turnout tilt (e.g. veterans lean R, renters lean D, Cuban-Americans lean R) adjust the leftover voters' lean and turnout relative to otherwise-identical people.</li>
+<li><b>Who votes and how, by group:</b> turnout and Democratic-vs-Republican preference for each race × sex × age × education cell come from the <b>Cooperative Election Study (CES) 2024</b>, ~31,600 voters whose 2024 vote was validated against voter files. The models include every two-way interaction (race×sex, race×age, race×education, sex×age, sex×education, age×education), so e.g. Black men (≈74% D) and Black women (≈88% D) differ, and young Hispanic men lean Republican. Their main effects are then raked to published national figures (Pew validated voters, Catalist, AP VoteCast; turnout levels from validated-vote studies rather than self-reports).</li>
+<li><b>State × race differences:</b> the CES also gives each state its own race-specific offsets, shrunk toward the national value when a state has few respondents of that race. White Mississippians therefore start far more Republican than white New Yorkers, and Southern Black voters more Democratic.</li>
+<li><b>Calibration:</b> for every race in every place, two numbers are solved: a turnout shift so the modeled electorate casts the real number of votes, and a local partisan shift so it reproduces the real result exactly. The local shift is shared out by race with a cap on how far any group can drift from its state level (white voters ±0.8 log-odds, smoothly saturating). Without that cap a heavily Black or Native county's whole margin lands on its white minority.</li>
+<li><b>Midterm and off-year races</b> (2022, 2023, 2025, 2026) use a steeper age gradient in turnout (older electorates), per the CPS 2022 supplement.</li>
+<li><b>Multi-candidate races</b> are calibrated to party blocs (all Democrats + allied independents vs. all Republicans), e.g. Louisiana's jungle primary and Alaska's ranked-choice races, falling back to the top two only where bloc totals contradict the real winner. Uncontested and same-party races are held fixed.</li>
+<li><b>Turnout tilts</b> of traits (veterans vote more, movers less…) act on the odds of voting inside the turnout model, so stacked high-turnout filters can't exceed 100%.</li>
+<li><b>Vote weights</b> (the ⚖ button on each filter) multiply how much each group's votes count: 2× counts each of those people's votes twice, 0× is the same as excluding them. Weights stack across filters.</li>
+<li>With no filters, every one of the ~3,700 races reproduces its real two-party result. (In six tiny counties the real vote count exceeds 97% of the Census's adult citizens; there the turnout is capped and only the margin is exact.)</li>
 </ul>
 
 <h3>4. Correlated traits: how double counting is avoided</h3>
@@ -50,24 +53,33 @@ export const ABOUT_HTML = () => `
 ${partialTable()}
 <p><b>Why it matters, three checks</b> (whole U.S., 2024 presidential electorate):</p>
 <ul>
-<li>Excluding people in poverty <i>and</i> under $25k <i>and</i> renters: independent multiplication leaves 84M voters; counting real overlapping people leaves 110M.</li>
-<li>Graduate degree <i>and</i> household income $150k+: 7.5M voters if income were independent of education; 14M counting jointly.</li>
-<li>Married homeowners only: 58M independent vs 73M joint.</li>
+<li>Excluding people in poverty <i>and</i> under $25k <i>and</i> renters: independent multiplication leaves 76M voters; counting real overlapping people leaves 102M.</li>
+<li>Graduate degree <i>and</i> household income $150k+: 7M voters if income were independent of education; 14M counting jointly.</li>
+<li>Married homeowners only: 55M independent vs 70M joint.</li>
 </ul>
+<p><b>Non-Census traits</b> (religion, born-again, worship attendance, guns, union, LGBT, urban/rural, parenthood, military family, following politics, Fox News) are attached by <b>statistical matching</b>: each Census person record borrows all of them together from one randomly drawn CES respondent with the same race, sex, age, education, income, marital status, renting, veteran status and region (falling back to coarser matches for rare combinations). Because they come from one real person, born-again ↔ weekly worship ↔ gun ownership stay correlated, and their partial effects are fitted on the matched records like the Census traits. Their local variation inside a state comes only from each place's demographic mix (e.g. rural/urban does not yet vary by county).</p>
 <p>Still assumed independent within a race×sex×age×education cell: IQ, top-100 university attendance and voter-ID possession (modeled, not in the microdata), and attributes are assumed to have the same correlation structure within a state as statewide. The legal-status split of non-citizens varies by race and age (few undocumented immigrants are 65+), not by income or language.</p>
 
 <h3>5. Modeled (not measured) inputs — treat with care</h3>
 <ul>
-<li><b>Legal status of non-citizens</b> (green card / temporary visa / undocumented): the ACS only asks citizen vs non-citizen. The split uses DHS and Pew estimates (≈48% / 10% / 42% nationally, varying by race). Non-citizen turnout is assumed below naturalized citizens'.</li>
-<li><b>Voter ID:</b> shares lacking strict photo ID (~9%), proof of citizenship (~9%, Brennan Center 2024) and passports (~50%). Lacking an ID is more common for Black, Hispanic, young, elderly and less-educated citizens. States that already have strict photo-ID laws aren't double-counted. People can respond by getting IDs, so these effects are an upper bound.</li>
-<li><b>IQ</b> and <b>top-100 university</b> status are not Census items. They are modeled from education (see the filter notes).</li>
-<li>Group leans for the extra characteristics are approximate conditional effects from survey research.</li>
+<li><b>Legal status of non-citizens</b> (green card / temporary visa / undocumented): the ACS only asks citizen vs non-citizen. The split follows DHS and Pew estimates by race, spread over age with DHS/Pew/MPI age profiles (few undocumented immigrants are 65+). It does not vary by state. Non-citizen turnout and partisanship are assumptions, so treat non-citizen voting scenarios as illustrative.</li>
+<li><b>Voter ID:</b> shares lacking strict photo ID (~9%), proof of citizenship (~9%, Brennan Center 2024) and passports (~50%), higher among Black, Hispanic, young, elderly and less-educated citizens. A slider sets how many of them get an ID in time (default 50%); studies of real ID laws find small turnout effects (Cantoni & Pons 2021).</li>
+<li><b>IQ</b> (not a Census item): a latent-threshold model in which age-normed IQ correlates 0.55 with schooling (Strenze 2007; WAIS norms), so IQ given education varies by age cohort; not modeled by race. Higher IQ within a cell raises turnout (+0.25 log-odds per SD; GSS, Deary et al.) and Democratic lean (+0.25 per SD in 2016–2024; GSS, Ganzach et al. 2019, Edwards et al. 2024; earlier cycles showed ~0).</li>
+<li><b>Top-100 university</b>: IPEDS degree counts (top-100 schools confer 20–25% of bachelor's degrees), by age, race, sex and an assumed state pattern; its lean and turnout effects are assumptions.</li>
+<li>Census-trait leans and turnout tilts come from CES 2024 within-cell estimates; heritage, language, major, mobility and internet leans are approximate.</li>
 </ul>
 
-<h3>6. Limits</h3>
+<h3>6. What this model still gets wrong (from an adversarial review)</h3>
+<ul>
+<li>It is <b>compositional, not causal</b>: removing or adding voters assumes the rest vote as they did and that newcomers vote like similar people already voting. Candidates, campaigns and turnout drives would change in reality, and non-voters are assumed to split like voters of their group and place.</li>
+<li>The local partisan shift is still shared out by race using fixed rules, not county-level ecological inference; small, unusual counties can produce odd group-level numbers.</li>
+<li>The PUMS sample (554k people) is thin for small states and rare cells; thin groups borrow their correlation structure from their Census division and the nation.</li>
+<li>Senate and governor results mix election years; the "votes" line on those scoreboards sums different cycles.</li>
+</ul>
+
+<h3>7. Other limits</h3>
 <ul>
 <li>It is a two-candidate model: third-party votes are left out, and candidates and campaigns are held fixed. Changing the electorate in real life would change who runs and what they say.</li>
-<li>People in a group are assumed to vote like the real voters of that group in the same place.</li>
 <li>Uncontested races and races between two members of the same party can't flip, so their winners are held fixed.</li>
 <li>ACS estimates have sampling error, especially for small groups in small places.</li>
 </ul>
