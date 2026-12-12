@@ -7,6 +7,20 @@ import { NCELL, NR, NS, NA, NE, ABBR_FIPS } from './data';
 import type { GeoSet } from './data';
 import { computeFactors, defaultFilters, sigmoid, STATE_RACE_PREF, STATE_RACE_PREF_SD, STATE_RACE_TURN, turnAgeCoef } from './model';
 import EI from './ei_params.json';
+import CPS_TURN from './cps_turn_adj.json';
+/** state x race turnout offsets from the CPS (fit_cps_turn.ts); settable so the fitting script can iterate */
+let CPS_ADJ = ((CPS_TURN as any).states ?? {}) as Record<string, number[]>;
+/**
+ * Which races' turnout the voter files pin down, by state. White / Black / everyone else where race is recorded
+ * for nearly every voter (SC, AL, LA: under 0.5% unknown); only the Black share in North Carolina, where 7% of
+ * voters' race is unknown and Hispanic / Asian voters are under-recorded (they'd otherwise show implausibly low
+ * turnout; against the CPS, Black turnout gaps agree within its margin of error and Hispanic ones don't).
+ */
+export function observedGroups(fips: string): number[] {
+  const unknown = ((TURNOUT_BY_RACE as any).unknownShare?.[fips] ?? 0) as number;
+  return unknown > 0.02 ? [0, 1, 0, 0, 0, 0] : [0, 1, 2, 2, 2, 2];
+}
+export function setCpsTurnAdj(a: Record<string, number[]>) { CPS_ADJ = a; }
 import TURNOUT_BY_RACE from '../data/elections/turnout_by_race.json';
 import type { CellFactors, Filters, ModelCtx } from './model';
 
@@ -144,9 +158,11 @@ export class Engine {
     if (c.year !== 2024) return null;
     type O = { g: number[]; n: number[] };
     const T = TURNOUT_BY_RACE as unknown as { counties: Record<string, O>; states: Record<string, O> };
-    if (c.geo === 'counties') return T.counties[c.geoId] ?? null;
-    if (c.geo === 'states') return T.states[c.geoId] ?? null;
-    return null;
+    const o = c.geo === 'counties' ? T.counties[c.geoId] : c.geo === 'states' ? T.states[c.geoId] : undefined;
+    if (!o) return null;
+    const g = observedGroups(c.geoId.slice(0, 2)), n = [0, 0, 0];
+    o.n.forEach((x, j) => { n[g[Math.min(j, 2)]] += x; }); // file groups are numbered white 0, Black 1, then the rest
+    return { g, n: n.slice(0, Math.max(...g) + 1) };
   }
   constructor(sets: Record<GeoKind, GeoSet>, ctx: ModelCtx, contests: Contest[]) {
     this.sets = sets; this.ctx = ctx; this.contests = contests;
@@ -199,10 +215,11 @@ export class Engine {
       const T0 = this.ctx.base.turnLogit, P0 = this.ctx.base.prefLogit;
       const sp = STATE_RACE_PREF[c.geoId.slice(0, 2)] ?? new Array(NR).fill(0), stt = STATE_RACE_TURN[c.geoId.slice(0, 2)] ?? new Array(NR).fill(0);
       const mid = c.year % 4 !== 0;
+      const cps = CPS_ADJ[c.geoId.slice(0, 2)] ?? [];
       const T = new Float64Array(NCELL), P = new Float64Array(NCELL);
       for (let i = 0; i < NCELL; i++) {
         const r = Math.floor(i / (NE * NA * NS)), a = Math.floor(i / NE) % NA;
-        T[i] = T0[i] + 0.5 * stt[r] + (mid ? 0.6 * (turnAgeCoef[a] - turnAgeCoef[4]) : 0);
+        T[i] = T0[i] + 0.5 * stt[r] + (cps[r] ?? 0) + (mid ? 0.6 * (turnAgeCoef[a] - turnAgeCoef[4]) : 0);
         P[i] = P0[i] + sp[r];
       }
       b = { T, P };
