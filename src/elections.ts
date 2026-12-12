@@ -64,7 +64,9 @@ function sides(r: RawRace): { dName: string; rName: string; dLabel: string; rLab
   let fixed = false, why: string | undefined;
   if (r.uncontested || D.length === 0 || R.length === 0 || d === 0 || rr === 0) { fixed = true; why = 'Uncontested by one side — winner held fixed'; }
   if (r.sameParty) { fixed = true; why = 'Both finalists from the same party — winner held fixed'; }
-  return { dName: top(D)?.name ?? '—', rName: top(R)?.name ?? '—', dLabel, rLabel, d, rr, total: total * (val(cands[0]) === cands[0].pct && !cands[0].votes ? 0 : 1), fixed, why };
+  const hasVotes = cands.some(c => (c.votes ?? null) !== null && (c.votes as number) > 0);
+  void total;
+  return { dName: top(D)?.name ?? '—', rName: top(R)?.name ?? '—', dLabel, rLabel, d, rr, total: hasVotes ? d + rr : 0, fixed, why };
 }
 
 export function buildContests(sets: Record<GeoKind, GeoSet>, countyResults?: Record<string, { dem: number; rep: number; total: number }>): Contest[] {
@@ -117,7 +119,7 @@ export function buildContests(sets: Record<GeoKind, GeoSet>, countyResults?: Rec
 export class Engine {
   readonly sets: Record<GeoKind, GeoSet>;
   readonly ctx: ModelCtx;
-  readonly contests: Contest[];
+  contests: Contest[];
   private baseFactors = new Map<string, CellFactors>();
   private dampByCell = new Float32Array(NCELL);
   constructor(sets: Record<GeoKind, GeoSet>, ctx: ModelCtx, contests: Contest[]) {
@@ -131,6 +133,25 @@ export class Engine {
     }
   }
 
+  /** add (and calibrate) more contests later, e.g. counties once their data has loaded */
+  addContests(list: Contest[]) {
+    for (const c of list) this.calibrate(c, this.baseline(c.geo, c.geoIndex));
+    this.contests = this.contests.concat(list);
+  }
+
+  /** per-cell simulated votes and Democratic votes for one contest */
+  cellVotes(c: Contest, f: CellFactors, fullTurnout: boolean) {
+    const T = this.ctx.base.turnLogit, P = this.ctx.base.prefLogit, damp = this.dampByCell;
+    const v = new Float64Array(NCELL), d = new Float64Array(NCELL);
+    for (let i = 0; i < NCELL; i++) {
+      const p = f.pop[i];
+      if (p <= 0) continue;
+      v[i] = p * (fullTurnout ? 1 : sigmoid(T[i] + c.tau));
+      d[i] = v[i] * sigmoid(P[i] + damp[i] * c.delta + f.delta[i]);
+    }
+    return { v, d };
+  }
+
   baseline(geo: GeoKind, g: number) {
     const key = geo + g;
     let f = this.baseFactors.get(key);
@@ -140,7 +161,7 @@ export class Engine {
 
   private calibrate(c: Contest, f: CellFactors) {
     const T = this.ctx.base.turnLogit, P = this.ctx.base.prefLogit;
-    // 1) turnout shift so the modeled electorate casts the actual number of votes
+    // 1) turnout shift so the modeled electorate casts the actual number of two-party votes
     let eligible = 0;
     for (let i = 0; i < NCELL; i++) eligible += f.basePop[i];
     const target = c.actualTotal > 0 ? Math.min(c.actualTotal, 0.97 * eligible) : 0.6 * eligible;
@@ -181,10 +202,9 @@ export class Engine {
   }
 }
 
-export interface ContestResult { c: Contest; d: number; r: number; total: number; winner: Party | null; dShare: number; actualShare: number; flipped: boolean }
+export interface ContestResult { c: Contest; d: number; r: number; total: number; winner: Party | null; dShare: number; actualShare: number; flipped: boolean; elig: number; adults: number }
 
-export function simulate(engine: Engine, filters: Filters, onlyGeo?: GeoKind[]): Map<string, ContestResult> {
-  const cache = new Map<string, CellFactors>();
+export function simulate(engine: Engine, filters: Filters, onlyGeo?: GeoKind[], cache = new Map<string, CellFactors>()): Map<string, ContestResult> {
   const res = new Map<string, ContestResult>();
   for (const c of engine.contests) {
     if (onlyGeo && !onlyGeo.includes(c.geo)) continue;
@@ -192,11 +212,14 @@ export function simulate(engine: Engine, filters: Filters, onlyGeo?: GeoKind[]):
     let f = cache.get(key);
     if (!f) { f = computeFactors(engine.sets[c.geo], c.geoIndex, filters, engine.ctx); cache.set(key, f); }
     const v = engine.votes(c, f, filters.fullTurnout);
+    let elig = 0, adults = 0;
+    const cells = engine.sets[c.geo].cells(c.geoIndex);
+    for (let i = 0; i < NCELL; i++) { elig += f.elig[i]; if (Math.floor(i / NE) % NA > 0) adults += cells[i]; }
     const actualShare = c.actualD / Math.max(c.actualD + c.actualR, 1e-9);
     let winner: Party | null = v.total > 0 ? (v.d >= v.r ? 'D' : 'R') : null;
     if (c.fixed) winner = c.actualWinner;
     const dShare = v.total > 0 ? v.d / v.total : NaN;
-    res.set(c.id, { c, ...v, winner, dShare, actualShare, flipped: winner !== null && winner !== c.actualWinner });
+    res.set(c.id, { c, ...v, winner, dShare, actualShare, flipped: winner !== null && winner !== c.actualWinner, elig, adults });
   }
   return res;
 }

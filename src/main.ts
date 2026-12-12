@@ -1,60 +1,722 @@
-import './style.css'
-import heroImg from './assets/hero.png'
-import typescriptLogo from './assets/typescript.svg'
-import viteLogo from './assets/vite.svg'
-import { setupCounter } from './counter.ts'
+import './style.css';
+import * as d3 from 'd3';
+import * as topojson from 'topojson-client';
+import type { Topology, GeometryCollection } from 'topojson-specification';
+import { loadGeoSet, RACES, SEXES, AGES, EDUS, NR, NS, NA, NE, NCELL, STATE_ABBR, cellIndex } from './data';
+import type { GeoSet } from './data';
+import { ATTRS, defaultFilters, fitBaseModel, idLackIntercepts, computeFactors, catShares, ID_TARGETS, STRICT_PHOTO_ID_STATES, iqShare } from './model';
+import type { Filters, ModelCtx, AttrDef, CellFactors } from './model';
+import { buildContests, Engine, simulate } from './elections';
+import type { Contest, ContestResult, GeoKind } from './elections';
+import { PRESETS } from './presets';
+import { ABOUT_HTML } from './about';
 
-document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
-<section id="center">
-  <div class="hero">
-    <img src="${heroImg}" class="base" width="170" height="179">
-    <img src="${typescriptLogo}" class="framework" alt="TypeScript logo"/>
-    <img src="${viteLogo}" class="vite" alt="Vite logo" />
-  </div>
-  <div>
-    <h1>Get started</h1>
-    <p>Edit <code>src/main.ts</code> and save to test <code>HMR</code></p>
-  </div>
-  <button id="counter" type="button" class="counter"></button>
-</section>
+type View = 'president' | 'senate' | 'house' | 'governor' | 'presCounty';
+type Sel = { kind: 'nation' } | { kind: 'state'; fips: string } | { kind: 'cd'; id: string } | { kind: 'county'; id: string };
 
-<div class="ticks"></div>
+const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+const fmt = d3.format(',.0f');
+const fmtM = (v: number) => (v >= 1e6 ? `${(v / 1e6).toFixed(v >= 1e8 ? 0 : 1)}M` : v >= 1e3 ? `${(v / 1e3).toFixed(0)}k` : fmt(v));
+const pct = (v: number, d = 1) => `${(100 * v).toFixed(d)}%`;
+const marginStr = (dShare: number) => {
+  if (!isFinite(dShare)) return 'no voters';
+  const m = (dShare - 0.5) * 200;
+  return m >= 0 ? `D+${m.toFixed(1)}` : `R+${(-m).toFixed(1)}`;
+};
 
-<section id="next-steps">
-  <div id="docs">
-    <svg class="icon" role="presentation" aria-hidden="true"><use href="/icons.svg#documentation-icon"></use></svg>
-    <h2>Documentation</h2>
-    <p>Your questions, answered</p>
-    <ul>
-      <li>
-        <a href="https://vite.dev/" target="_blank">
-          <img class="logo" src="${viteLogo}" alt="" />
-          Explore Vite
-        </a>
-      </li>
-      <li>
-        <a href="https://www.typescriptlang.org" target="_blank">
-          <img class="button-icon" src="${typescriptLogo}" alt="">
-          Learn more
-        </a>
-      </li>
-    </ul>
-  </div>
-  <div id="social">
-    <svg class="icon" role="presentation" aria-hidden="true"><use href="/icons.svg#social-icon"></use></svg>
-    <h2>Connect with us</h2>
-    <p>Join the Vite community</p>
-    <ul>
-      <li><a href="https://github.com/vitejs/vite" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#github-icon"></use></svg>GitHub</a></li>
-      <li><a href="https://chat.vite.dev/" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#discord-icon"></use></svg>Discord</a></li>
-      <li><a href="https://x.com/vite_js" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#x-icon"></use></svg>X.com</a></li>
-      <li><a href="https://bsky.app/profile/vite.dev" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#bluesky-icon"></use></svg>Bluesky</a></li>
-    </ul>
-  </div>
-</section>
+const state = {
+  filters: defaultFilters(),
+  view: 'president' as View,
+  colorMode: 'margin' as 'margin' | 'shift' | 'eligible',
+  sel: { kind: 'nation' } as Sel,
+  results: new Map<string, ContestResult>(),
+  factorCache: new Map<string, CellFactors>(),
+};
 
-<div class="ticks"></div>
-<section id="spacer"></section>
-`
+let sets: Record<GeoKind, GeoSet>;
+let ctx: ModelCtx;
+let engine: Engine;
+let countiesReady = false;
+const byGeo = new Map<string, Contest[]>(); // "states:06" -> contests
 
-setupCounter(document.querySelector<HTMLButtonElement>('#counter')!)
+// ------------------------------------------------------------------------------- boot
+async function boot() {
+  const [states, cds, topo] = await Promise.all([
+    loadGeoSet('states'), loadGeoSet('cds'),
+    fetch(import.meta.env.BASE_URL + 'data/us.topo.json').then(r => r.json() as Promise<Topology>),
+  ]);
+  const placeholder = { ...states, count: 0, index: new Map() } as unknown as GeoSet;
+  sets = { states, cds, counties: placeholder };
+  const base = fitBaseModel(states);
+  ctx = { base, idIntercepts: idLackIntercepts(base, states) };
+  engine = new Engine(sets, ctx, buildContests(sets));
+  indexContests();
+  readHash();
+  buildFilters();
+  buildTabs();
+  buildPresets();
+  initMap(topo);
+  $('loading').classList.add('hidden');
+  run();
+  // counties load in the background
+  const [counties, countyResults] = await Promise.all([loadGeoSet('counties'), import('../data/elections/president_county.json').then(m => m.default as any)]);
+  sets.counties = counties;
+  const all = buildContests(sets, countyResults).filter(c => c.office === 'presCounty');
+  engine.addContests(all);
+  indexContests();
+  countiesReady = true;
+  if (state.view === 'presCounty' || state.sel.kind === 'county') run();
+}
+
+function indexContests() {
+  byGeo.clear();
+  for (const c of engine.contests) {
+    const k = `${c.geo}:${c.geoId}`;
+    if (!byGeo.has(k)) byGeo.set(k, []);
+    byGeo.get(k)!.push(c);
+  }
+}
+
+// ------------------------------------------------------------------------------- run
+let timer: number | undefined;
+function schedule() {
+  window.clearTimeout(timer);
+  document.body.classList.add('busy-cursor');
+  timer = window.setTimeout(run, 60);
+}
+
+function run() {
+  const geos: GeoKind[] = ['states', 'cds'];
+  if (countiesReady && (state.view === 'presCounty' || state.sel.kind === 'county')) geos.push('counties');
+  state.factorCache = new Map();
+  state.results = simulate(engine, state.filters, geos, state.factorCache);
+  writeHash();
+  renderScoreboard();
+  colorMap();
+  renderDetail();
+  renderAnalysis();
+  refreshFilterBadges();
+}
+
+// ------------------------------------------------------------------------------- filters UI
+function nationalShares(def: AttrDef): number[] {
+  const K = def.cats.length, tot = new Float64Array(K), sh = new Float64Array(16);
+  const s = sets.states;
+  const metas = s.meta.attrs.find(m => m.key === def.key);
+  const f = { ...defaultFilters(), idPolicy: state.filters.idPolicy === 'current' ? 'photo' : state.filters.idPolicy } as Filters;
+  for (let g = 0; g < s.count; g++) {
+    const cells = s.cells(g), fips = s.meta.ids[g];
+    for (let r = 0; r < NR; r++) for (let x = 0; x < NS; x++) for (let a = 1; a < NA; a++) for (let e = 0; e < NE; e++) {
+      const n = cells[cellIndex(r, x, a, e)];
+      if (!catShares(def, metas, s, g, r, x, a, e, ctx, f, fips.slice(0, 2), sh)) continue;
+      for (let k = 0; k < K; k++) tot[k] += n * sh[k];
+    }
+  }
+  const sum = tot.reduce((a, b) => a + b, 0);
+  return Array.from(tot, v => v / sum);
+}
+
+function coreShares(dim: 'race' | 'sex' | 'age' | 'edu'): number[] {
+  const n = { race: NR, sex: NS, age: NA, edu: NE }[dim];
+  const tot = new Float64Array(n), s = sets.states;
+  for (let g = 0; g < s.count; g++) {
+    const cells = s.cells(g);
+    for (let i = 0; i < NCELL; i++) {
+      const e = i % NE, a = Math.floor(i / NE) % NA, x = Math.floor(i / (NE * NA)) % NS, r = Math.floor(i / (NE * NA * NS));
+      if (a === 0 && dim !== 'age') continue;
+      tot[{ race: r, sex: x, age: a, edu: e }[dim]] += cells[i];
+    }
+  }
+  const sum = tot.reduce((p, v) => p + v, 0);
+  return Array.from(tot, v => v / sum);
+}
+
+interface CardSpec { id: string; title: string; group: string; cats: string[]; get: () => boolean[]; set: (v: boolean[]) => void; shares?: number[]; source?: string; modeled?: boolean; isDefault: () => boolean; note?: string }
+
+const cards: CardSpec[] = [];
+function buildFilters() {
+  const root = $('filters');
+  root.innerHTML = '';
+  const F = () => state.filters;
+  const core: CardSpec[] = [
+    { id: 'race', title: 'Race / ethnicity', group: 'Core demographics', cats: RACES, get: () => F().race, set: v => (F().race = v), shares: coreShares('race'), source: 'ACS 2025 1-year B01001B–I (race iterations). Hispanics of any race are counted as Hispanic.', isDefault: () => F().race.every(x => x) },
+    { id: 'sex', title: 'Sex', group: 'Core demographics', cats: SEXES, get: () => F().sex, set: v => (F().sex = v), shares: coreShares('sex'), source: 'ACS B01001.', isDefault: () => F().sex.every(x => x) },
+    { id: 'age', title: 'Age', group: 'Core demographics', cats: AGES.map((a, i) => (i === 0 ? '16–17 (lower the voting age)' : a)), get: () => F().age, set: v => (F().age = v), shares: coreShares('age'), source: 'ACS B01001. Ticking 16–17 lowers the voting age; their turnout and lean are modeled on 18–24 year-olds.', isDefault: () => !F().age[0] && F().age.slice(1).every(x => x) },
+    { id: 'edu', title: 'Education', group: 'Core demographics', cats: EDUS, get: () => F().edu, set: v => (F().edu = v), shares: coreShares('edu'), source: 'ACS B15001 (age × education) and C15002B–I (race × education), combined by iterative proportional fitting. 18–24 year-olds still in college count as “some college”.', isDefault: () => F().edu.every(x => x) },
+  ];
+  for (const c of core) cards.push(c);
+  for (const d of ATTRS) {
+    if (d.key === 'voterId') continue;
+    cards.push({
+      id: d.key, title: d.label, group: d.group, cats: d.cats, get: () => F().attrs[d.key], set: v => (F().attrs[d.key] = v),
+      shares: nationalShares(d), source: d.source, modeled: d.modeled,
+      isDefault: () => F().attrs[d.key].every((x, i) => x === (d.defaultAllowed ? d.defaultAllowed.includes(i) : true)),
+    });
+  }
+  const groups = ['Core demographics', 'Who is eligible', 'Economics', 'Life & family', 'Heritage & language', 'Education & ability'];
+  for (const g of groups) {
+    const t = document.createElement('div');
+    t.className = 'fgroup-title';
+    t.textContent = g;
+    root.appendChild(t);
+    if (g === 'Who is eligible') root.appendChild(policyControls());
+    for (const c of cards.filter(c => c.group === g)) root.appendChild(cardEl(c));
+    if (g === 'Education & ability') root.appendChild(iqCard());
+  }
+  const foot = document.createElement('div');
+  foot.className = 'src';
+  foot.style.marginTop = '14px';
+  foot.innerHTML = 'Percentages next to each option are the share of U.S. residents 18+ (16+ for age) in that group. Orange “modeled” badges mark data the Census does not collect.';
+  root.appendChild(foot);
+}
+
+function cardEl(c: CardSpec): HTMLElement {
+  const el = document.createElement('details');
+  el.className = 'fcard';
+  el.dataset.card = c.id;
+  if (['race', 'sex', 'age', 'edu', 'citizenship'].includes(c.id)) el.open = true;
+  el.innerHTML = `<summary><span class="caret">▸</span>${c.title}${c.modeled ? '<span class="badge model">modeled</span>' : ''}<span class="badge act" style="display:none">filtered</span></summary>`;
+  const body = document.createElement('div');
+  body.className = 'fbody';
+  const quick = document.createElement('div');
+  quick.className = 'quick';
+  quick.innerHTML = `<button data-q="all">All</button><button data-q="none">None</button><button data-q="inv">Invert</button>`;
+  quick.addEventListener('click', ev => {
+    const q = (ev.target as HTMLElement).dataset.q;
+    if (!q) return;
+    const cur = c.get();
+    c.set(cur.map(v => (q === 'all' ? true : q === 'none' ? false : !v)));
+    syncCard(el, c);
+    schedule();
+  });
+  body.appendChild(quick);
+  c.cats.forEach((cat, i) => {
+    const lab = document.createElement('label');
+    lab.className = 'opt';
+    lab.innerHTML = `<input type="checkbox" data-i="${i}"> <span>${cat}</span><span class="pct">${c.shares ? pct(c.shares[i]) : ''}</span>`;
+    lab.querySelector('input')!.addEventListener('change', ev => {
+      const v = c.get().slice();
+      v[i] = (ev.target as HTMLInputElement).checked;
+      c.set(v);
+      schedule();
+    });
+    body.appendChild(lab);
+  });
+  if (c.source) {
+    const s = document.createElement('div');
+    s.className = 'src';
+    s.textContent = 'Source: ' + c.source;
+    body.appendChild(s);
+  }
+  el.appendChild(body);
+  syncCard(el, c);
+  return el;
+}
+
+function syncCard(el: HTMLElement, c: CardSpec) {
+  const v = c.get();
+  el.querySelectorAll<HTMLInputElement>('input[type=checkbox]').forEach(inp => (inp.checked = v[+inp.dataset.i!]));
+}
+
+function policyControls(): HTMLElement {
+  const wrap = document.createElement('div');
+  const id = document.createElement('details');
+  id.className = 'fcard';
+  id.dataset.card = 'voterId';
+  id.open = true;
+  const opts: [string, string][] = [['current', 'Current law in each state (real world)'], ...Object.entries(ID_TARGETS).map(([k, v]) => [k, v.label] as [string, string])];
+  id.innerHTML = `<summary><span class="caret">▸</span>Voter ID requirement (nationwide)<span class="badge model">modeled</span><span class="badge act" style="display:none">policy</span></summary>
+    <div class="fbody"><div class="radio-row">${opts.map(([k, l]) => `<label class="opt"><input type="radio" name="idp" value="${k}"> <span>${l}</span></label>`).join('')}</div>
+    <div class="src">${ATTRS.find(a => a.key === 'voterId')!.source} Already-strict photo-ID states: ${[...STRICT_PHOTO_ID_STATES].map(f => STATE_ABBR[f]).join(', ')}.</div></div>`;
+  id.querySelectorAll<HTMLInputElement>('input[name=idp]').forEach(inp => {
+    inp.checked = inp.value === state.filters.idPolicy;
+    inp.addEventListener('change', () => { state.filters.idPolicy = inp.value as any; schedule(); });
+  });
+  wrap.appendChild(id);
+  const t = document.createElement('label');
+  t.className = 'toggle';
+  t.dataset.card = 'turnout';
+  t.innerHTML = `<input type="checkbox" id="fullturnout"> <span><b>Everyone eligible votes</b> (100% turnout / compulsory voting)</span>`;
+  const cb = t.querySelector('input')!;
+  cb.checked = state.filters.fullTurnout;
+  cb.addEventListener('change', () => { state.filters.fullTurnout = cb.checked; schedule(); });
+  wrap.appendChild(t);
+  return wrap;
+}
+
+function iqCard(): HTMLElement {
+  const el = document.createElement('details');
+  el.className = 'fcard';
+  el.dataset.card = 'iq';
+  el.innerHTML = `<summary><span class="caret">▸</span>IQ range<span class="badge model">modeled</span><span class="badge act" style="display:none">filtered</span></summary>
+  <div class="fbody">
+    <div class="range-row">Min <input type="range" id="iqmin" min="55" max="145" step="1"><b id="iqminv"></b></div>
+    <div class="range-row">Max <input type="range" id="iqmax" min="55" max="145" step="1"><b id="iqmaxv"></b></div>
+    <div class="src" id="iqshare"></div>
+    <div class="src">MODELED — the Census does not measure IQ. IQ is assumed normally distributed (SD 12) within each education level with means of 87 / 95 / 100 / 107 / 113 (no HS diploma → graduate degree), consistent with NLSY / GSS wordsum studies; 16–17 year-olds use the population distribution (100, SD 15). IQ has no separate effect on vote choice here beyond what education already captures, so this filter mostly works by reshaping the education mix.</div>
+  </div>`;
+  const mn = el.querySelector<HTMLInputElement>('#iqmin')!, mx = el.querySelector<HTMLInputElement>('#iqmax')!;
+  const sync = () => {
+    const lo = state.filters.iq[0] <= 40 ? 55 : state.filters.iq[0], hi = state.filters.iq[1] >= 160 ? 145 : state.filters.iq[1];
+    mn.value = String(lo); mx.value = String(hi);
+    el.querySelector('#iqminv')!.textContent = lo <= 55 ? 'any' : String(lo);
+    el.querySelector('#iqmaxv')!.textContent = hi >= 145 ? 'any' : String(hi);
+    // share of adults in range
+    let tot = 0, inr = 0;
+    const s = sets.states;
+    for (let g = 0; g < s.count; g++) { const c = s.cells(g); for (let i = 0; i < NCELL; i++) { const a = Math.floor(i / NE) % NA; if (a === 0) continue; tot += c[i]; inr += c[i] * iqShare(i % NE, a, state.filters.iq[0], state.filters.iq[1]); } }
+    el.querySelector('#iqshare')!.textContent = `${pct(inr / tot)} of adults fall in this range (model).`;
+  };
+  const onIn = () => {
+    let lo = +mn.value, hi = +mx.value;
+    if (lo > hi) [lo, hi] = [hi, lo];
+    state.filters.iq = [lo <= 55 ? 40 : lo, hi >= 145 ? 160 : hi];
+    sync();
+    schedule();
+  };
+  mn.addEventListener('input', onIn);
+  mx.addEventListener('input', onIn);
+  (el as any)._sync = sync;
+  sync();
+  return el;
+}
+
+function refreshFilterBadges() {
+  for (const c of cards) {
+    const el = document.querySelector<HTMLElement>(`[data-card="${c.id}"]`);
+    if (!el) continue;
+    const active = !c.isDefault();
+    el.classList.toggle('active', active);
+    const b = el.querySelector<HTMLElement>('.badge.act');
+    if (b) b.style.display = active ? '' : 'none';
+    syncCard(el, c);
+  }
+  const idEl = document.querySelector<HTMLElement>('[data-card="voterId"]')!;
+  idEl.classList.toggle('active', state.filters.idPolicy !== 'current');
+  idEl.querySelector<HTMLElement>('.badge.act')!.style.display = state.filters.idPolicy !== 'current' ? '' : 'none';
+  idEl.querySelectorAll<HTMLInputElement>('input[name=idp]').forEach(i => (i.checked = i.value === state.filters.idPolicy));
+  const ft = document.getElementById('fullturnout') as HTMLInputElement;
+  ft.checked = state.filters.fullTurnout;
+  document.querySelector('[data-card="turnout"]')!.classList.toggle('active', state.filters.fullTurnout);
+  const iq = document.querySelector<HTMLElement>('[data-card="iq"]')!;
+  const iqAct = state.filters.iq[0] > 40 || state.filters.iq[1] < 160;
+  iq.classList.toggle('active', iqAct);
+  iq.querySelector<HTMLElement>('.badge.act')!.style.display = iqAct ? '' : 'none';
+  (iq as any)._sync?.();
+}
+
+function buildPresets() {
+  const sel = $<HTMLSelectElement>('preset');
+  sel.innerHTML = `<option value="">— pick a scenario —</option>` + PRESETS.map((p, i) => `<option value="${i}">${p.name}</option>`).join('');
+  sel.addEventListener('change', () => {
+    if (sel.value === '') return;
+    const f = defaultFilters();
+    PRESETS[+sel.value].apply(f);
+    state.filters = f;
+    run();
+  });
+  $('reset').addEventListener('click', () => { state.filters = defaultFilters(); sel.value = ''; run(); });
+  $('about-btn').addEventListener('click', () => { $('about-content').innerHTML = ABOUT_HTML; $('about').classList.remove('hidden'); });
+  $('about-close').addEventListener('click', () => $('about').classList.add('hidden'));
+  $('about').addEventListener('click', e => { if (e.target === $('about')) $('about').classList.add('hidden'); });
+}
+
+// ------------------------------------------------------------------------------- hash (shareable scenario)
+function writeHash() {
+  const def = defaultFilters();
+  const diff: any = {};
+  const f = state.filters as any;
+  for (const k of ['race', 'sex', 'age', 'edu', 'iq', 'idPolicy', 'fullTurnout']) if (JSON.stringify(f[k]) !== JSON.stringify((def as any)[k])) diff[k] = f[k];
+  const attrs: any = {};
+  for (const [k, v] of Object.entries(f.attrs)) if (JSON.stringify(v) !== JSON.stringify(def.attrs[k])) attrs[k] = (v as boolean[]).map(x => (x ? 1 : 0)).join('');
+  if (Object.keys(attrs).length) diff.attrs = attrs;
+  const s = Object.keys(diff).length ? '#' + encodeURIComponent(JSON.stringify(diff)) : ' ';
+  history.replaceState(null, '', s === ' ' ? location.pathname : s);
+}
+function readHash() {
+  if (!location.hash) return;
+  try {
+    const d = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+    const f = defaultFilters() as any;
+    for (const k of Object.keys(d)) if (k !== 'attrs') f[k] = d[k];
+    for (const [k, v] of Object.entries(d.attrs ?? {})) if (f.attrs[k]) f.attrs[k] = (v as string).split('').map(c => c === '1');
+    state.filters = f;
+  } catch { /* ignore */ }
+}
+
+// ------------------------------------------------------------------------------- scoreboard
+interface Tally { D: number; R: number; total: number; actD: number; actR: number; pvD: number; pvR: number; actPvD: number; actPvR: number }
+function tally(office: 'president' | 'senate' | 'house' | 'governor'): Tally {
+  const t: Tally = { D: 0, R: 0, total: 0, actD: 0, actR: 0, pvD: 0, pvR: 0, actPvD: 0, actPvR: 0 };
+  for (const r of state.results.values()) {
+    if (r.c.office !== office) continue;
+    const w = office === 'president' ? r.c.ev! : 1;
+    t.total += w;
+    if (r.winner === 'D') t.D += w; else if (r.winner === 'R') t.R += w;
+    if (r.c.actualWinner === 'D') t.actD += w; else t.actR += w;
+    if (office !== 'president' || r.c.geo === 'states') { t.pvD += r.d; t.pvR += r.r; t.actPvD += r.c.actualD; t.actPvR += r.c.actualR; }
+  }
+  return t;
+}
+
+function renderScoreboard() {
+  const el = $('scoreboard');
+  const specs: [View, string, 'president' | 'senate' | 'house' | 'governor', number, string][] = [
+    ['president', 'President', 'president', 270, 'electoral votes'],
+    ['senate', 'Senate', 'senate', 51, 'seats (VP breaks 50–50 ties)'],
+    ['house', 'House', 'house', 218, 'seats'],
+    ['governor', 'Governors', 'governor', 26, 'governorships'],
+  ];
+  el.innerHTML = specs.map(([view, title, office, need, unit]) => {
+    const t = tally(office);
+    const dd = t.D - t.actD;
+    const winner = t.D >= need ? 'D' : t.R >= need ? 'R' : office === 'senate' && t.D === 50 ? 'tie' : '—';
+    const pvShare = t.pvD / Math.max(t.pvD + t.pvR, 1);
+    const actPv = t.actPvD / Math.max(t.actPvD + t.actPvR, 1);
+    const none = t.total - t.D - t.R;
+    return `<div class="score ${state.view === view ? 'sel' : ''}" data-view="${view}">
+      <h3><span>${title}</span><span class="who">${winner === 'D' ? '<span class="d">Democrats win</span>' : winner === 'R' ? '<span class="r">Republicans win</span>' : winner === 'tie' ? '50–50 tie' : 'No majority'}</span></h3>
+      <div class="nums"><b class="d">${t.D}</b><span class="need">${need} to win</span><b class="r">${t.R}</b></div>
+      <div class="bar"><div class="bd" style="width:${(100 * t.D) / t.total}%"></div><div class="bo" style="width:${(100 * none) / t.total}%"></div><div class="br" style="width:${(100 * t.R) / t.total}%"></div><div class="mid"></div></div>
+      <div class="foot"><span>Actual <span class="d">${t.actD}</span>–<span class="r">${t.actR}</span> ${dd !== 0 ? `<span class="delta ${dd > 0 ? 'dd' : 'rr'}">${dd > 0 ? 'D+' + dd : 'R+' + -dd}</span>` : ''}</span>
+      <span title="${office === 'president' ? 'National popular vote' : 'All votes in these races summed'}">${office === 'president' ? 'Pop.' : 'Votes'} <b>${marginStr(pvShare)}</b> <span style="color:var(--ink-3)">(${marginStr(actPv)})</span></span></div>
+    </div>`;
+  }).join('');
+  el.querySelectorAll<HTMLElement>('.score').forEach(s => s.addEventListener('click', () => setView(s.dataset.view as View)));
+}
+
+// ------------------------------------------------------------------------------- map
+let svg: d3.Selection<SVGSVGElement, unknown, null, undefined>;
+let gRoot: d3.Selection<SVGGElement, unknown, null, undefined>;
+let pathGen: d3.GeoPath;
+let features: Record<'states' | 'counties' | 'cds', any[]> = { states: [], counties: [], cds: [] };
+let stateMesh: any;
+let zoom: d3.ZoomBehavior<SVGSVGElement, unknown>;
+let curK = 1;
+let W = 960, H = 600;
+
+function initMap(topo: Topology) {
+  const objs = topo.objects as Record<string, GeometryCollection>;
+  features.states = (topojson.feature(topo, objs.states) as any).features;
+  features.counties = (topojson.feature(topo, objs.counties) as any).features;
+  features.cds = (topojson.feature(topo, objs.cds) as any).features.filter((f: any) => !f.properties.id.startsWith('11'));
+  stateMesh = topojson.mesh(topo, objs.states, (a, b) => a !== b);
+  const host = $('map');
+  W = host.clientWidth || 960; H = host.clientHeight || 600;
+  const proj = d3.geoAlbersUsa().fitExtent([[10, 10], [W - 10, H - 10]], { type: 'FeatureCollection', features: features.states } as any);
+  pathGen = d3.geoPath(proj);
+  svg = d3.select(host).append('svg').attr('viewBox', `0 0 ${W} ${H}`);
+  gRoot = svg.append('g');
+  gRoot.append('g').attr('class', 'layer');
+  gRoot.append('path').attr('class', 'state-line');
+  zoom = d3.zoom<SVGSVGElement, unknown>().scaleExtent([1, 40]).on('zoom', ev => {
+    gRoot.attr('transform', ev.transform.toString());
+    curK = ev.transform.k;
+    gRoot.selectAll<SVGPathElement, unknown>('path.geo').attr('stroke-width', (state.view === 'presCounty' ? 0.25 : 0.6) / curK);
+    gRoot.select('path.state-line').attr('stroke-width', 1.4 / curK);
+  });
+  svg.call(zoom);
+  $('zoom-out').addEventListener('click', () => { svg.transition().duration(600).call(zoom.transform, d3.zoomIdentity); select({ kind: 'nation' }); });
+  $<HTMLSelectElement>('color-mode').addEventListener('change', e => { state.colorMode = (e.target as HTMLSelectElement).value as any; colorMap(); });
+  drawLayer();
+}
+
+function layerFor(v: View): 'states' | 'counties' | 'cds' {
+  return v === 'house' ? 'cds' : v === 'presCounty' ? 'counties' : 'states';
+}
+
+function drawLayer() {
+  const layer = layerFor(state.view);
+  const g = gRoot.select<SVGGElement>('g.layer');
+  g.selectAll('path').remove();
+  g.selectAll('path')
+    .data(features[layer])
+    .join('path')
+    .attr('class', 'geo')
+    .attr('d', pathGen as any)
+    .attr('stroke-width', (layer === 'counties' ? 0.25 : 0.6) / curK)
+    .on('mousemove', (ev, f: any) => showTip(ev, layer, f.properties.id))
+    .on('mouseleave', () => ($('tooltip').style.opacity = '0'))
+    .on('click', (_ev, f: any) => {
+      const id = f.properties.id as string;
+      if (layer === 'states') select({ kind: 'state', fips: id });
+      else if (layer === 'cds') select({ kind: 'cd', id });
+      else select({ kind: 'county', id });
+      zoomTo(id.slice(0, 2), layer === 'states' ? null : f);
+    });
+  gRoot.select('path.state-line').attr('d', layer === 'states' ? null : (pathGen(stateMesh) as any)).attr('stroke-width', 1.4 / curK);
+  colorMap();
+}
+
+function zoomTo(fips: string, sub: any) {
+  const f = sub ?? features.states.find(s => s.properties.id === fips);
+  if (!f) return;
+  const target = sub ? features.states.find(s => s.properties.id === fips) : f;
+  const [[x0, y0], [x1, y1]] = pathGen.bounds(target);
+  const k = Math.min(30, 0.85 / Math.max((x1 - x0) / W, (y1 - y0) / H));
+  const t = d3.zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
+  svg.transition().duration(650).call(zoom.transform, t);
+}
+
+const colorMargin = (dShare: number) => (isFinite(dShare) ? d3.interpolateRdBu(0.5 + Math.max(-0.5, Math.min(0.5, (dShare - 0.5) * 1.6))) : '#d7d9de');
+const colorShift = (s: number) => (isFinite(s) ? d3.interpolatePuOr(0.5 - Math.max(-0.5, Math.min(0.5, s * 2.2))) : '#d7d9de');
+const colorElig = d3.scaleSequential(d3.interpolateViridis).domain([0, 1]);
+
+function resultsFor(layer: string, id: string): ContestResult[] {
+  const out: ContestResult[] = [];
+  const geo: GeoKind = layer as GeoKind;
+  const list = byGeo.get(`${geo}:${id}`) ?? [];
+  const office = state.view;
+  for (const c of list) {
+    if (office === 'president' && c.office !== 'president') continue;
+    if (office === 'senate' && c.office !== 'senate') continue;
+    if (office === 'governor' && c.office !== 'governor') continue;
+    if (office === 'house' && c.office !== 'house') continue;
+    if (office === 'presCounty' && c.office !== 'presCounty') continue;
+    const r = state.results.get(c.id);
+    if (r) out.push(r);
+  }
+  return out;
+}
+
+function fillFor(layer: string, id: string): string {
+  const rs = resultsFor(layer, id);
+  if (!rs.length) return '#e4e6eb';
+  if (state.colorMode === 'eligible') return colorElig(rs[0].elig / Math.max(rs[0].adults, 1));
+  if (state.colorMode === 'shift') return colorShift(d3.mean(rs, r => r.dShare - r.actualShare) ?? NaN);
+  if (state.view === 'senate' && rs.length === 2) {
+    const d = rs.filter(r => r.winner === 'D').length;
+    if (d === 1) return '#9b79c9';
+    return colorMargin(d3.mean(rs, r => r.dShare)!);
+  }
+  const r = rs[0];
+  if (r.c.fixed) return r.winner === 'D' ? '#5b86d6' : '#de6b65';
+  return colorMargin(r.dShare);
+}
+
+function colorMap() {
+  if (!gRoot) return;
+  const layer = layerFor(state.view);
+  gRoot.selectAll<SVGPathElement, any>('path.geo')
+    .attr('fill', f => fillFor(layer, f.properties.id))
+    .classed('sel', f => isSelected(layer, f.properties.id));
+  renderLegend();
+}
+
+function isSelected(layer: string, id: string) {
+  const s = state.sel;
+  return (s.kind === 'state' && layer === 'states' && s.fips === id) || (s.kind === 'cd' && layer === 'cds' && s.id === id) || (s.kind === 'county' && layer === 'counties' && s.id === id);
+}
+
+function renderLegend() {
+  const el = $('legend');
+  if (state.colorMode === 'eligible') {
+    el.innerHTML = `Share of adults allowed to vote: <span style="display:inline-block;width:120px;height:9px;background:linear-gradient(90deg,${[0, .25, .5, .75, 1].map(v => colorElig(v)).join(',')});vertical-align:middle;border-radius:3px"></span> 0% → 100%`;
+  } else if (state.colorMode === 'shift') {
+    el.innerHTML = `Shift vs actual: <span style="color:#7a4a00">◀ toward R</span> <span style="display:inline-block;width:120px;height:9px;background:linear-gradient(90deg,${[-.2, -.1, 0, .1, .2].map(v => colorShift(v)).join(',')});vertical-align:middle;border-radius:3px"></span> <span style="color:#4a2a7a">toward D ▶</span>`;
+  } else {
+    el.innerHTML = `Simulated margin: R+30 <span style="display:inline-block;width:140px;height:9px;background:linear-gradient(90deg,${[0.2, 0.35, 0.5, 0.65, 0.8].map(colorMargin).join(',')});vertical-align:middle;border-radius:3px"></span> D+30${state.view === 'senate' ? ' · <span style="color:#9b79c9">■</span> split delegation' : ''} · muted = winner fixed (uncontested)`;
+  }
+}
+
+function showTip(ev: MouseEvent, layer: string, id: string) {
+  const tip = $('tooltip');
+  const rs = resultsFor(layer, id);
+  const name = nameFor(layer, id);
+  let html = `<b>${name}</b>`;
+  for (const r of rs) {
+    html += `<div style="margin-top:4px">${r.c.office === 'senate' ? `Senate ${r.c.year} (class ${r.c.seatClass})` : r.c.office === 'presCounty' ? 'President 2024' : r.c.office === 'president' ? 'President 2024' + (r.c.ev ? ` · ${r.c.ev} EV` : '') : r.c.office === 'governor' ? `Governor ${r.c.year}` : `House ${r.c.year}`}<br>
+      <span class="tt-d">${r.c.dName}</span> vs <span class="tt-r">${r.c.rName}</span><br>
+      Sim: <b>${marginStr(r.dShare)}</b> · actual ${marginStr(r.actualShare)}${r.flipped ? ' · <b>FLIPS</b>' : ''}${r.c.fixed ? ' · fixed' : ''}<br>
+      <span style="opacity:.7">${pct(r.elig / Math.max(r.adults, 1), 0)} of adults may vote · ${fmtM(r.total)} votes</span></div>`;
+  }
+  if (!rs.length) html += `<div style="opacity:.7">${layer === 'counties' && !countiesReady ? 'County data loading…' : 'No results for this area (e.g. Alaska does not report presidential votes by borough).'}</div>`;
+  tip.innerHTML = html;
+  const box = $('map').getBoundingClientRect();
+  tip.style.left = `${Math.min(ev.clientX - box.left + 14, box.width - 290)}px`;
+  tip.style.top = `${ev.clientY - box.top + 50}px`;
+  tip.style.opacity = '1';
+}
+
+function nameFor(layer: string, id: string) {
+  if (layer === 'states') return sets.states.meta.names[sets.states.index.get(id) ?? 0] ?? id;
+  if (layer === 'cds') { const st = STATE_ABBR[id.slice(0, 2)]; const n = +id.slice(2); return `${st}-${n === 0 ? 'AL' : n} (congressional district)`; }
+  const i = sets.counties.index?.get(id);
+  return i !== undefined ? sets.counties.meta.names[i] : id;
+}
+
+// ------------------------------------------------------------------------------- views & selection
+function buildTabs() {
+  const el = $('office-tabs');
+  const tabs: [View, string][] = [['president', 'President (states)'], ['presCounty', 'President (counties)'], ['senate', 'Senate'], ['house', 'House districts'], ['governor', 'Governors']];
+  el.innerHTML = tabs.map(([v, l]) => `<button data-v="${v}">${l}</button>`).join('');
+  el.querySelectorAll<HTMLButtonElement>('button').forEach(b => b.addEventListener('click', () => setView(b.dataset.v as View)));
+  syncTabs();
+}
+function syncTabs() { $('office-tabs').querySelectorAll<HTMLButtonElement>('button').forEach(b => b.classList.toggle('on', b.dataset.v === state.view)); }
+function setView(v: View) {
+  state.view = v;
+  syncTabs();
+  drawLayer();
+  if (v === 'presCounty') run(); else { renderScoreboard(); colorMap(); }
+}
+function select(s: Sel) {
+  state.sel = s;
+  if (s.kind === 'county' && !state.results.has('presCounty-' + s.id)) run();
+  else { colorMap(); renderDetail(); }
+}
+
+// ------------------------------------------------------------------------------- detail panel
+function raceCard(r: ContestResult) {
+  const c = r.c;
+  const title = c.office === 'president' ? `President 2024${c.ev ? ` · ${c.ev} electoral vote${c.ev > 1 ? 's' : ''}` : ''}` : c.office === 'presCounty' ? 'President 2024 (county)' : c.office === 'senate' ? `Senate · ${c.year}${c.seatClass ? ` · class ${c.seatClass}` : ''}` : c.office === 'governor' ? `Governor · ${c.year}` : `House · ${c.year}`;
+  const ds = isFinite(r.dShare) ? r.dShare : 0.5;
+  return `<div class="race-card">
+    <div class="t"><span>${title}</span>${r.flipped ? `<span class="flip" style="background:${r.winner === 'D' ? 'var(--d-soft)' : 'var(--r-soft)'};color:${r.winner === 'D' ? 'var(--d)' : 'var(--r)'}">FLIPS ${r.winner}</span>` : ''}</div>
+    <div class="names"><span class="d">${c.dName} <small>(${c.dLabel})</small></span><span class="r">${c.rName} <small>(${c.rLabel})</small></span></div>
+    <div class="bar"><div class="bd" style="width:${100 * ds}%"></div><div class="br" style="width:${100 * (1 - ds)}%"></div><div class="mid"></div></div>
+    <div class="t"><span>Simulated <b>${marginStr(r.dShare)}</b> (${fmtM(r.total)} votes)</span><span>Actual ${marginStr(r.actualShare)}</span></div>
+    ${c.fixed ? `<div class="fixed">⚠ ${c.fixedReason}</div>` : ''}
+  </div>`;
+}
+
+function composition(contests: ContestResult[]) {
+  // aggregate per-cell simulated votes vs real-world votes
+  const sim = new Float64Array(NCELL), simD = new Float64Array(NCELL), base = new Float64Array(NCELL);
+  for (const r of contests) {
+    const c = r.c;
+    const f = state.factorCache.get(c.geo + c.geoIndex) ?? computeFactors(sets[c.geo], c.geoIndex, state.filters, ctx);
+    const v = engine.cellVotes(c, f, state.filters.fullTurnout);
+    const b = engine.cellVotes(c, engine.baseline(c.geo, c.geoIndex), false);
+    for (let i = 0; i < NCELL; i++) { sim[i] += v.v[i]; simD[i] += v.d[i]; base[i] += b.v[i]; }
+  }
+  const dimsOf = (i: number) => [Math.floor(i / (NE * NA * NS)), Math.floor(i / (NE * NA)) % NS, Math.floor(i / NE) % NA, i % NE];
+  const groups: [string, string[], number][] = [['Race / ethnicity', RACES, 0], ['Age', AGES, 2], ['Education', EDUS, 3], ['Sex', SEXES, 1]];
+  const totS = sim.reduce((a, b) => a + b, 0), totB = base.reduce((a, b) => a + b, 0);
+  let html = `<div class="comp"><div class="comp-legend"><span><i style="background:#c7ccd6"></i>Real 2024 electorate</span><span><i style="background:var(--accent)"></i>Simulated electorate</span><span>· right: group's simulated margin</span></div>`;
+  for (const [title, labels, di] of groups) {
+    html += `<h4>${title}</h4>`;
+    const s = new Float64Array(labels.length), sd = new Float64Array(labels.length), b = new Float64Array(labels.length);
+    for (let i = 0; i < NCELL; i++) { const k = dimsOf(i)[di]; s[k] += sim[i]; sd[k] += simD[i]; b[k] += base[i]; }
+    const max = Math.max(...Array.from(s, v => v / Math.max(totS, 1)), ...Array.from(b, v => v / Math.max(totB, 1)), 0.01);
+    labels.forEach((l, k) => {
+      const ss = s[k] / Math.max(totS, 1), bb = b[k] / Math.max(totB, 1);
+      if (bb < 0.0005 && ss < 0.0005) return;
+      const lean = s[k] > 0 ? sd[k] / s[k] : NaN;
+      html += `<div class="comp-row"><span title="${l}">${l.length > 15 ? l.slice(0, 14) + '…' : l}</span><div class="bars"><div class="b1" style="width:${(100 * bb) / max}%"></div><div class="b2" style="width:${(100 * ss) / max}%"></div></div><span class="lean" style="color:${lean > 0.5 ? 'var(--d)' : 'var(--r)'}">${isFinite(lean) ? marginStr(lean) : ''}</span></div>`;
+    });
+  }
+  return html + '</div>';
+}
+
+function statBlock(rs: ContestResult[], actualVotes: number) {
+  const elig = d3.sum(rs, r => r.elig), adults = d3.sum(rs, r => r.adults), votes = d3.sum(rs, r => r.total);
+  return `<div class="stat-grid">
+    <div class="stat"><div class="v">${fmtM(elig)}</div><div class="l">people allowed to vote (${pct(elig / Math.max(adults, 1), 0)} of adults)</div></div>
+    <div class="stat"><div class="v">${fmtM(votes)}</div><div class="l">simulated votes cast (actual ${fmtM(actualVotes)}, two-party)</div></div>
+  </div>`;
+}
+
+function renderDetail() {
+  const el = $('detail');
+  const s = state.sel;
+  const get = (id: string) => state.results.get(id);
+  if (s.kind === 'nation') {
+    const pres = [...state.results.values()].filter(r => r.c.office === 'president' && r.c.geo === 'states');
+    const t = tally('president');
+    el.innerHTML = `<div class="kicker">Nationwide</div><h2>United States</h2>
+      ${statBlock(pres, d3.sum(pres, r => r.c.actualTotal))}
+      <div class="race-card"><div class="t"><span>Presidential popular vote (2024)</span></div>
+        <div class="names"><span class="d">Harris ${pct(t.pvD / (t.pvD + t.pvR))}</span><span class="r">Trump ${pct(t.pvR / (t.pvD + t.pvR))}</span></div>
+        <div class="bar"><div class="bd" style="width:${(100 * t.pvD) / (t.pvD + t.pvR)}%"></div><div class="br" style="width:${(100 * t.pvR) / (t.pvD + t.pvR)}%"></div><div class="mid"></div></div>
+        <div class="t"><span>Electoral votes: <b class="d">${t.D}</b> – <b class="r">${t.R}</b></span><span>Actual 226–312</span></div></div>
+      <div class="note">Click any state, district or county on the map for its own breakdown. Two-party simulation: third-party votes are left out.</div>
+      <h3 style="font-size:14px;margin:12px 0 0">Who votes in this scenario?</h3>${composition(pres)}`;
+    return;
+  }
+  if (s.kind === 'state') {
+    const fips = s.fips, ab = STATE_ABBR[fips];
+    const list = (byGeo.get(`states:${fips}`) ?? []).map(c => get(c.id)).filter(Boolean) as ContestResult[];
+    const pres = list.filter(r => r.c.office === 'president');
+    const house = [...state.results.values()].filter(r => r.c.office === 'house' && r.c.geoId.startsWith(fips));
+    const hD = house.filter(r => r.winner === 'D').length, hR = house.filter(r => r.winner === 'R').length;
+    const hAD = house.filter(r => r.c.actualWinner === 'D').length;
+    const cdPres = [...state.results.values()].filter(r => r.c.office === 'president' && r.c.geo === 'cds' && r.c.geoId.startsWith(fips));
+    el.innerHTML = `<div class="kicker">State</div><h2>${sets.states.meta.names[sets.states.index.get(fips)!]}</h2>
+      ${statBlock(pres, d3.sum(pres, r => r.c.actualTotal))}
+      ${[...pres, ...cdPres].map(raceCard).join('')}
+      ${list.filter(r => r.c.office === 'senate').sort((a, b) => (a.c.seatClass ?? 0) - (b.c.seatClass ?? 0)).map(raceCard).join('')}
+      ${list.filter(r => r.c.office === 'governor').map(raceCard).join('')}
+      <div class="race-card"><div class="t"><span>U.S. House delegation (2024 races)</span><span>${house.length} seat${house.length > 1 ? 's' : ''}</span></div>
+        <div class="names"><span class="d">D ${hD}</span><span class="r">R ${hR}</span></div>
+        <div class="t"><span>Actual D ${hAD} – R ${house.length - hAD}</span><a href="#" id="see-house">see districts →</a></div></div>
+      ${STRICT_PHOTO_ID_STATES.has(fips) ? `<div class="note">${ab} already requires strict photo ID, so its real results already reflect that.</div>` : ''}
+      <h3 style="font-size:14px;margin:12px 0 0">Who votes here (presidential electorate)?</h3>${composition(pres)}`;
+    el.querySelector('#see-house')?.addEventListener('click', e => { e.preventDefault(); setView('house'); zoomTo(fips, null); });
+    return;
+  }
+  if (s.kind === 'cd') {
+    const list = (byGeo.get(`cds:${s.id}`) ?? []).map(c => get(c.id)).filter(Boolean) as ContestResult[];
+    const h = list.filter(r => r.c.office === 'house');
+    el.innerHTML = `<div class="kicker">Congressional district (119th Congress)</div><h2>${nameFor('cds', s.id)}</h2>
+      ${statBlock(h, d3.sum(h, r => r.c.actualTotal))}
+      ${list.map(raceCard).join('')}
+      <a href="#" id="to-state">← ${sets.states.meta.names[sets.states.index.get(s.id.slice(0, 2))!]}</a>
+      <h3 style="font-size:14px;margin:12px 0 0">Who votes here (House electorate)?</h3>${composition(h)}`;
+    el.querySelector('#to-state')?.addEventListener('click', e => { e.preventDefault(); select({ kind: 'state', fips: s.id.slice(0, 2) }); });
+    return;
+  }
+  const r = get('presCounty-' + s.id);
+  el.innerHTML = `<div class="kicker">County</div><h2>${nameFor('counties', s.id)}</h2>
+    ${r ? statBlock([r], r.c.actualTotal) + raceCard(r) + `<h3 style="font-size:14px;margin:12px 0 0">Who votes here?</h3>${composition([r])}` : `<p>${countiesReady ? 'No 2024 presidential results are reported for this area (Alaska reports by state house district, not borough).' : 'County data loading…'}</p>`}
+    <a href="#" id="to-state">← ${sets.states.meta.names[sets.states.index.get(s.id.slice(0, 2))!]}</a>`;
+  el.querySelector('#to-state')?.addEventListener('click', e => { e.preventDefault(); select({ kind: 'state', fips: s.id.slice(0, 2) }); });
+}
+
+// ------------------------------------------------------------------------------- analysis
+function renderAnalysis() {
+  const el = $('analysis');
+  const all = [...state.results.values()].filter(r => r.c.office !== 'presCounty');
+  const flips = all.filter(r => r.flipped);
+  const short = (r: ContestResult) => {
+    const c = r.c;
+    if (c.office === 'president') return `Pres ${c.geo === 'cds' ? c.label.split('— ')[1] : c.state}`;
+    if (c.office === 'senate') return `Sen ${c.state}${c.seatClass ? '-' + c.seatClass : ''}`;
+    if (c.office === 'governor') return `Gov ${c.state}`;
+    return c.label.replace('House — ', '');
+  };
+  const order = { president: 0, senate: 1, governor: 2, house: 3, presCounty: 4 };
+  flips.sort((a, b) => order[a.c.office] - order[b.c.office] || short(a).localeCompare(short(b)));
+  const chip = (r: ContestResult) => `<span class="chip ${r.winner === 'D' ? 'to-d' : 'to-r'}" data-geo="${r.c.geo}" data-id="${r.c.geoId}" title="${r.c.label}: ${marginStr(r.actualShare)} → ${marginStr(r.dShare)}">${short(r)} → ${r.winner}</span>`;
+  // tipping point
+  const pres = all.filter(r => r.c.office === 'president').sort((a, b) => b.dShare - a.dShare);
+  let cum = 0, tip: ContestResult | undefined;
+  for (const r of pres) { cum += r.c.ev!; if (cum >= 270) { tip = r; break; } }
+  const close = all.filter(r => !r.c.fixed && isFinite(r.dShare)).sort((a, b) => Math.abs(a.dShare - 0.5) - Math.abs(b.dShare - 0.5)).slice(0, 14);
+  const swings = all.filter(r => !r.c.fixed && isFinite(r.dShare)).sort((a, b) => Math.abs(b.dShare - b.actualShare) - Math.abs(a.dShare - a.actualShare)).slice(0, 8);
+  el.innerHTML = `
+    <div class="panel"><h2>Seats that change hands <small>(${flips.length})</small></h2>
+      ${flips.length ? `<div class="flip-list">${flips.map(chip).join('')}</div>` : '<p style="color:var(--ink-3)">None — every race goes the way it actually did. Try removing a group in the filters.</p>'}
+      ${tip ? `<p style="font-size:12.5px;color:var(--ink-2);margin:10px 0 0">Tipping-point state: <b>${tip.c.state}</b> (${marginStr(tip.dShare)}) — the state that delivers the 270th electoral vote when states are ordered by margin.</p>` : ''}
+    </div>
+    <div class="panel"><h2>Closest races in this scenario</h2>
+      <table class="tbl"><tr><th>Race</th><th>Sim</th><th>Actual</th></tr>
+      ${close.map(r => `<tr class="click" data-geo="${r.c.geo}" data-id="${r.c.geoId}"><td>${r.c.label}</td><td>${marginStr(r.dShare)}</td><td>${marginStr(r.actualShare)}</td></tr>`).join('')}</table></div>
+    <div class="panel"><h2>Biggest swings vs. the real result</h2>
+      <table class="tbl"><tr><th>Race</th><th>Actual</th><th>Sim</th><th>Shift</th></tr>
+      ${swings.map(r => { const sh = (r.dShare - r.actualShare) * 200; return `<tr class="click" data-geo="${r.c.geo}" data-id="${r.c.geoId}"><td>${r.c.label}</td><td>${marginStr(r.actualShare)}</td><td>${marginStr(r.dShare)}</td><td style="color:${sh > 0 ? 'var(--d)' : 'var(--r)'}">${sh > 0 ? 'D' : 'R'}+${Math.abs(sh).toFixed(1)}</td></tr>`; }).join('')}</table></div>
+    <div class="panel"><h2>Votes by office <small>(two-party, all races summed)</small></h2>
+      <table class="tbl"><tr><th>Office</th><th>Sim D share</th><th>Actual</th><th>Sim votes</th></tr>
+      ${(['president', 'senate', 'house', 'governor'] as const).map(o => { const t = tally(o); return `<tr><td>${{ president: 'President', senate: 'Senate', house: 'House', governor: 'Governor' }[o]}</td><td>${pct(t.pvD / Math.max(t.pvD + t.pvR, 1))}</td><td>${pct(t.actPvD / (t.actPvD + t.actPvR))}</td><td>${fmtM(t.pvD + t.pvR)}</td></tr>`; }).join('')}</table>
+      <p class="src">Senate and governor races span 2022–2026 (latest race for each seat); House is the 2024 election on the current (119th Congress) map, the one the Census publishes district demographics for.</p></div>`;
+  el.querySelectorAll<HTMLElement>('[data-geo]').forEach(n => n.addEventListener('click', () => {
+    const geo = n.dataset.geo as GeoKind, id = n.dataset.id!;
+    if (geo === 'states') { select({ kind: 'state', fips: id }); zoomTo(id, null); }
+    else if (geo === 'cds') { setView('house'); select({ kind: 'cd', id }); zoomTo(id.slice(0, 2), null); }
+  }));
+}
+
+boot().catch(err => {
+  console.error(err);
+  $('loading').textContent = 'Failed to load data: ' + err;
+});

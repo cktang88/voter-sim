@@ -270,11 +270,13 @@ export interface CellFactors {
   basePop: Float32Array;
   /** shift in Democratic log-odds from changing the group mix inside the cell */
   delta: Float32Array;
+  /** people allowed to vote (not turnout-weighted) */
+  elig: Float32Array;
 }
 
 export interface ModelCtx { base: BaseModel; idIntercepts: Record<string, number> }
 
-function catShares(def: AttrDef, meta: AttrMeta | undefined, set: GeoSet, g: number, r: number, s: number, a: number, e: number, ctx: ModelCtx, f: Filters, stateFips: string, out: Float64Array): boolean {
+export function catShares(def: AttrDef, meta: AttrMeta | undefined, set: GeoSet, g: number, r: number, s: number, a: number, e: number, ctx: ModelCtx, f: Filters, stateFips: string, out: Float64Array): boolean {
   const K = def.cats.length;
   out.fill(0, 0, K);
   switch (def.key) {
@@ -329,7 +331,7 @@ export function activeAttrs(f: Filters): AttrDef[] {
 }
 
 export function computeFactors(set: GeoSet, g: number, f: Filters, ctx: ModelCtx, out?: CellFactors): CellFactors {
-  const res = out ?? { pop: new Float32Array(NCELL), basePop: new Float32Array(NCELL), delta: new Float32Array(NCELL) };
+  const res = out ?? { pop: new Float32Array(NCELL), basePop: new Float32Array(NCELL), delta: new Float32Array(NCELL), elig: new Float32Array(NCELL) };
   const cells = set.cells(g);
   const stateFips = set.meta.ids[g].slice(0, 2);
   const act = activeAttrs(f);
@@ -340,35 +342,37 @@ export function computeFactors(set: GeoSet, g: number, f: Filters, ctx: ModelCtx
   for (let r = 0; r < NR; r++) for (let s = 0; s < NS; s++) for (let a = 0; a < NA; a++) for (let e = 0; e < NE; e++) {
     const i = cellIndex(r, s, a, e);
     const n = cells[i];
-    let mult = 1, delta = 0, baseMult = 0;
+    let mult = 1, delta = 0, baseMult = 0, mult1 = 1;
     const coreOk = f.race[r] && f.sex[s] && f.age[a] && f.edu[e];
     for (let j = 0; j < act.length; j++) {
       const d = act[j];
       if (!catShares(d, metas[j], set, g, r, s, a, e, ctx, f, stateFips, sh)) continue;
       const allowed = d.key === 'voterId' ? [true, false] : f.attrs[d.key];
-      let sS = 0, sB = 0, dS = 0, dB = 0, popB = 0;
+      let sS = 0, sB = 0, dS = 0, dB = 0, popB = 0, s1 = 0, b1 = 0;
       for (let k = 0; k < d.cats.length; k++) {
         const rho = full ? 1 : d.rho[k];
         const w = sh[k] * rho;
         const inBase = d.baseline ? d.baseline.includes(k) : true;
         if (inBase) { sB += w; dB += w * d.lean[k]; popB += sh[k] * (full ? 1 : rho); }
-        if (allowed[k]) { sS += w; dS += w * d.lean[k]; }
+        if (allowed[k]) { sS += w; dS += w * d.lean[k]; s1 += sh[k]; }
+        if (inBase) b1 += sh[k];
       }
       if (d.key === 'citizenship') {
         // absolute: share of the cell's residents who may vote (turnout-weighted)
         baseMult = a === 0 ? 0 : popB;
-        mult *= sS;
+        mult *= sS; mult1 *= s1;
         if (sS > 0 && sB > 0) delta += dS / sS - dB / sB; else if (sS > 0) delta += dS / sS;
       } else {
         if (sB <= 0) continue;
-        mult *= sS / sB;
+        mult *= sS / sB; mult1 *= b1 > 0 ? s1 / b1 : 0;
         if (sS > 0) delta += dS / sS - dB / sB;
       }
     }
-    if (iqActive) mult *= iqShare(e, a, f.iq[0], f.iq[1]);
+    if (iqActive) { const q = iqShare(e, a, f.iq[0], f.iq[1]); mult *= q; mult1 *= q; }
     res.basePop[i] = n * baseMult;
     res.pop[i] = coreOk ? n * mult : 0;
     res.delta[i] = delta;
+    res.elig[i] = coreOk ? n * mult1 : 0;
   }
   return res;
 }

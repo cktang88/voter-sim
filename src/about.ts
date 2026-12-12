@@ -1,0 +1,46 @@
+export const ABOUT_HTML = `
+<h2>How this simulator works</h2>
+<p>Each scenario answers: <i>"If only these people could vote, and they voted the way people like them actually vote where they live, who would have won the most recent race for every office?"</i></p>
+
+<h3>1. Who lives where (U.S. Census Bureau)</h3>
+<ul>
+<li><b>States and congressional districts:</b> American Community Survey (ACS) 2025 1-year estimates, 119th-Congress district lines. <b>Counties:</b> ACS 2020–2024 5-year estimates (the latest that covers every county, with Connecticut's planning regions).</li>
+<li>Every place is split into 360 cells: race/ethnicity (6) × sex (2) × age (6, incl. 16–17) × education (5). The Census publishes race×age, age×education and race×education tables but not the full 3-way table, so the joint table is estimated by <b>iterative proportional fitting</b> to all three.</li>
+<li>Citizenship comes from B05003 (by race, sex, age). It is then raked so each place's adult citizens match the Census's published <b>citizen voting-age population</b> by age (B29001) and by education (B29002). Checked against those tables: statewide education mix within 0.2 points, district-level within 0.8 points.</li>
+<li>Sixteen further characteristics come from Census tables crossed by sex and/or age: income (B19037), poverty (B17001), employment & occupation (B23001, C24010), veteran status (B21001), marital status (B12002), disability (B18101), health insurance (B27001), language (B16004), homeownership (B25007), internet (B28005), recent moves (B07001), Hispanic origin (B03001), Asian origin (B02015) and college major (C15010). Within a cell they are assumed independent of each other.</li>
+<li>When small groups are suppressed in a district's 1-year tables, the state's ratio is used.</li>
+</ul>
+
+<h3>2. Who actually voted and how (the election results)</h3>
+<ul>
+<li><b>President:</b> 2024, by state (FEC official), Maine/Nebraska districts, and county (official county returns; Alaska does not report by borough).</li>
+<li><b>Senate:</b> the most recent election for each of the 100 seats — 2026 (class 2 + Ohio and Florida specials), 2024 (class 1), 2022 (rest of class 3; Georgia's runoff).</li>
+<li><b>Governors:</b> the most recent election in each state (2023–2026).</li>
+<li><b>House:</b> the 2024 election on the 119th-Congress map (House Clerk official statistics). Several states redrew their maps for 2026, and the Census has not yet published demographics for those new districts, so the 2024 races on the current published lines keep demographics and results consistent.</li>
+</ul>
+
+<h3>3. The voter model</h3>
+<ul>
+<li>A national turnout model and a national Democratic-vs-Republican preference model use race, sex, age, education and a white×college interaction. They are fitted to 2024 group figures (Census CPS turnout by group; Pew validated-voter, Catalist and VoteCast vote shares).</li>
+<li><b>Calibration:</b> for every race in every place, two numbers are solved: a turnout shift so the modeled electorate casts the real number of votes, and a partisan shift so it reproduces the real result exactly. The local partisan shift applies more to white voters than to Black and Hispanic voters, reflecting racially polarized voting (e.g. white Mississippians are far more Republican than white Vermonters; Black voters are strongly Democratic in both).</li>
+<li>With no filters, every one of the ~3,700 races reproduces its real result exactly.</li>
+<li><b>Filters</b> remove people from each cell. Characteristics with a known partisan or turnout tilt (e.g. veterans lean R, renters lean D, Cuban-Americans lean R) adjust the leftover voters' lean and turnout relative to otherwise-identical people.</li>
+</ul>
+
+<h3>4. Modeled (not measured) inputs — treat with care</h3>
+<ul>
+<li><b>Legal status of non-citizens</b> (green card / temporary visa / undocumented): the ACS only asks citizen vs non-citizen. The split uses DHS and Pew estimates (≈48% / 10% / 42% nationally, varying by race). Non-citizen turnout is assumed below naturalized citizens'.</li>
+<li><b>Voter ID:</b> shares lacking strict photo ID (~9%), proof of citizenship (~9%, Brennan Center 2024) and passports (~50%). Lacking an ID is more common for Black, Hispanic, young, elderly and less-educated citizens. States that already have strict photo-ID laws aren't double-counted. People can respond by getting IDs, so these effects are an upper bound.</li>
+<li><b>IQ</b> and <b>top-100 university</b> status are not Census items. They are modeled from education (see the filter notes).</li>
+<li>Group leans for the extra characteristics are approximate conditional effects from survey research.</li>
+</ul>
+
+<h3>5. Limits</h3>
+<ul>
+<li>It is a two-candidate model: third-party votes are left out, and candidates and campaigns are held fixed. Changing the electorate in real life would change who runs and what they say.</li>
+<li>People in a group are assumed to vote like the real voters of that group in the same place.</li>
+<li>Uncontested races and races between two members of the same party can't flip, so their winners are held fixed.</li>
+<li>ACS estimates have sampling error, especially for small groups in small places.</li>
+</ul>
+<p style="color:#8a91a0;font-size:12px">Data built by scripts in <code>scripts/census</code> and <code>scripts/elections</code>. Results are a model, not a forecast.</p>
+`;
