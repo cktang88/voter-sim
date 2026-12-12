@@ -32,7 +32,7 @@ print()
 print("Value distributions (all candidates):")
 print()
 for f in ["gender", "race", "incumbent", "veteran", "trumpEndorsed", "priorOffice"]:
-    c = Counter(str(v[f]) for v in data.values())
+    c = Counter(repr(v[f]) for v in data.values())
     print(f"- {f}: " + ", ".join(f"{k} {n}" for k, n in c.most_common()))
 c = Counter(x for v in data.values() for x in v["caucuses"])
 print("- caucuses: " + ", ".join(f"{k} {n}" for k, n in c.most_common()))

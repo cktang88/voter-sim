@@ -324,6 +324,9 @@ def classify_office(h):
         if re.search(r"(Supreme Court|Court of Appeals)", h) and not re.search(r"Supreme Court of (%s)$|(%s) Supreme Court" % (STATE_RX, STATE_RX), h):
             return None
         return "Statewide"
+    if re.search(r"^(%s) (State )?(Superintendent of Public Instruction|Superintendent|Treasurer|Auditor|Comptroller|"
+                 r"Secretary of State|Attorney General|Commissioner of Agriculture|Insurance Commissioner)" % STATE_RX, h):
+        return "Statewide"
     if re.search(r"(Railroad Commission|Public Service Commission|Corporation Commission|Board of Education of)", h) and \
             re.search(STATE_RX, h) and "district" not in h.lower():
         return "Statewide"
@@ -580,9 +583,18 @@ def main():
                 for rx, cl in CAT_OFFICE:
                     if cl and re.search(rx, ct) and (best is None or RANK[cl] > RANK[best]):
                         best = cl
-            if best:
+            if best and offs:
+                # the infobox lists only offices taken after this race; undated category may be that later office
+                best = None
+                note.append("priorOffice unknown: only post-race offices in infobox, categories undated")
+            elif best:
                 note.append("priorOffice from categories (undated)")
-        if best is None and htm:
+            elif offs:
+                best = "None"
+                note.append("only post-race offices")
+            if best is None and offs:
+                rec["priorOffice"] = None
+        if best is None and htm and not any("priorOffice unknown" in n for n in note):
             best = "None"
         if c["office"] == "president" and c["name"] == "Donald Trump":
             best = None  # only prior office is the presidency itself, which has no category in the schema

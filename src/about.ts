@@ -77,7 +77,10 @@ ${partialTable()}
 <li>Senate and governor results mix election years; the "votes" line on those scoreboards sums different cycles.</li>
 </ul>
 
-<h3>7. Other limits</h3>
+<h3>7. Grouping winners by politician traits</h3>
+<p>“Group winners by” re-tallies the same simulated winners by a trait of the person who wins each race: ideology (Voteview DW-NOMINATE), gender, race/ethnicity, generation, incumbency, military service, previous office, House caucus, or Trump endorsement. Filters change <i>which</i> candidate wins; the grouping only changes how the winners are counted and coloured. Each race is still modeled as its top Democratic-side candidate against its top Republican-side candidate, so a different primary winner is never simulated.</p>
+<p>The traits (1,150 candidates) come from congress-legislators, Voteview and Wikipedia. Winners are almost fully covered; about half of House losers have no Wikipedia article, so a flip to an obscure challenger often shows as “No data”. DW-NOMINATE exists only for people who have voted in Congress. Race for members of Congress is coded White when the person is on none of the official minority-member lists, which is an inference from absence. The Trump-endorsement list is incomplete for 2024 House races, so those are left blank rather than marked “not endorsed”.</p>
+<h3>8. Other limits</h3>
 <ul>
 <li>It is a two-candidate model: third-party votes are left out, and candidates and campaigns are held fixed. Changing the electorate in real life would change who runs and what they say.</li>
 <li>Uncontested races and races between two members of the same party can't flip, so their winners are held fixed.</li>
