@@ -283,14 +283,122 @@ def fit_conditionals(o):
     return out
 
 
+def predict_conditional(m, X):
+    """Reproduce a conditional model's predictions from the JSON coefficients (softmax)."""
+    eta = np.tile(np.array(m['intercept']), (len(X), 1))
+    for f, c in m['coef'].items():
+        eta += np.outer(X[f].values, np.array(c))
+    eta -= eta.max(axis=1, keepdims=True)
+    e = np.exp(eta)
+    return e / e.sum(axis=1, keepdims=True)
+
+
+def grid_tables(cond):
+    """Model-A predictions on the full race(6) x sex(2) x age(5 adult bands) x edu(5) grid."""
+    import itertools
+    g = pd.DataFrame(list(itertools.product(range(6), range(2), range(5), range(5))), columns=CELL)
+    X = cond_design(g, 'A')
+    out = {}
+    for a, mm in cond.items():
+        P = predict_conditional(mm['A'], X)
+        out[a] = {'classes': mm['A']['classes'], 'p': np.round(P, 4).tolist()}
+    return out
+
+
+SCHEMA = {
+    'overview': 'Estimates from the Cooperative Election Study (CES) 2024 Common Content, Harvard Dataverse doi:10.7910/DVN/X11EP6 '
+                '(file CCES24_Common_OUTPUT_vv_topost_final.csv, TargetSmart vote validation). Produced by '
+                'scripts/research/ces2024_analysis.py (recodes in scripts/research/ces_recode.py). All numbers are computed '
+                'from the microdata, not remembered.',
+    'categories': 'Exact category labels for every variable; the integer code of a category = its index in the list. '
+                  'See ces_recode.py for the mapping from CES source codes.',
+    'samples': 'vote model: post-wave respondents with a validated 2024 general-election vote record (TS_g2024 1-6) who '
+               'reported Harris or Trump (CC24_410, falling back to pre-wave early-vote report CC24_364a), weighted by '
+               'vvweight_post. Turnout model: U.S. citizens (cit1=1) who took the post wave, weighted by commonpostweight; '
+               'voted = validated record (unmatched respondents count as non-voters, CES guide option 1). Respondents with '
+               'gender other than male/female (0.9%) are excluded from all models.',
+    'cell_controls': 'Every lean/turnout regression contains intercept + main effects AND all two-way interactions of '
+                     'race(6) x sex(2) x age(5: 18-24,25-34,35-44,45-64,65+) x edu(5) (includes white x college), plus state '
+                     'fixed effects (inputstate). Coefficients therefore are shifts relative to otherwise-identical people in '
+                     'the same cell and state.',
+    'lean_main': 'Partial effects on log-odds of Harris (vs Trump) two-party vote from ONE weighted logit with cell+state '
+                 'controls and ALL attributes in MAIN jointly. Per attribute: coef (vs reference category; reference=0), se '
+                 '(HC0 sandwich, weights normalised to mean 1; ignores design effects, so treat as lower bounds), '
+                 'coef_centered (coef minus its share-weighted mean among voters), share_in_fit_sample (weighted share of '
+                 'each category among the regression sample).',
+    'lean_main_plus_media': 'Same as lean_main with news interest, social-media use and Fox News viewing added (these are '
+                            'largely consequences of partisanship; use only for those attributes themselves).',
+    'lean_single': 'Single-attribute conditional gap: cell+state controls + that attribute alone. Absorbs effects of correlated '
+                   'attributes. Use these if the simulator applies an attribute in isolation (independent of other '
+                   'attributes); use lean_main if attributes are jointly imputed on the same records (PUMS).',
+    'turnout_main / turnout_single / turnout_main_plus_media': 'Same structures for log-odds of validated turnout among citizens.',
+    'turnout_ratio_*': 'Average-marginal turnout by category, from the joint turnout model: p_in_sample (CES turnout level, '
+                       'weighted mean 0.605), p_calibrated (intercept shifted so overall turnout = 0.64, the approximate actual '
+                       '2024 VEP turnout), ratio_vs_ref_calibrated, rho_norm_calibrated = p_calibrated / share-weighted mean '
+                       '(directly usable as relative turnout rho, mean 1 over citizens).',
+    'raw': 'Descriptive weighted Harris two-party share among validated voters and validated turnout among citizens, by category, no controls.',
+    'sanity': '[share, n] weighted Harris two-party share for selected groups (compare with published figures in REPORT.md).',
+    'conditional_models': 'Multinomial logits P(attribute | predictors) for imputation. sklearn LogisticRegression (lbfgs, '
+                          'softmax over ALL classes, L2 C=1 on weights normalised to mean 1 -> light smoothing; intercept unpenalised). '
+                          'Prediction: eta_k = intercept[k] + sum_f x_f * coef[f][k]; P_k = exp(eta_k)/sum_j exp(eta_j). '
+                          'Binary attributes are expressed with a zero first row so the same formula applies. Model A uses '
+                          'predictor encoding A; model B uses A + B. Fit on all adults 18+ (citizens and non-citizens), weight '
+                          'commonweight (commonpostweight for gun, a post-wave item). Model B dropped income refusers. '
+                          'observed_shares vs mean_predicted is an in-sample check.',
+    'predictor_encoding': {
+        'A': {'race[k]': 'k=1..5 dummy (ref 0 White non-Hispanic); race codes per categories.race',
+              'sex[1]': 'female', 'age[k]': 'k=1..4 dummies for 25-34,35-44,45-64,65+ (ref 18-24)',
+              'edu[k]': 'k in {0,2,3,4} dummies (ref 1 = HS/GED)',
+              'race[k]:college': 'race dummy x college (college = edu>=3, BA or more)',
+              'age[k]:college': 'age dummy x college', 'sex[1]:college': 'female x college'},
+        'B': {'income[k]': 'k in {0,1,3,4,5,6} household/family income bucket dummies (ref 2 = $50-75k); buckets per categories.income',
+              'marital[k]': 'k in {0,2,3} (ref 1 married; domestic partnership counted as never married)',
+              'region[k]': 'k in {0,1,3} Census region dummies (ref 2 South); 0 NE 1 MW 2 S 3 W',
+              'renter': '1 if not owner (renting or other arrangement)', 'veteran': '1 if veteran or currently serving'},
+        '16-17 year-olds': 'CES samples 18+. For 16-17 use the 18-24 row (all age dummies 0), and for model B use the '
+                           "parents' household income; marital=never married, veteran=0.",
+    },
+    'grid_A': 'Model A evaluated on all 300 cells; p[i] row order: i = ((race*2 + sex)*5 + age)*5 + edu with the adult age '
+              'index 0..4 (= sim age index 1..5). Each row sums to 1 over classes.',
+    'recommended_for_sim': 'Convenience table: for each attribute, lean = lean_main.coef_centered (partial) and '
+                           'lean_single_centered, rho = turnout_ratio_main.rho_norm_calibrated.',
+    'caveats': ['CES is an opt-in online panel weighted to the adult population; validated turnout (0.605 among citizens) '
+                'is below actual (~0.64) partly because unmatched registrants count as non-voters.',
+                'Income: CES asks FAMILY income in brackets that do not match ours; 20-30k and 70-80k brackets were split '
+                'between neighbouring buckets at random (50/50, seeded).',
+                'Work: CES asks industry, not occupation; categories are industry groups for the employed, not the '
+                'simulator occupation classes.',
+                'Standard errors ignore the weighting design effect (~1.5-2x variance); coefficients with |coef|<2 se are noise.',
+                'Partial coefficients for strongly overlapping categories (religion, born-again, attendance) split a shared '
+                'religious-conservatism effect; their SUM for typical combinations is better determined than each one.'],
+}
+
+
+def recommended(res):
+    rec = {}
+    for a in MAIN + MEDIA_ATTRS:
+        src = 'main' if a in MAIN else 'main_plus_media'
+        L, S = res[f'lean_{src}'][a], res['lean_single'][a]
+        sh = np.array(L['share_in_fit_sample'])
+        sc = np.array(S['coef'])
+        rec[a] = {'categories': L['categories'], 'lean_partial': L['coef_centered'],
+                  'lean_single': np.round(sc - (sh * sc).sum(), 3).tolist(),
+                  'rho': res[f'turnout_ratio_{src}'][a]['rho_norm_calibrated']}
+    return rec
+
+
 def main():
     src, dst = sys.argv[1], sys.argv[2]
     o = recode(src)
     res, v, t = run_regressions(o)
     cond = fit_conditionals(o)
-    res['conditional_models'] = cond
+    out = {'schema': SCHEMA, 'categories': CATS, 'samples': res.pop('samples'),
+           'recommended_for_sim': recommended(res)}
+    out.update(res)
+    out['conditional_models'] = cond
+    out['grid_A'] = grid_tables(cond)
     with open(dst, 'w') as f:
-        json.dump(res, f, indent=1)
+        json.dump(out, f, indent=1)
     print('wrote', dst)
 
 

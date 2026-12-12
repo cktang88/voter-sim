@@ -196,7 +196,7 @@ function buildFilters() {
   }
   const head = document.createElement('div');
   head.className = 'ballot-head';
-  head.innerHTML = `<h2>Who can vote? ${info('Untick a group to take away its vote, or open “Vote weights” to make its votes count more or less. The percentage beside each option is that group’s share of U.S. adults (16+ for age). “Modeled” marks data the Census does not collect.')}</h2>
+  head.innerHTML = `<h2>Who can vote? ${info('Untick a group to take away its vote, or open “Vote weights” to make its votes count more or less. The percentage beside each option is that group’s share of U.S. adults (16+ for age). “Modeled” marks data the Census does not collect. Stacked filters are counted jointly from 554,000 Census person records, so overlapping traits (e.g. poverty and renting) are not double counted. See “How it works”.')}</h2>
     <p>Mark the groups allowed to vote.</p><div class="changes" id="changes"></div>`;
   root.appendChild(head);
   head.querySelector('#changes')!.addEventListener('click', ev => {
@@ -415,7 +415,7 @@ function buildPresets() {
     run();
   });
   $('reset').addEventListener('click', () => { state.filters = defaultFilters(); sel.value = ''; run(); });
-  $('about-btn').addEventListener('click', () => { $('about-content').innerHTML = ABOUT_HTML; $('about').classList.remove('hidden'); });
+  $('about-btn').addEventListener('click', () => { $('about-content').innerHTML = ABOUT_HTML(); $('about').classList.remove('hidden'); });
   $('about-close').addEventListener('click', () => $('about').classList.add('hidden'));
   $('about').addEventListener('click', e => { if (e.target === $('about')) $('about').classList.add('hidden'); });
 }

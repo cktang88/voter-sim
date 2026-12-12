@@ -1,4 +1,16 @@
-export const ABOUT_HTML = `
+import { ATTRS } from './model';
+import PARTIALS from './partials.json';
+
+const P = PARTIALS as Record<string, { lean: number[]; rho: number[]; rawLean: number[]; rawRho: number[] }>;
+const gap = (v: number[], a: number, b: number) => { const x = (v[a] - v[b]) * 50; return (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(0); };
+// a few illustrative rows: [attribute, category, reference category]
+const ROWS: [string, number, number][] = [['income', 0, 4], ['poverty', 0, 1], ['homeowner', 1, 0], ['marital', 0, 1], ['insurance', 1, 0], ['veteran', 0, 1], ['language', 2, 0], ['hispOrigin', 2, 0]];
+const partialTable = () => `<table class="tbl"><tr><th>Group (vs. reference)</th><th>Gap on its own (approx.)</th><th>Holding the others fixed</th></tr>${ROWS.map(([k, a, b]) => {
+  const d = ATTRS.find(x => x.key === k)!, q = P[k];
+  return q ? `<tr><td>${d.cats[a]} <span style="color:var(--ink-3)">vs ${d.cats[b]}</span></td><td>${gap(q.rawLean, a, b)} pts</td><td>${gap(q.lean, a, b)} pts</td></tr>` : '';
+}).join('')}</table>`;
+
+export const ABOUT_HTML = () => `
 <h2>How this simulator works</h2>
 <p>Each scenario answers: <i>"If only these people could vote, and they voted the way people like them actually vote where they live, who would have won the most recent race for every office?"</i></p>
 
@@ -28,7 +40,23 @@ export const ABOUT_HTML = `
 <li><b>Filters</b> remove people from each cell. Characteristics with a known partisan or turnout tilt (e.g. veterans lean R, renters lean D, Cuban-Americans lean R) adjust the leftover voters' lean and turnout relative to otherwise-identical people.</li>
 </ul>
 
-<h3>4. Modeled (not measured) inputs — treat with care</h3>
+<h3>4. Correlated traits: how double counting is avoided</h3>
+<p>Traits travel together. Graduate-degree holders are older and richer; people in poverty mostly also have low incomes, rent, and are more often uninsured; non-citizens are younger, poorer and more likely to speak Spanish at home. Multiplying separate percentages ("30% of this group rent × 12% are poor") would treat those as independent and get stacked filters badly wrong. The simulator handles this in three layers:</p>
+<ol>
+<li><b>Race × sex × age × education are one joint table</b> (360 cells per place), fitted by iterative proportional fitting to the Census's three-way cross-tables, never multiplied from separate margins. Citizenship is estimated for each of those cells and raked to the Census's citizen counts by age and by education.</li>
+<li><b>Every other Census trait is counted jointly from person records.</b> The app carries a 554,000-person weighted sample of the ACS 2024 Public Use Microdata (PUMS), each record with all its traits at once. Every time a filter changes, it re-counts, for each state and each of the 360 cells, the share of real people who pass <i>all</i> active filters together (turnout-weighted) and how their lean differs. That replaces two shortcuts: (a) the geography tables give income, poverty, renting etc. only by age, not by education or race, so the microdata substitutes the cell-specific distribution (e.g. far more graduate-degree holders earn $150k+ than the age-only tables imply); (b) overlap between stacked filters is measured, not assumed away. Small state × cell groups are shrunk toward the national value for that cell (30 records' worth). Counties and districts keep their own local Census distributions, with the state's correlation structure layered on top.</li>
+<li><b>Partisan leans are partial effects.</b> Survey gaps such as "renters vote more Democratic than owners" partly reflect income, age and marital status. Those single-trait gaps are converted into mutually adjusted effects by backfitting on the microdata, so that the combined effects reproduce every single-trait gap without counting shared parts twice (same for turnout). Some examples, in two-party margin points within otherwise-identical race/sex/age/education cells:</li>
+</ol>
+${partialTable()}
+<p><b>Why it matters, three checks</b> (whole U.S., 2024 presidential electorate):</p>
+<ul>
+<li>Excluding people in poverty <i>and</i> under $25k <i>and</i> renters: independent multiplication leaves 84M voters; counting real overlapping people leaves 110M.</li>
+<li>Graduate degree <i>and</i> household income $150k+: 7.5M voters if income were independent of education; 14M counting jointly.</li>
+<li>Married homeowners only: 58M independent vs 73M joint.</li>
+</ul>
+<p>Still assumed independent within a race×sex×age×education cell: IQ, top-100 university attendance and voter-ID possession (modeled, not in the microdata), and attributes are assumed to have the same correlation structure within a state as statewide. The legal-status split of non-citizens varies by race and age (few undocumented immigrants are 65+), not by income or language.</p>
+
+<h3>5. Modeled (not measured) inputs — treat with care</h3>
 <ul>
 <li><b>Legal status of non-citizens</b> (green card / temporary visa / undocumented): the ACS only asks citizen vs non-citizen. The split uses DHS and Pew estimates (≈48% / 10% / 42% nationally, varying by race). Non-citizen turnout is assumed below naturalized citizens'.</li>
 <li><b>Voter ID:</b> shares lacking strict photo ID (~9%), proof of citizenship (~9%, Brennan Center 2024) and passports (~50%). Lacking an ID is more common for Black, Hispanic, young, elderly and less-educated citizens. States that already have strict photo-ID laws aren't double-counted. People can respond by getting IDs, so these effects are an upper bound.</li>
@@ -36,7 +64,7 @@ export const ABOUT_HTML = `
 <li>Group leans for the extra characteristics are approximate conditional effects from survey research.</li>
 </ul>
 
-<h3>5. Limits</h3>
+<h3>6. Limits</h3>
 <ul>
 <li>It is a two-candidate model: third-party votes are left out, and candidates and campaigns are held fixed. Changing the electorate in real life would change who runs and what they say.</li>
 <li>People in a group are assumed to vote like the real voters of that group in the same place.</li>
