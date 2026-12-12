@@ -5,7 +5,8 @@ import houseData from '../data/elections/house.json';
 import presState from '../data/elections/president_state.json';
 import { NCELL, NR, NS, NA, NE, ABBR_FIPS } from './data';
 import type { GeoSet } from './data';
-import { computeFactors, defaultFilters, localShift, sigmoid, STATE_RACE_PREF, STATE_RACE_TURN, turnAgeCoef } from './model';
+import { computeFactors, defaultFilters, sigmoid, STATE_RACE_PREF, STATE_RACE_TURN, turnAgeCoef } from './model';
+import EI from './ei_params.json';
 import type { CellFactors, Filters, ModelCtx } from './model';
 
 export type Office = 'president' | 'senate' | 'governor' | 'house' | 'presCounty';
@@ -37,6 +38,8 @@ export interface Contest {
   notes?: string;
   // calibration
   tau: number; delta: number;
+  /** how this place's partisan shift is shared among races (ecological inference; see fit_ei.ts) */
+  k: number[];
 }
 
 const isDside = (c: Cand) => c.party === 'D' || c.party === 'DFL' || c.caucus === 'D';
@@ -89,7 +92,7 @@ export function buildContests(sets: Record<GeoKind, GeoSet>, countyResults?: Rec
       id: `${office}-${geoId}${extra.seatClass ? '-' + extra.seatClass : ''}`, office, geo, geoId, geoIndex: idx, state: r.state,
       label: '', year: r.year, dName: sd.dName, rName: sd.rName, dLabel: sd.dLabel, rLabel: sd.rLabel,
       actualD: sd.d, actualR: sd.rr, actualTotal: sd.total, actualWinner: wp, fixed: sd.fixed, fixedReason: sd.why,
-      winnerName: r.winner, notes: r.notes, tau: 0, delta: 0, ...extra,
+      winnerName: r.winner, notes: r.notes, tau: 0, delta: 0, k: [1, 1, 1, 1, 1, 1], ...extra,
     });
   };
   for (const s of presState.states as any[]) {
@@ -156,7 +159,7 @@ export class Engine {
       const p = f.pop[i];
       if (p <= 0) continue;
       v[i] = p * (fullTurnout ? 1 : sigmoid(T[i] + c.tau + f.todds[i]));
-      d[i] = v[i] * sigmoid(P[i] + localShift(damp[i], c.delta) + f.delta[i]);
+      d[i] = v[i] * sigmoid(P[i] + c.k[damp[i]] * c.delta + f.delta[i]);
     }
     return { v, d };
   }
@@ -207,7 +210,21 @@ export class Engine {
       if (v > target) hi = mid; else lo = mid;
     }
     c.tau = (lo + hi) / 2;
-    // 2) partisan shift so the modeled two-party Democratic share matches the actual result
+    // 2) how a local partisan shift is shared among races: posterior mean under the fitted EI prior,
+    //    k_r = lambda_r (a.lambda) + sigma_r^2 a_r, with a_r = race r's share of votes x mean p(1-p)
+    const a = new Array(NR).fill(0);
+    let vt = 0;
+    for (let i = 0; i < NCELL; i++) {
+      if (f.basePop[i] <= 0) continue;
+      const w = f.basePop[i] * sigmoid(T[i] + c.tau), p = sigmoid(P[i]);
+      vt += w; a[this.dampByCell[i]] += w * p * (1 - p);
+    }
+    let al = 0;
+    for (let r = 0; r < NR; r++) { a[r] /= Math.max(vt, 1e-9); al += a[r] * EI.lambda[r]; }
+    const k = a.map((ar, r) => EI.lambda[r] * al + EI.sigma[r] * EI.sigma[r] * ar);
+    const km = Math.max(...k, 1e-9);
+    c.k = k.map(x => x / km);
+    // 3) partisan shift so the modeled two-party Democratic share matches the actual result
     const share = c.actualD / Math.max(c.actualD + c.actualR, 1e-9);
     const tgt = Math.min(Math.max(share, 0.005), 0.995);
     lo = -40; hi = 40;
@@ -216,7 +233,7 @@ export class Engine {
       for (let i = 0; i < NCELL; i++) {
         if (f.basePop[i] <= 0) continue;
         const w = f.basePop[i] * sigmoid(T[i] + c.tau);
-        v += w; d += w * sigmoid(P[i] + localShift(this.dampByCell[i], mid));
+        v += w; d += w * sigmoid(P[i] + c.k[this.dampByCell[i]] * mid);
       }
       if (d / v > tgt) hi = mid; else lo = mid;
     }
@@ -231,7 +248,7 @@ export class Engine {
     if (!t || !p) {
       const { T, P } = this.surfaces(c), damp = this.dampByCell;
       t = new Float32Array(NCELL); p = new Float32Array(NCELL);
-      for (let i = 0; i < NCELL; i++) { t[i] = T[i] + c.tau; p[i] = P[i] + localShift(damp[i], c.delta); }
+      for (let i = 0; i < NCELL; i++) { t[i] = T[i] + c.tau; p[i] = P[i] + c.k[damp[i]] * c.delta; }
       this.turnCache.set(c.id, t); this.prefCache.set(c.id, p);
     }
     return { t, p };

@@ -1,0 +1,29 @@
+{
+ "note": "Fitted by scripts/model/fit_ei.ts on 2024 presidential county results",
+ "races": [
+  "White",
+  "Black",
+  "Hispanic",
+  "Asian",
+  "Native American",
+  "Other"
+ ],
+ "lambda": [
+  0.5863,
+  0.1759,
+  0.664,
+  0.0714,
+  0.1218,
+  0.123
+ ],
+ "sigma": [
+  0.1516,
+  0.498,
+  0.1482,
+  0.2407,
+  1.3031,
+  0.2529
+ ],
+ "nugget": 0,
+ "counties": 3088
+}

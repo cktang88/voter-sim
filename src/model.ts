@@ -221,17 +221,6 @@ export const PREF_TARGETS = {
   /** education among WHITE voters (other groups' education gradients come from CES 2024) */
   whiteEdu: [0.31, 0.30, 0.37, 0.52, 0.60],
 };
-/** how much of a place's local partisan shift applies to each race (racially polarized regions) */
-export const RACE_SHIFT_DAMP = [1.0, 0.35, 0.7, 0.6, 0.8, 0.8];
-/**
- * Bound on how far a race's local preference may drift from its state level (log-odds), applied as a
- * smooth saturation cap*tanh(damp*delta/cap). Without it, a county that votes very differently from its
- * state pushes the whole gap onto white voters (e.g. 59% D whites in Holmes Co., MS). Once a group hits its
- * plausible bound, the remaining gap is absorbed by the groups whose local vote actually drives it.
- */
-export const RACE_SHIFT_CAP = [0.8, 1.5, 2.5, 2.0, 2.5, 2.0];
-export const localShift = (r: number, delta: number) => RACE_SHIFT_CAP[r] * Math.tanh((RACE_SHIFT_DAMP[r] * delta) / RACE_SHIFT_CAP[r]) + 0.08 * delta; // small unbounded part keeps every result reachable
-
 export interface BaseModel { turnLogit: Float64Array; prefLogit: Float64Array; coefs: Record<string, number[]> }
 
 /** State x race offsets (CES 2024, ridge-shrunk toward national race effects): preference and turnout log-odds. */
