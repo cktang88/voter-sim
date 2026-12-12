@@ -27,6 +27,21 @@ export class GeoSet {
   /** citizenship shares [race][sex][minor/adult][native, naturalized, noncitizen] */
   cit(g: number): Float32Array { const o = g * this.meta.stride + this.meta.layout.cit[0]; return this.buf.subarray(o, o + this.meta.layout.cit[1]); }
   /** [native, naturalized, non-citizen] shares for one cell; adult citizenship raked to published CVAP by age & education */
+  private citCache = new Map<number, Float32Array>();
+  /** cached [cell][native, naturalized, non-citizen] */
+  citizenshipTable(g: number): Float32Array {
+    let t = this.citCache.get(g);
+    if (t) return t;
+    t = new Float32Array(NCELL * 3);
+    const tmp = [0, 0, 0];
+    for (let r = 0; r < NR; r++) for (let s = 0; s < NS; s++) for (let a = 0; a < NA; a++) for (let e = 0; e < NE; e++) {
+      this.citizenship(g, r, s, a, e, tmp);
+      const i = cellIndex(r, s, a, e) * 3;
+      t[i] = tmp[0]; t[i + 1] = tmp[1]; t[i + 2] = tmp[2];
+    }
+    this.citCache.set(g, t);
+    return t;
+  }
   citizenship(g: number, r: number, s: number, a: number, e: number, out: Float64Array | number[]) {
     const cit = this.cit(g), cb = ((r * NS + s) * 2 + (a === 0 ? 0 : 1)) * 3;
     const n = cit[cb], z = cit[cb + 1];

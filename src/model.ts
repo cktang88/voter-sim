@@ -282,8 +282,9 @@ export function catShares(def: AttrDef, meta: AttrMeta | undefined, set: GeoSet,
   out.fill(0, 0, K);
   switch (def.key) {
     case 'citizenship': {
-      set.citizenship(g, r, s, a, e, out);
-      const x = out[2], sp = NONCIT_SPLIT[r];
+      const ct = set.citizenshipTable(g), ci = cellIndex(r, s, a, e) * 3;
+      out[0] = ct[ci]; out[1] = ct[ci + 1];
+      const x = ct[ci + 2], sp = NONCIT_SPLIT[r];
       out[2] = x * sp[0]; out[3] = x * sp[1]; out[4] = x * sp[2];
       return true;
     }

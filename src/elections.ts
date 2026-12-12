@@ -195,14 +195,27 @@ export class Engine {
   }
 
   /** Votes for one contest given filter factors for its geography. */
+  private turnCache = new Map<string, Float32Array>();
+  private prefCache = new Map<string, Float32Array>();
+  private contestArrays(c: Contest) {
+    let t = this.turnCache.get(c.id), p = this.prefCache.get(c.id);
+    if (!t || !p) {
+      const T = this.ctx.base.turnLogit, P = this.ctx.base.prefLogit, damp = this.dampByCell;
+      t = new Float32Array(NCELL); p = new Float32Array(NCELL);
+      for (let i = 0; i < NCELL; i++) { t[i] = sigmoid(T[i] + c.tau); p[i] = P[i] + damp[i] * c.delta; }
+      this.turnCache.set(c.id, t); this.prefCache.set(c.id, p);
+    }
+    return { t, p };
+  }
+
   votes(c: Contest, f: CellFactors, fullTurnout: boolean) {
-    const T = this.ctx.base.turnLogit, P = this.ctx.base.prefLogit, damp = this.dampByCell;
+    const { t, p: pl } = this.contestArrays(c);
     let d = 0, v = 0;
     for (let i = 0; i < NCELL; i++) {
       const p = f.pop[i];
       if (p <= 0) continue;
-      const w = p * (fullTurnout ? 1 : sigmoid(T[i] + c.tau));
-      v += w; d += w * sigmoid(P[i] + damp[i] * c.delta + f.delta[i]);
+      const w = fullTurnout ? p : p * t[i];
+      v += w; d += w / (1 + Math.exp(-(pl[i] + f.delta[i])));
     }
     return { d, r: v - d, total: v };
   }
