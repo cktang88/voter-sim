@@ -1,0 +1,514 @@
+{
+ "year": 2024,
+ "source": "States: FEC Official 2024 Presidential General Election Results (2024presgeresults.xlsx, 2025-01-16). ME/NE districts: Wikipedia state pages (sums equal FEC statewide totals).",
+ "states": [
+  {
+   "state": "AL",
+   "stateFips": "01",
+   "ev": 9,
+   "dem": 772412,
+   "rep": 1462616,
+   "other": 30062,
+   "total": 2265090
+  },
+  {
+   "state": "AK",
+   "stateFips": "02",
+   "ev": 3,
+   "dem": 140026,
+   "rep": 184458,
+   "other": 13693,
+   "total": 338177
+  },
+  {
+   "state": "AZ",
+   "stateFips": "04",
+   "ev": 11,
+   "dem": 1582860,
+   "rep": 1770242,
+   "other": 37059,
+   "total": 3390161
+  },
+  {
+   "state": "AR",
+   "stateFips": "05",
+   "ev": 6,
+   "dem": 396905,
+   "rep": 759241,
+   "other": 26530,
+   "total": 1182676
+  },
+  {
+   "state": "CA",
+   "stateFips": "06",
+   "ev": 54,
+   "dem": 9276179,
+   "rep": 6081697,
+   "other": 507599,
+   "total": 15865475
+  },
+  {
+   "state": "CO",
+   "stateFips": "08",
+   "ev": 10,
+   "dem": 1728159,
+   "rep": 1377441,
+   "other": 87145,
+   "total": 3192745
+  },
+  {
+   "state": "CT",
+   "stateFips": "09",
+   "ev": 7,
+   "dem": 992053,
+   "rep": 736918,
+   "other": 30039,
+   "total": 1759010
+  },
+  {
+   "state": "DE",
+   "stateFips": "10",
+   "ev": 3,
+   "dem": 289758,
+   "rep": 214351,
+   "other": 8803,
+   "total": 512912
+  },
+  {
+   "state": "DC",
+   "stateFips": "11",
+   "ev": 3,
+   "dem": 294185,
+   "rep": 21076,
+   "other": 10608,
+   "total": 325869
+  },
+  {
+   "state": "FL",
+   "stateFips": "12",
+   "ev": 30,
+   "dem": 4683038,
+   "rep": 6110125,
+   "other": 100589,
+   "total": 10893752
+  },
+  {
+   "state": "GA",
+   "stateFips": "13",
+   "ev": 16,
+   "dem": 2548017,
+   "rep": 2663117,
+   "other": 39771,
+   "total": 5250905
+  },
+  {
+   "state": "HI",
+   "stateFips": "15",
+   "ev": 4,
+   "dem": 313044,
+   "rep": 193661,
+   "other": 9996,
+   "total": 516701
+  },
+  {
+   "state": "ID",
+   "stateFips": "16",
+   "ev": 4,
+   "dem": 274972,
+   "rep": 605246,
+   "other": 24839,
+   "total": 905057
+  },
+  {
+   "state": "IL",
+   "stateFips": "17",
+   "ev": 19,
+   "dem": 3062863,
+   "rep": 2449079,
+   "other": 121368,
+   "total": 5633310
+  },
+  {
+   "state": "IN",
+   "stateFips": "18",
+   "ev": 11,
+   "dem": 1163603,
+   "rep": 1720347,
+   "other": 52727,
+   "total": 2936677
+  },
+  {
+   "state": "IA",
+   "stateFips": "19",
+   "ev": 6,
+   "dem": 707278,
+   "rep": 927019,
+   "other": 29209,
+   "total": 1663506
+  },
+  {
+   "state": "KS",
+   "stateFips": "20",
+   "ev": 6,
+   "dem": 544853,
+   "rep": 758802,
+   "other": 23936,
+   "total": 1327591
+  },
+  {
+   "state": "KY",
+   "stateFips": "21",
+   "ev": 8,
+   "dem": 704043,
+   "rep": 1337494,
+   "other": 32993,
+   "total": 2074530
+  },
+  {
+   "state": "LA",
+   "stateFips": "22",
+   "ev": 8,
+   "dem": 766870,
+   "rep": 1208505,
+   "other": 31600,
+   "total": 2006975
+  },
+  {
+   "state": "ME",
+   "stateFips": "23",
+   "ev": 2,
+   "dem": 435652,
+   "rep": 377977,
+   "other": 17746,
+   "total": 831375
+  },
+  {
+   "state": "MD",
+   "stateFips": "24",
+   "ev": 10,
+   "dem": 1902577,
+   "rep": 1035550,
+   "other": 100207,
+   "total": 3038334
+  },
+  {
+   "state": "MA",
+   "stateFips": "25",
+   "ev": 11,
+   "dem": 2126518,
+   "rep": 1251303,
+   "other": 95847,
+   "total": 3473668
+  },
+  {
+   "state": "MI",
+   "stateFips": "26",
+   "ev": 15,
+   "dem": 2736533,
+   "rep": 2816636,
+   "other": 111017,
+   "total": 5664186
+  },
+  {
+   "state": "MN",
+   "stateFips": "27",
+   "ev": 10,
+   "dem": 1656979,
+   "rep": 1519032,
+   "other": 77909,
+   "total": 3253920
+  },
+  {
+   "state": "MS",
+   "stateFips": "28",
+   "ev": 6,
+   "dem": 466668,
+   "rep": 747744,
+   "other": 13596,
+   "total": 1228008
+  },
+  {
+   "state": "MO",
+   "stateFips": "29",
+   "ev": 10,
+   "dem": 1200599,
+   "rep": 1751986,
+   "other": 42742,
+   "total": 2995327
+  },
+  {
+   "state": "MT",
+   "stateFips": "30",
+   "ev": 4,
+   "dem": 231906,
+   "rep": 352079,
+   "other": 19005,
+   "total": 602990
+  },
+  {
+   "state": "NE",
+   "stateFips": "31",
+   "ev": 2,
+   "dem": 369995,
+   "rep": 564816,
+   "other": 17371,
+   "total": 952182
+  },
+  {
+   "state": "NV",
+   "stateFips": "32",
+   "ev": 6,
+   "dem": 705197,
+   "rep": 751205,
+   "other": 28438,
+   "total": 1484840,
+   "notes": "other includes 19,625 'None of these candidates' votes (counted in the FEC total)."
+  },
+  {
+   "state": "NH",
+   "stateFips": "33",
+   "ev": 4,
+   "dem": 418488,
+   "rep": 395523,
+   "other": 12178,
+   "total": 826189
+  },
+  {
+   "state": "NJ",
+   "stateFips": "34",
+   "ev": 14,
+   "dem": 2220713,
+   "rep": 1968215,
+   "other": 83797,
+   "total": 4272725
+  },
+  {
+   "state": "NM",
+   "stateFips": "35",
+   "ev": 5,
+   "dem": 478802,
+   "rep": 423391,
+   "other": 21210,
+   "total": 923403
+  },
+  {
+   "state": "NY",
+   "stateFips": "36",
+   "ev": 28,
+   "dem": 4619195,
+   "rep": 3578899,
+   "other": 64401,
+   "total": 8262495
+  },
+  {
+   "state": "NC",
+   "stateFips": "37",
+   "ev": 16,
+   "dem": 2715375,
+   "rep": 2898423,
+   "other": 85343,
+   "total": 5699141
+  },
+  {
+   "state": "ND",
+   "stateFips": "38",
+   "ev": 3,
+   "dem": 112327,
+   "rep": 246505,
+   "other": 9323,
+   "total": 368155
+  },
+  {
+   "state": "OH",
+   "stateFips": "39",
+   "ev": 17,
+   "dem": 2533699,
+   "rep": 3180116,
+   "other": 53973,
+   "total": 5767788
+  },
+  {
+   "state": "OK",
+   "stateFips": "40",
+   "ev": 7,
+   "dem": 499599,
+   "rep": 1036213,
+   "other": 30361,
+   "total": 1566173
+  },
+  {
+   "state": "OR",
+   "stateFips": "41",
+   "ev": 8,
+   "dem": 1240600,
+   "rep": 919480,
+   "other": 84413,
+   "total": 2244493
+  },
+  {
+   "state": "PA",
+   "stateFips": "42",
+   "ev": 19,
+   "dem": 3423042,
+   "rep": 3543308,
+   "other": 92382,
+   "total": 7058732
+  },
+  {
+   "state": "RI",
+   "stateFips": "44",
+   "ev": 4,
+   "dem": 285156,
+   "rep": 214406,
+   "other": 13824,
+   "total": 513386
+  },
+  {
+   "state": "SC",
+   "stateFips": "45",
+   "ev": 9,
+   "dem": 1028452,
+   "rep": 1483747,
+   "other": 35941,
+   "total": 2548140
+  },
+  {
+   "state": "SD",
+   "stateFips": "46",
+   "ev": 3,
+   "dem": 146859,
+   "rep": 272081,
+   "other": 9982,
+   "total": 428922
+  },
+  {
+   "state": "TN",
+   "stateFips": "47",
+   "ev": 11,
+   "dem": 1056265,
+   "rep": 1966865,
+   "other": 40812,
+   "total": 3063942
+  },
+  {
+   "state": "TX",
+   "stateFips": "48",
+   "ev": 40,
+   "dem": 4835250,
+   "rep": 6393597,
+   "other": 159827,
+   "total": 11388674
+  },
+  {
+   "state": "UT",
+   "stateFips": "49",
+   "ev": 6,
+   "dem": 562566,
+   "rep": 883818,
+   "other": 42110,
+   "total": 1488494
+  },
+  {
+   "state": "VT",
+   "stateFips": "50",
+   "ev": 3,
+   "dem": 235791,
+   "rep": 119395,
+   "other": 14236,
+   "total": 369422
+  },
+  {
+   "state": "VA",
+   "stateFips": "51",
+   "ev": 13,
+   "dem": 2335395,
+   "rep": 2075085,
+   "other": 95461,
+   "total": 4505941,
+   "notes": "FEC sheet has Harris 2,333,778 / Trump 2,074,097 / total 4,503,288; using the House Clerk 2024 election statistics (= Wikipedia, certified canvass)."
+  },
+  {
+   "state": "WA",
+   "stateFips": "53",
+   "ev": 12,
+   "dem": 2245849,
+   "rep": 1530923,
+   "other": 147471,
+   "total": 3924243
+  },
+  {
+   "state": "WV",
+   "stateFips": "54",
+   "ev": 4,
+   "dem": 214309,
+   "rep": 533556,
+   "other": 14717,
+   "total": 762582
+  },
+  {
+   "state": "WI",
+   "stateFips": "55",
+   "ev": 10,
+   "dem": 1668229,
+   "rep": 1697626,
+   "other": 57063,
+   "total": 3422918
+  },
+  {
+   "state": "WY",
+   "stateFips": "56",
+   "ev": 3,
+   "dem": 69527,
+   "rep": 192633,
+   "other": 6888,
+   "total": 269048
+  }
+ ],
+ "districts": [
+  {
+   "state": "ME",
+   "district": 1,
+   "ev": 1,
+   "dem": 258863,
+   "rep": 165214,
+   "other": 9632,
+   "total": 433709
+  },
+  {
+   "state": "ME",
+   "district": 2,
+   "ev": 1,
+   "dem": 176789,
+   "rep": 212763,
+   "other": 8114,
+   "total": 397666
+  },
+  {
+   "state": "NE",
+   "district": 1,
+   "ev": 1,
+   "dem": 136153,
+   "rep": 177666,
+   "other": 6375,
+   "total": 320194
+  },
+  {
+   "state": "NE",
+   "district": 2,
+   "ev": 1,
+   "dem": 163541,
+   "rep": 148905,
+   "other": 6200,
+   "total": 318646
+  },
+  {
+   "state": "NE",
+   "district": 3,
+   "ev": 1,
+   "dem": 70301,
+   "rep": 238245,
+   "other": 4796,
+   "total": 313342
+  }
+ ]
+}

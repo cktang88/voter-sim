@@ -80,6 +80,7 @@ PARTY_CODES = {
     "Democratic–NPL": "D", "Democratic-NPL": "D", "Democratic-Nonpartisan League": "D",
     "Libertarian": "L", "Green": "G", "Independent": "I", "Constitution": "C",
     "Working Families": "WF", "Conservative": "CON",
+    "No Party Preference": "I", "Nonpartisan": "I",
 }
 
 
