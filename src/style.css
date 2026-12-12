@@ -88,7 +88,8 @@ select { border: 2px solid var(--ink); border-radius: 4px; padding: 6px 8px; bac
 .quick button { font-size: 13px; padding: 3px 10px; border-radius: 3px; border: 1.5px solid var(--ink); background: var(--paper); cursor: pointer; font-weight: 600; min-height: 30px; }
 .quick button:hover { background: var(--hi-soft); }
 .opt { display: flex; align-items: center; gap: 10px; padding: 5px 0; cursor: pointer; font-size: 15px; }
-.opt .pct { margin-left: auto; color: var(--ink-3); font-variant-numeric: tabular-nums; font-size: 14px; }
+.opt > span:not(.pct) { flex: 1 1 auto; min-width: 0; }
+.opt .pct { margin-left: auto; flex: none; color: var(--ink-3); font-variant-numeric: tabular-nums; font-size: 14px; }
 /* ballot ovals */
 .opt input[type=checkbox], .opt input[type=radio], .toggle input[type=checkbox] { appearance: none; -webkit-appearance: none; flex: none; width: 28px; height: 16px; border: 2px solid var(--ink); border-radius: 50%; margin: 0; background: var(--paper); cursor: pointer; transition: background .1s; }
 .opt input:checked, .toggle input:checked { background: var(--ink); box-shadow: inset 0 0 0 2px var(--paper); }

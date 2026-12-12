@@ -65,7 +65,7 @@ export const ATTRS: AttrDef[] = [
   },
   {
     key: 'felony', label: 'Felony conviction (voting rights)', group: 'Who is eligible',
-    cats: ['No disqualifying felony conviction', 'Finished sentence, still barred (10 states, e.g. FL, TN, VA, AL, MS)', 'On felony probation or parole (barred in 25 states)', 'In prison or jail for a felony (barred everywhere but ME, VT, DC)'],
+    cats: ['No disqualifying conviction', 'Sentence served (barred in 10 states)', 'On probation / parole (barred in 25)', 'In prison or jail (barred but ME, VT, DC)'],
     lean: [0, 0, 0, 0], rho: [1, 0.45, 0.35, 0.25], baseline: [0], defaultAllowed: [0], modeled: true,
     source: 'Counts by state and status: The Sentencing Project, Locked Out 2024 (4.0M people barred under 2024 state law; Tables 2–6 by race and sex). Placed into race × sex × age × education cells with the ACS 2020–24 profile of each state’s correctional population (age by sex, education, race) and national BJS profiles for probation/parole and finished sentences; people in prison or jail are placed in the counties and districts that hold the facilities (2020 Census P5). People with felony records vote at lower rates even where allowed (Burch 2011; Meredith & Morse 2015), so if restored they turn out at an assumed 45% / 35% / 25% of similar people; their lean is that of similar people (MODELED).',
   },

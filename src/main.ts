@@ -20,7 +20,7 @@ type Sel = { kind: 'nation' } | { kind: 'state'; fips: string } | { kind: 'cd'; 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const fmt = d3.format(',.0f');
 const fmtM = (v: number) => (v >= 1e6 ? `${(v / 1e6).toFixed(v >= 1e8 ? 0 : 1)}M` : v >= 1e3 ? `${(v / 1e3).toFixed(0)}k` : fmt(v));
-const pct = (v: number, d = 1) => `${(100 * v).toFixed(d)}%`;
+const pct = (v: number, d = 1) => (isFinite(v) ? `${(100 * v).toFixed(d)}%` : "—");
 const marginStr = (dShare: number) => {
   if (!isFinite(dShare)) return 'no voters';
   const m = (dShare - 0.5) * 200;
@@ -515,7 +515,7 @@ function renderEligibility() {
   const diff = (share - realElig) * 100;
   $('elig').innerHTML = `<div class="elig-num"><b>${pct(share, 0)}</b><span>of U.S. adults are allowed to vote</span></div>
     <div class="elig-bar" role="img" aria-label="${pct(share, 0)} of adults may vote; today ${pct(realElig, 0)}"><div class="fill" style="width:${100 * Math.min(1, share)}%"></div><div class="today" style="left:${100 * realElig}%"><span>today ${pct(realElig, 0)}</span></div></div>
-    <div class="elig-facts"><span><b>${fmtM(elig)}</b> eligible of ${fmtM(adults)} adults</span><span>${Math.abs(diff) < 0.5 ? 'same as today' : `<b>${diff > 0 ? '+' : '−'}${Math.abs(diff).toFixed(0)} pts</b> vs today`}</span><span><b>${fmtM(votes)}</b> ${weightsActive() ? 'weighted votes' : 'votes cast'} (real ${fmtM(actual)})</span>${info('Eligible = U.S. residents 18+ (16+ if you lower the voting age) who pass every filter. Today’s rules: adult citizens. Votes cast use each group’s modeled turnout (calibrated so every race’s real vote total is reproduced), or 100% if you turn that on; two-party only. This is a compositional what-if: it assumes people vote like others in their group and place, with the same candidates and campaigns. Felony disenfranchisement and registration rules are not modeled.')}</div>`;
+    <div class="elig-facts"><span><b>${fmtM(elig)}</b> eligible of ${fmtM(adults)} adults</span><span>${Math.abs(diff) < 0.5 ? 'same as today' : `<b>${diff > 0 ? '+' : '−'}${Math.abs(diff).toFixed(0)} pts</b> vs today`}</span><span><b>${fmtM(votes)}</b> ${weightsActive() ? 'weighted votes' : 'votes cast'} (real ${fmtM(actual)})</span>${info('Eligible = U.S. residents 18+ (16+ if you lower the voting age) who pass every filter. Today’s rules: adult citizens, minus the 4.05M barred by a felony conviction under their state’s law. Votes cast use each group’s modeled turnout (calibrated so every race’s real vote total is reproduced), or 100% if you turn that on; two-party only. This is a compositional what-if: it assumes people vote like others in their group and place, with the same candidates and campaigns. Registration deadlines and purges are not modeled (turnout calibration absorbs them).')}</div>`;
 }
 
 const grp = (): Grouping | null => (state.group === 'party' ? null : GROUP_BY_ID.get(state.group) ?? null);
