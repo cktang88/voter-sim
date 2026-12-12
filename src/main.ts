@@ -830,7 +830,8 @@ function composition(contests: ContestResult[]) {
   const dimsOf = (i: number) => [Math.floor(i / (NE * NA * NS)), Math.floor(i / (NE * NA)) % NS, Math.floor(i / NE) % NA, i % NE];
   const groups: [string, string[], number][] = [['Race / ethnicity', RACES, 0], ['Age', AGES, 2], ['Education', EDUS, 3], ['Sex', SEXES, 1]];
   const totS = sim.reduce((a, b) => a + b, 0), totB = base.reduce((a, b) => a + b, 0);
-  let html = `<div class="comp"><div class="comp-legend"><span><i style="background:#c4c4c4"></i>Today’s electorate (model)</span><span><i style="background:var(--ink)"></i>Simulated electorate</span><span>Right: how the group votes</span></div>`;
+  const local = contests.length === 1 && contests[0].c.geo !== 'states';
+  let html = `<div class="comp"><div class="comp-legend"><span><i style="background:#c4c4c4"></i>Today’s electorate (model)</span><span><i style="background:var(--ink)"></i>Simulated electorate</span><span>Right: how the group votes${local ? ` (± = 90% range for race groups: estimated, not observed) ${info('No county or district reports its vote by race. These race-group margins are estimated by ecological inference (how results vary with racial make-up across all 3,088 counties). The ± is the 90% range of that estimate: wide for groups that are a small part of the local electorate, narrow where one group dominates or the place’s result pins it down.', 'About these estimates')}` : ''}</span></div>`;
   for (const [title, labels, di] of groups) {
     html += `<h4>${title}</h4>`;
     const s = new Float64Array(labels.length), sd = new Float64Array(labels.length), b = new Float64Array(labels.length);
@@ -840,7 +841,10 @@ function composition(contests: ContestResult[]) {
       const ss = s[k] / Math.max(totS, 1), bb = b[k] / Math.max(totB, 1);
       if (bb < 0.0005 && ss < 0.0005) return;
       const lean = s[k] > 0 ? sd[k] / s[k] : NaN;
-      html += `<div class="comp-row"><span title="${l}">${l}</span><div class="bars"><div class="b1" style="width:${(100 * bb) / max}%"></div><div class="b2" style="width:${(100 * ss) / max}%"></div></div><span class="lean" style="color:${lean > 0.5 ? 'var(--d)' : 'var(--r)'}">${isFinite(lean) ? marginStr(lean) : ''}</span></div>`;
+      // one county or district: how a race votes locally is an ecological-inference estimate; show its 90% range
+      const one = contests.length === 1 && contests[0].c.geo !== 'states' && di === 0 ? contests[0].c.eiSd[k] : 0;
+      const pm = one && isFinite(lean) ? Math.round(200 * lean * (1 - lean) * 1.645 * one) : 0;
+      html += `<div class="comp-row"><span title="${l}">${l}</span><div class="bars"><div class="b1" style="width:${(100 * bb) / max}%"></div><div class="b2" style="width:${(100 * ss) / max}%"></div></div><span class="lean" style="color:${lean > 0.5 ? 'var(--d)' : 'var(--r)'}" ${pm ? `title="90% range from the ecological-inference model: no county publishes its vote by race"` : ''}>${isFinite(lean) ? marginStr(lean) : ''}${pm ? `<small> ±${pm}</small>` : ''}</span></div>`;
     });
   }
   return html + '</div>';

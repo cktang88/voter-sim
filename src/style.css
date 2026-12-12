@@ -255,3 +255,4 @@ table.tbl tr.click:hover { background: var(--hi-soft); }
 .race-card .bios span:last-child { text-align: right; }
 
 .score .band { font-size: 13px; color: var(--ink-2); margin: -2px 0 4px; display: flex; align-items: center; gap: 4px; }
+.comp-row .lean small { font-weight: 500; color: var(--ink-3); font-size: 13px; }

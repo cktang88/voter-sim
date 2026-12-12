@@ -241,6 +241,8 @@ export interface BaseModel { turnLogit: Float64Array; prefLogit: Float64Array; c
 
 /** State x race offsets (CES 2024, ridge-shrunk toward national race effects): preference and turnout log-odds. */
 export const STATE_RACE_PREF = CES_BASE.stateRacePref as Record<string, number[]>;
+/** posterior SD of each state x race preference offset (log-odds), from the ridge fit's information */
+export const STATE_RACE_PREF_SD = (CES_BASE as any).stateRacePrefSd as Record<string, number[]>;
 export const STATE_RACE_TURN = CES_BASE.stateRaceTurn as Record<string, number[]>;
 /** age turnout coefficients of the fitted model (for the midterm / off-year turnout shape) */
 export let turnAgeCoef: number[] = [];

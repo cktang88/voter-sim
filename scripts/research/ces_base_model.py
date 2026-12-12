@@ -11,7 +11,8 @@ the national race effect (empirical-Bayes style).
 
 Output data/research/ces_base_model.json:
   pref[cell] / turn[cell]: log-odds for each of the 300 adult cells (race,sex,age1..5,edu) at the
-      vote-weighted average state effect;  stateRacePref[stateFips][race], stateRaceTurn[...]: offsets.
+      vote-weighted average state effect;  stateRacePref[stateFips][race], stateRaceTurn[...]: offsets;
+      stateRacePrefSd: posterior SD of each preference offset (Laplace, x Kish design effect).
 usage: python3 -I scripts/research/ces_base_model.py <ces rec.pkl> <out json>
 """
 import json, sys
@@ -62,13 +63,18 @@ def irls(X, y, w, pen, iters=30):
         b += step
         if np.abs(step).max() < 1e-6:
             break
-    return b
+    # posterior covariance (Laplace), inflated by the Kish design effect of the survey weights
+    deff = 1 + (w.std() / w.mean()) ** 2
+    return b, np.linalg.inv(H) * deff
 
 
 def fit(df, y, w):
     X, names, pen = design(df, FIPS)
-    b = irls(X, y, w, pen)
+    b, cov = irls(X, y, w, pen)
     coef = dict(zip(names, b))
+    ix = {n: i for i, n in enumerate(names)}
+    rk = df.race.values.astype(int)
+    xbar = [np.average(X[rk == k], axis=0, weights=w.values[rk == k]) for k in range(NR)]
     # cell predictions at the weighted-average state effect
     stw = df.groupby("state")[w.name].sum()
     st_mean = sum(coef[f"st{f}"] * stw[f] for f in FIPS) / stw.sum()
@@ -82,16 +88,26 @@ def fit(df, y, w):
                     for (x, i), (yy, j) in [(("r", r), ("s", s)), (("r", r), ("a", a)), (("r", r), ("e", e)), (("s", s), ("a", a)), (("s", s), ("e", e)), (("a", a), ("e", e))]:
                         v += coef.get(f"{x}{i}{yy}{j}", 0)
                     cells.append(v)
-    sr = {}
+    sr, sd = {}, {}
     for f in FIPS:
         sr[f"{int(f):02d}"] = [coef[f"st{f}"] - st_mean + coef[f"sr{f}_{k}"] for k in range(NR)]
-    return np.array(cells), sr
+        # SD of how race k votes in this state: the model's prediction for the average member of race k
+        # (national covariate mix) placed in this state. Its parts are strongly anti-correlated, so the
+        # separate SDs of the state and state x race coefficients would overstate it.
+        sdk = []
+        for k in range(NR):
+            x = xbar[k].copy()
+            x[[ix[n] for n in names if n.startswith("st") or n.startswith("sr")]] = 0
+            x[ix[f"st{f}"]] = 1; x[ix[f"sr{f}_{k}"]] = 1
+            sdk.append(float(np.sqrt(x @ cov @ x)))
+        sd[f"{int(f):02d}"] = sdk
+    return np.array(cells), sr, sd
 
 
 vote = ces[ces.harris.notna() & (ces.vvweight_post > 0)].copy()
-pref, sr_pref = fit(vote, vote.harris.values, vote.vvweight_post)
+pref, sr_pref, sd_pref = fit(vote, vote.harris.values, vote.vvweight_post)
 cit = ces[ces.citizen & (ces.commonpostweight > 0) & ces.tookpost].copy()
-turn, sr_turn = fit(cit, cit.voted.values.astype(float), cit.commonpostweight)
+turn, sr_turn, _ = fit(cit, cit.voted.values.astype(float), cit.commonpostweight)
 
 # report national margins implied (validated voters)
 def share(df, wcol, ycol, by):
@@ -105,5 +121,6 @@ json.dump({"source": "CES 2024 Common Content, validated voters (doi:10.7910/DVN
            "cells": "index = ((race*2+sex)*5+ageBand)*5+edu, ageBand 0..4 = 18-24..65+",
            "pref": [round(v, 4) for v in pref], "turn": [round(v, 4) for v in turn],
            "stateRacePref": {k: [round(x, 4) for x in v] for k, v in sr_pref.items()},
+           "stateRacePrefSd": {k: [round(x, 4) for x in v] for k, v in sd_pref.items()},
            "stateRaceTurn": {k: [round(x, 4) for x in v] for k, v in sr_turn.items()},
            "n": {"vote": int(len(vote)), "turnout": int(len(cit))}}, open(sys.argv[2], "w"))

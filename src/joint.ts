@@ -173,8 +173,10 @@ export function jointCorrection(p: Pums, inp: JointInput): JointCorr {
   const blend = (x: number, n: number, prior: number) => (n * x + KAPPA * prior) / (n + KAPPA);
   const NP = p.puma.reduce((m, v) => Math.max(m, v), 0) + 1;
   const out: JointCorr = { C: Array.from({ length: NM }, () => new Float32Array(NGS).fill(1)), D: new Float32Array(NGS), R: Array.from({ length: NM }, () => new Float32Array(NP).fill(1)), RD: new Float32Array(NP) };
-  // shrunk state x cell one-attribute rates (selected/baseline per measure, mean leans) for the survey traits
-  const sv = inp.defs.map((d, j) => (p.survey.has(d.key) ? j : -1)).filter(j => j >= 0);
+  // shrunk state x cell one-attribute rates (selected/baseline per measure, mean leans) for every active
+  // attribute, and the shrunk joint rate of all of them together (for local dependence, below)
+  const sv = inp.defs.map((_, j) => j), isSurvey = inp.defs.map(d => p.survey.has(d.key));
+  const JT = Array.from({ length: NM }, () => new Float32Array(NGS).fill(1));
   const svF = sv.map(() => Array.from({ length: NM }, () => new Float32Array(NGS).fill(1)));
   const svL = sv.map(() => [new Float32Array(NGS), new Float32Array(NGS)]);
   const acs = inp.acs;
@@ -238,12 +240,26 @@ export function jointCorrection(p: Pums, inp: JointInput): JointCorr {
         const ln = isFinite(nt.ls) ? nt.ls : 0, bn = isFinite(nt.lb) ? nt.lb : 0;
         svL[t][0][g] = pick(sl.ls, cnt0, pick(dl.ls, dc, ln)); svL[t][1][g] = pick(sl.lb, cnt0, pick(dl.lb, dc, bn));
       });
+      {
+        const jr = (a: Float64Array, o: number, m: number) => (a[o + NM + m] > 0 ? a[o + m] / a[o + NM + m] : NaN);
+        const dc = div[(dv * NCELL + c) * width + width - 1], cnt0 = acc[g * width + width - 1];
+        for (let m = 0; m < NM; m++) {
+          const n = jr(nat, c * width, m), dd = jr(div, (dv * NCELL + c) * width, m), ss = jr(acc, g * width, m);
+          const pn = isFinite(n) ? n : 1, pd = isFinite(dd) ? blend(dd, dc, pn) : pn;
+          JT[m][g] = isFinite(ss) ? blend(ss, cnt0, pd) : pd;
+        }
+      }
     }
   }
-  // PUMA deviations of the survey traits: observed selected amount vs. what the state's cell-specific
-  // rates predict for the same people (indirect standardization), shrunk toward no deviation.
-  if (sv.length) {
-    // one attribute at a time (their mutual dependence stays the state's, in C)
+  // PUMA deviations, by indirect standardization (observed amount vs. what the state's cell-specific rates
+  // predict for the same people), shrunk toward no deviation:
+  //  - survey traits' levels (Census traits' local levels come from each place's own ACS tables), and
+  //  - with two or more filters, how much more or less they co-occur locally than statewide: the joint
+  //    deviation divided by the product of the one-attribute deviations.
+  const J0 = inp.defs.length;
+  if (isSurvey.some(Boolean) || J0 >= 2) {
+    const jo = Array.from({ length: NM }, () => new Float64Array(NP)), je = Array.from({ length: NM }, () => new Float64Array(NP));
+    const S1 = new Float64Array(NM), B1 = new Float64Array(NM);
     const obs = sv.map(() => Array.from({ length: NM }, () => new Float64Array(NP))), exp = sv.map(() => Array.from({ length: NM }, () => new Float64Array(NP)));
     const lsO = new Float64Array(NP), lsE = new Float64Array(NP), lsW = new Float64Array(NP), lbO = new Float64Array(NP), lbE = new Float64Array(NP), lbW = new Float64Array(NP);
     const cnt = new Float64Array(NP);
@@ -253,11 +269,17 @@ export function jointCorrection(p: Pums, inp: JointInput): JointCorr {
       if (Math.floor(c / NE) % NA === 0) continue; // adults only
       const pu = p.puma[i], w = p.w[i], g = p.st[i] * NCELL + c, r = rsaOfCell(c) * 16;
       cnt[pu] += 1;
+      S1.fill(1); B1.fill(1);
       for (let t = 0; t < sv.length; t++) {
         const ix = r + scodes[t][i];
-        for (let m = 0; m < NM; m++) { obs[t][m][pu] += w * sel[sv[t]][m][ix]; exp[t][m][pu] += w * bas[sv[t]][m][ix] * svF[t][m][g]; }
+        for (let m = 0; m < NM; m++) {
+          const a = sel[sv[t]][m][ix], b = bas[sv[t]][m][ix];
+          obs[t][m][pu] += w * a; exp[t][m][pu] += w * b * svF[t][m][g]; S1[m] *= a; B1[m] *= b;
+        }
       }
+      for (let m = 0; m < NM; m++) { jo[m][pu] += w * S1[m]; je[m][pu] += w * B1[m] * JT[m][g]; }
       for (let t = 0; t < sv.length; t++) {
+        if (!isSurvey[sv[t]]) continue;
         const j = sv[t], ix = r + scodes[t][i], s0 = sel[j][0][ix], b0 = bas[j][0][ix];
         lsO[pu] += w * s0 * ls[j][ix]; lsE[pu] += w * s0 * svL[t][0][g]; lsW[pu] += w * s0;
         lbO[pu] += w * b0 * lb[j][ix]; lbE[pu] += w * b0 * svL[t][1][g]; lbW[pu] += w * b0;
@@ -266,9 +288,14 @@ export function jointCorrection(p: Pums, inp: JointInput): JointCorr {
     for (let pu = 0; pu < NP; pu++) {
       const k = cnt[pu] / (cnt[pu] + KAPPA_PUMA);
       for (let m = 0; m < NM; m++) {
-        let lr = 0;
-        for (let t = 0; t < sv.length; t++) if (exp[t][m][pu] > 0) lr += Math.log(Math.max(1e-3, obs[t][m][pu] / exp[t][m][pu]));
-        out.R[m][pu] = Math.exp(k * lr);
+        let lr = 0, lm = 0;
+        for (let t = 0; t < sv.length; t++) {
+          if (!(exp[t][m][pu] > 0)) continue;
+          const v = Math.log(Math.max(1e-3, obs[t][m][pu] / exp[t][m][pu]));
+          lm += v; if (isSurvey[sv[t]]) lr += v;
+        }
+        if (J0 >= 2 && je[m][pu] > 0 && jo[m][pu] > 0) lr += Math.log(jo[m][pu] / je[m][pu]) - lm; // local dependence
+        out.R[m][pu] = Math.exp(Math.max(-2.3, Math.min(2.3, k * lr)));
       }
       out.RD[pu] = k * ((lsW[pu] > 0 ? (lsO[pu] - lsE[pu]) / lsW[pu] : 0) - (lbW[pu] > 0 ? (lbO[pu] - lbE[pu]) / lbW[pu] : 0));
     }

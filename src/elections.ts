@@ -5,8 +5,9 @@ import houseData from '../data/elections/house.json';
 import presState from '../data/elections/president_state.json';
 import { NCELL, NR, NS, NA, NE, ABBR_FIPS } from './data';
 import type { GeoSet } from './data';
-import { computeFactors, defaultFilters, sigmoid, STATE_RACE_PREF, STATE_RACE_TURN, turnAgeCoef } from './model';
+import { computeFactors, defaultFilters, sigmoid, STATE_RACE_PREF, STATE_RACE_PREF_SD, STATE_RACE_TURN, turnAgeCoef } from './model';
 import EI from './ei_params.json';
+import TURNOUT_BY_RACE from '../data/elections/turnout_by_race.json';
 import type { CellFactors, Filters, ModelCtx } from './model';
 
 export type Office = 'president' | 'senate' | 'governor' | 'house' | 'presCounty';
@@ -38,8 +39,12 @@ export interface Contest {
   notes?: string;
   // calibration
   tau: number; delta: number;
+  /** turnout shift per race (all equal to tau unless the state publishes turnout by race) */
+  tauR: number[];
   /** how this place's partisan shift is shared among races (ecological inference; see fit_ei.ts) */
   k: number[];
+  /** posterior SD (log-odds) of each race's local preference under the EI model: how uncertain the split is */
+  eiSd: number[];
 }
 
 const isDside = (c: Cand) => c.party === 'D' || c.party === 'DFL' || c.caucus === 'D';
@@ -92,7 +97,7 @@ export function buildContests(sets: Record<GeoKind, GeoSet>, countyResults?: Rec
       id: `${office}-${geoId}${extra.seatClass ? '-' + extra.seatClass : ''}`, office, geo, geoId, geoIndex: idx, state: r.state,
       label: '', year: r.year, dName: sd.dName, rName: sd.rName, dLabel: sd.dLabel, rLabel: sd.rLabel,
       actualD: sd.d, actualR: sd.rr, actualTotal: sd.total, actualWinner: wp, fixed: sd.fixed, fixedReason: sd.why,
-      winnerName: r.winner, notes: r.notes, tau: 0, delta: 0, k: [1, 1, 1, 1, 1, 1], ...extra,
+      winnerName: r.winner, notes: r.notes, tau: 0, delta: 0, tauR: [0, 0, 0, 0, 0, 0], k: [1, 1, 1, 1, 1, 1], eiSd: [0, 0, 0, 0, 0, 0], ...extra,
     });
   };
   for (const s of presState.states as any[]) {
@@ -134,6 +139,15 @@ export class Engine {
   contests: Contest[];
   private baseFactors = new Map<string, CellFactors>();
   private dampByCell = new Float32Array(NCELL);
+  /** voters by race in the 2024 general election, from state voter files that record race (see scripts/elections/turnout_by_race.py) */
+  private raceTurnout(c: Contest): { g: number[]; n: number[] } | null {
+    if (c.year !== 2024) return null;
+    type O = { g: number[]; n: number[] };
+    const T = TURNOUT_BY_RACE as unknown as { counties: Record<string, O>; states: Record<string, O> };
+    if (c.geo === 'counties') return T.counties[c.geoId] ?? null;
+    if (c.geo === 'states') return T.states[c.geoId] ?? null;
+    return null;
+  }
   constructor(sets: Record<GeoKind, GeoSet>, ctx: ModelCtx, contests: Contest[]) {
     this.sets = sets; this.ctx = ctx; this.contests = contests;
     for (let i = 0; i < NCELL; i++) this.dampByCell[i] = Math.floor(i / (NE * NA * NS)); // race of cell
@@ -158,7 +172,7 @@ export class Engine {
     for (let i = 0; i < NCELL; i++) {
       const p = f.pop[i];
       if (p <= 0) continue;
-      v[i] = p * (fullTurnout ? 1 : sigmoid(T[i] + c.tau + f.todds[i]));
+      v[i] = p * (fullTurnout ? 1 : sigmoid(T[i] + c.tauR[damp[i]] + f.todds[i]));
       d[i] = v[i] * sigmoid(P[i] + c.k[damp[i]] * c.delta + f.delta[i]);
     }
     return { v, d };
@@ -210,19 +224,44 @@ export class Engine {
       if (v > target) hi = mid; else lo = mid;
     }
     c.tau = (lo + hi) / 2;
+    c.tauR = new Array(NR).fill(c.tau);
+    // 1b) where the state publishes who voted by race (voter files that record race), use it: each race's
+    //     turnout shift is solved so the modeled electorate has the observed racial make-up
+    const obs = this.raceTurnout(c);
+    if (obs) {
+      // groups of races the file reports together (Louisiana: white / Black / other)
+      const tot = obs.n.reduce((p, q) => p + q, 0);
+      for (let j = 0; j < obs.n.length; j++) {
+        let lo3 = c.tau - 3, hi3 = c.tau + 3;
+        const want = target * (obs.n[j] / Math.max(tot, 1));
+        for (let it = 0; it < 50; it++) {
+          const mid = (lo3 + hi3) / 2; let v = 0;
+          for (let i = 0; i < NCELL; i++) if (obs.g[this.dampByCell[i]] === j && f.basePop[i] > 0) v += f.basePop[i] * sigmoid(T[i] + mid);
+          if (v > want) hi3 = mid; else lo3 = mid;
+        }
+        for (let r = 0; r < NR; r++) if (obs.g[r] === j) c.tauR[r] = (lo3 + hi3) / 2;
+      }
+    }
     // 2) how a local partisan shift is shared among races: posterior mean under the fitted EI prior,
     //    k_r = lambda_r (a.lambda) + sigma_r^2 a_r, with a_r = race r's share of votes x mean p(1-p)
     const a = new Array(NR).fill(0);
     let vt = 0;
     for (let i = 0; i < NCELL; i++) {
       if (f.basePop[i] <= 0) continue;
-      const w = f.basePop[i] * sigmoid(T[i] + c.tau), p = sigmoid(P[i]);
+      const w = f.basePop[i] * sigmoid(T[i] + c.tauR[this.dampByCell[i]]), p = sigmoid(P[i]);
       vt += w; a[this.dampByCell[i]] += w * p * (1 - p);
     }
     let al = 0;
     for (let r = 0; r < NR; r++) { a[r] /= Math.max(vt, 1e-9); al += a[r] * EI.lambda[r]; }
     const k = a.map((ar, r) => EI.lambda[r] * al + EI.sigma[r] * EI.sigma[r] * ar);
     const km = Math.max(...k, 1e-9);
+    // posterior variance of race r's local deviation given the observed result: prior variance minus what the
+    // county's result reveals, Var = lambda_r^2 + sigma_r^2 - (Sigma a)_r^2 / (a' Sigma a + nugget^2)
+    const V = a.reduce((t, ar, r) => t + ar * k[r], 0) + Math.max(EI.nugget, 0.005) ** 2;
+    //  plus the survey's own uncertainty about how each race votes in this state (posterior SD of the CES
+    //  state x race offset), which no local result can correct
+    const ps = STATE_RACE_PREF_SD[c.geoId.slice(0, 2)] ?? new Array(NR).fill(0.3);
+    c.eiSd = k.map((kr, r) => Math.sqrt(Math.max(0, EI.lambda[r] ** 2 + EI.sigma[r] ** 2 - (kr * kr) / V) + ps[r] ** 2));
     c.k = k.map(x => x / km);
     // 3) partisan shift so the modeled two-party Democratic share matches the actual result
     const share = c.actualD / Math.max(c.actualD + c.actualR, 1e-9);
@@ -232,7 +271,7 @@ export class Engine {
       const mid = (lo + hi) / 2; let v = 0, d = 0;
       for (let i = 0; i < NCELL; i++) {
         if (f.basePop[i] <= 0) continue;
-        const w = f.basePop[i] * sigmoid(T[i] + c.tau);
+        const w = f.basePop[i] * sigmoid(T[i] + c.tauR[this.dampByCell[i]]);
         v += w; d += w * sigmoid(P[i] + c.k[this.dampByCell[i]] * mid);
       }
       if (d / v > tgt) hi = mid; else lo = mid;
@@ -248,7 +287,7 @@ export class Engine {
     if (!t || !p) {
       const { T, P } = this.surfaces(c), damp = this.dampByCell;
       t = new Float32Array(NCELL); p = new Float32Array(NCELL);
-      for (let i = 0; i < NCELL; i++) { t[i] = T[i] + c.tau; p[i] = P[i] + c.k[damp[i]] * c.delta; }
+      for (let i = 0; i < NCELL; i++) { t[i] = T[i] + c.tauR[damp[i]]; p[i] = P[i] + c.k[damp[i]] * c.delta; }
       this.turnCache.set(c.id, t); this.prefCache.set(c.id, p);
     }
     return { t, p };
