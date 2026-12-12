@@ -57,11 +57,23 @@ export class GeoSet {
   attrMeta(key: string) { return this.meta.attrs.find(a => a.key === key)!; }
 }
 
+/** raw Float32 data; static hosts that can't serve .bin get a base64 text copy (scripts/build-hosted.sh) */
+async function loadBinary(path: string): Promise<ArrayBuffer> {
+  const r = await fetch(path + '.bin');
+  if (r.ok && !(r.headers.get('content-type') ?? '').includes('text/html')) return r.arrayBuffer();
+  const t = await fetch(path + '.b64.txt');
+  if (!t.ok) throw new Error('cannot load ' + path);
+  const bin = atob((await t.text()).trim());
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out.buffer;
+}
+
 export async function loadGeoSet(name: string): Promise<GeoSet> {
   const base = import.meta.env.BASE_URL + 'data/';
   const [meta, bin] = await Promise.all([
     fetch(base + name + '.json').then(r => r.json()),
-    fetch(base + name + '.bin').then(r => r.arrayBuffer()),
+    loadBinary(base + name),
   ]);
   return new GeoSet(meta, new Float32Array(bin));
 }

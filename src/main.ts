@@ -331,7 +331,7 @@ function writeHash() {
   for (const [k, v] of Object.entries(f.attrs)) if (JSON.stringify(v) !== JSON.stringify(def.attrs[k])) attrs[k] = (v as boolean[]).map(x => (x ? 1 : 0)).join('');
   if (Object.keys(attrs).length) diff.attrs = attrs;
   const s = Object.keys(diff).length ? '#' + encodeURIComponent(JSON.stringify(diff)) : ' ';
-  history.replaceState(null, '', s === ' ' ? location.pathname : s);
+  try { history.replaceState(null, '', s === ' ' ? location.pathname : s); } catch { /* sandboxed viewer */ }
 }
 function readHash() {
   if (!location.hash) return;
