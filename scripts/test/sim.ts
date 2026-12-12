@@ -4,6 +4,7 @@ import { GeoSet } from '../../src/data';
 import { fitBaseModel, idLackIntercepts, defaultFilters } from '../../src/model';
 import type { Filters } from '../../src/model';
 import { buildContests, Engine, simulate } from '../../src/elections';
+import { decodePums } from '../../src/joint';
 import type { GeoKind } from '../../src/elections';
 
 const load = (n: string) => new GeoSet(JSON.parse(readFileSync(`public/data/${n}.json`, 'utf8')), new Float32Array(readFileSync(`public/data/${n}.bin`).buffer.slice(0)));
@@ -11,7 +12,8 @@ const t0 = Date.now();
 const sets = { states: load('states'), cds: load('cds'), counties: load('counties') } as Record<GeoKind, GeoSet>;
 const base = fitBaseModel(sets.states);
 console.log('coefs', JSON.stringify(base.coefs, (_, v) => typeof v === 'number' ? +v.toFixed(2) : v));
-const ctx = { base, idIntercepts: idLackIntercepts(base, sets.states) };
+const pb = readFileSync('public/data/pums.bin');
+const ctx: any = { base, idIntercepts: idLackIntercepts(base, sets.states), pums: decodePums(JSON.parse(readFileSync('public/data/pums.json', 'utf8')), pb.buffer.slice(pb.byteOffset, pb.byteOffset + pb.byteLength)), states: sets.states };
 const county = JSON.parse(readFileSync('data/elections/president_county.json', 'utf8'));
 const contests = buildContests(sets, county);
 const engine = new Engine(sets, ctx, contests);
@@ -65,4 +67,22 @@ const fv3 = F(); fv3.weights.veteran = [3, 1]; summary("Veterans' votes count 3x
   const c2 = simulate(engine, fa2), d2 = simulate(engine, fb2);
   let m = 0; for (const [k, r] of a) m = Math.max(m, Math.abs(r.dShare - b.get(k)!.dShare), Math.abs(c2.get(k)!.dShare - d2.get(k)!.dShare));
   console.log('\nweight-0 vs excluded max share diff:', m.toExponential(2), m < 1e-6 ? 'PASS' : 'FAIL');
+}
+
+// --- correlation correction: compare the joint (microdata) model with the old independent one
+{
+  const pums = ctx.pums;
+  const scen: [string, (f: Filters) => void][] = [
+    ['Exclude people in poverty AND under $25k AND renters', f => { f.attrs.poverty = [false, true]; f.attrs.income = [false, true, true, true, true, true, true]; f.attrs.homeowner = [true, false]; }],
+    ['Graduate degree + $150k+ only', f => { f.edu = [false, false, false, false, true]; f.attrs.income = [false, false, false, false, false, true, true]; }],
+    ['All non-citizens vote + Spanish (limited English) excluded', f => { f.attrs.citizenship = [true, true, true, true, true]; f.attrs.language = [true, true, false, true, true]; }],
+    ['Married homeowners only', f => { f.attrs.marital = [false, true, false, false]; f.attrs.homeowner = [true, false]; }],
+  ];
+  for (const [name, mod] of scen) {
+    const f = F(); mod(f);
+    ctx.pums = undefined; ctx.jointCache = undefined;
+    summary('INDEPENDENT: ' + name, f);
+    ctx.pums = pums; ctx.jointCache = undefined;
+    summary('JOINT: ' + name, f);
+  }
 }

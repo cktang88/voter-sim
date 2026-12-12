@@ -2,6 +2,14 @@
 // group is to vote and how it leans, and the filters / policy scenarios that change who may vote.
 import { NR, NS, NA, NE, NCELL, cellIndex } from './data';
 import type { GeoSet, AttrMeta } from './data';
+import { jointCorrection } from './joint';
+import type { Pums, JointCorr } from './joint';
+import PARTIALS from './partials.json';
+
+/** Mutually adjusted (partial) effects fitted on Census microdata — see src/joint.ts fitPartials. */
+const PART = PARTIALS as Record<string, { lean: number[]; rho: number[] }>;
+export const leanOf = (d: AttrDef) => PART[d.key]?.lean ?? d.lean;
+export const rhoOf = (d: AttrDef) => PART[d.key]?.rho ?? d.rho;
 
 export const sigmoid = (x: number) => 1 / (1 + Math.exp(-x));
 export const logit = (p: number) => Math.log(p / (1 - p));
@@ -216,9 +224,16 @@ export function defaultFilters(): Filters {
 /** states whose current law already requires strict photo ID (so the baseline already reflects it) — NCSL, approx. */
 export const STRICT_PHOTO_ID_STATES = new Set(['05', '13', '16', '18', '20', '28', '29', '37', '39', '47', '55', '56']);
 
-// Non-citizen legal-status split by race (modeled): [LPR, temporary, undocumented]
-const NONCIT_SPLIT = [
-  [0.55, 0.15, 0.30], [0.55, 0.10, 0.35], [0.42, 0.05, 0.53], [0.55, 0.20, 0.25], [0.50, 0.10, 0.40], [0.50, 0.10, 0.40],
+// Non-citizen legal-status split [LPR, temporary visa, undocumented] by race x age band (MODELED):
+// race-level DHS OHSS / Pew estimates spread over age with DHS / Pew / MPI age profiles, raked to keep each
+// race's total split (scripts/census/noncit_split.py). E.g. few undocumented immigrants are 65+.
+export const NONCIT_SPLIT = [
+  [[0.509, 0.131, 0.359], [0.269, 0.446, 0.285], [0.376, 0.281, 0.343], [0.493, 0.131, 0.376], [0.626, 0.063, 0.311], [0.855, 0.027, 0.119]],
+  [[0.552, 0.066, 0.382], [0.356, 0.275, 0.370], [0.446, 0.155, 0.399], [0.534, 0.066, 0.400], [0.651, 0.031, 0.318], [0.869, 0.013, 0.119]],
+  [[0.388, 0.038, 0.574], [0.260, 0.164, 0.576], [0.313, 0.089, 0.598], [0.371, 0.037, 0.592], [0.481, 0.018, 0.501], [0.768, 0.009, 0.223]],
+  [[0.558, 0.156, 0.286], [0.280, 0.504, 0.216], [0.404, 0.327, 0.269], [0.543, 0.156, 0.301], [0.680, 0.074, 0.246], [0.881, 0.030, 0.089]],
+  [[0.445, 0.087, 0.467], [0.261, 0.329, 0.410], [0.342, 0.194, 0.464], [0.428, 0.086, 0.485], [0.551, 0.042, 0.407], [0.813, 0.019, 0.168]],
+  [[0.508, 0.064, 0.427], [0.325, 0.265, 0.410], [0.408, 0.149, 0.443], [0.491, 0.064, 0.445], [0.609, 0.030, 0.361], [0.847, 0.013, 0.140]],
 ];
 
 // Voter-ID lacking model (log-odds effects), calibrated to national targets at start-up.
@@ -279,7 +294,23 @@ export interface CellFactors {
   elig: Float32Array;
 }
 
-export interface ModelCtx { base: BaseModel; idIntercepts: Record<string, number> }
+export interface ModelCtx { base: BaseModel; idIntercepts: Record<string, number>; pums?: Pums; states?: GeoSet; jointCache?: { key: string; corr: JointCorr | null } }
+
+/** Correlation correction for the active filters (null when nothing needs correcting). */
+export function jointFor(f: Filters, ctx: ModelCtx): JointCorr | null {
+  if (!ctx.pums) return null;
+  const defs = activeAttrs(f).filter(d => ctx.pums!.meta.attrs.includes(d.key));
+  const citDefault = f.attrs.citizenship.every((x, i) => x === [true, true, false, false, false][i]) && (f.weights.citizenship ?? []).every(w => w === 1);
+  if (defs.length === 0 || (defs.length === 1 && defs[0].key === 'citizenship' && citDefault)) return null;
+  const key = JSON.stringify([defs.map(d => [d.key, f.attrs[d.key], f.weights[d.key]]), f.fullTurnout]);
+  if (ctx.jointCache?.key === key) return ctx.jointCache.corr;
+  const corr = jointCorrection(ctx.pums, {
+    defs, allowed: d => f.attrs[d.key], weight: d => f.weights[d.key], lean: leanOf, rho: rhoOf, full: f.fullTurnout, noncitSplit: NONCIT_SPLIT,
+    acs: ctx.states ? stateMarginals(ctx.states, defs, f, ctx) : undefined,
+  });
+  ctx.jointCache = { key, corr };
+  return corr;
+}
 
 export function catShares(def: AttrDef, meta: AttrMeta | undefined, set: GeoSet, g: number, r: number, s: number, a: number, e: number, ctx: ModelCtx, f: Filters, stateFips: string, out: Float64Array): boolean {
   const K = def.cats.length;
@@ -288,7 +319,7 @@ export function catShares(def: AttrDef, meta: AttrMeta | undefined, set: GeoSet,
     case 'citizenship': {
       const ct = set.citizenshipTable(g), ci = cellIndex(r, s, a, e) * 3;
       out[0] = ct[ci]; out[1] = ct[ci + 1];
-      const x = ct[ci + 2], sp = NONCIT_SPLIT[r];
+      const x = ct[ci + 2], sp = NONCIT_SPLIT[r][a];
       out[2] = x * sp[0]; out[3] = x * sp[1]; out[4] = x * sp[2];
       return true;
     }
@@ -327,6 +358,35 @@ export function catShares(def: AttrDef, meta: AttrMeta | undefined, set: GeoSet,
   return true;
 }
 
+/** One-attribute factors (as computeFactors applies them) for every state x cell, from the state ACS tables. */
+function stateMarginals(set: GeoSet, defs: AttrDef[], f: Filters, ctx: ModelCtx) {
+  const J = defs.length, N = 57 * NCELL;
+  const F = defs.map(() => new Float64Array(N).fill(1)), D = defs.map(() => new Float64Array(N)), F1 = defs.map(() => new Float64Array(N).fill(1));
+  const metas = defs.map(d => set.meta.attrs.find(m => m.key === d.key));
+  const leans = defs.map(leanOf), rhos = defs.map(rhoOf), sh = new Float64Array(16);
+  for (let g = 0; g < set.count; g++) {
+    const fips = set.meta.ids[g].slice(0, 2), so = +fips * NCELL;
+    for (let r = 0; r < NR; r++) for (let s = 0; s < NS; s++) for (let a = 0; a < NA; a++) for (let e = 0; e < NE; e++) {
+      const i = cellIndex(r, s, a, e);
+      for (let j = 0; j < J; j++) {
+        const d = defs[j];
+        if (d.key === 'citizenship' || !catShares(d, metas[j], set, g, r, s, a, e, ctx, f, fips, sh)) continue;
+        const allowed = f.attrs[d.key], wt = f.weights[d.key];
+        let sS = 0, sB = 0, dS = 0, dB = 0, s1 = 0, b1 = 0;
+        for (let k = 0; k < d.cats.length; k++) {
+          const w = sh[k] * (f.fullTurnout ? 1 : rhos[j][k]);
+          sB += w; dB += w * leans[j][k]; b1 += sh[k];
+          if (allowed[k]) { const v = w * (wt ? wt[k] : 1); sS += v; dS += v * leans[j][k]; s1 += sh[k]; }
+        }
+        if (sB <= 0) continue;
+        F[j][so + i] = sS / sB; F1[j][so + i] = b1 > 0 ? s1 / b1 : 1;
+        D[j][so + i] = (sS > 0 ? dS / sS : 0) - dB / sB;
+      }
+    }
+  }
+  return { F, D, F1 };
+}
+
 /** Is the attribute filter (or policy) changing anything? */
 export function activeAttrs(f: Filters): AttrDef[] {
   return ATTRS.filter(d => {
@@ -346,6 +406,9 @@ export function computeFactors(set: GeoSet, g: number, f: Filters, ctx: ModelCtx
   const iqActive = f.iq[0] > 40 || f.iq[1] < 160;
   const full = f.fullTurnout;
   const W = f.weights;
+  const corr = jointFor(f, ctx);
+  const cOff = (+stateFips) * NCELL;
+  const leans = act.map(leanOf), rhos = act.map(rhoOf);
   for (let r = 0; r < NR; r++) for (let s = 0; s < NS; s++) for (let a = 0; a < NA; a++) for (let e = 0; e < NE; e++) {
     const i = cellIndex(r, s, a, e);
     const n = cells[i];
@@ -359,11 +422,11 @@ export function computeFactors(set: GeoSet, g: number, f: Filters, ctx: ModelCtx
       const wt = d.key === 'voterId' ? undefined : W[d.key];
       let sS = 0, sB = 0, dS = 0, dB = 0, popB = 0, s1 = 0, b1 = 0;
       for (let k = 0; k < d.cats.length; k++) {
-        const rho = full ? 1 : d.rho[k];
+        const rho = full ? 1 : rhos[j][k];
         const w = sh[k] * rho;
         const inBase = d.baseline ? d.baseline.includes(k) : true;
-        if (inBase) { sB += w; dB += w * d.lean[k]; popB += sh[k] * (full ? 1 : rho); }
-        if (allowed[k]) { const v = w * (wt ? wt[k] : 1); sS += v; dS += v * d.lean[k]; s1 += sh[k]; }
+        if (inBase) { sB += w; dB += w * leans[j][k]; popB += sh[k] * (full ? 1 : rho); }
+        if (allowed[k]) { const v = w * (wt ? wt[k] : 1); sS += v; dS += v * leans[j][k]; s1 += sh[k]; }
         if (inBase) b1 += sh[k];
       }
       if (d.key === 'citizenship') {
@@ -377,6 +440,7 @@ export function computeFactors(set: GeoSet, g: number, f: Filters, ctx: ModelCtx
         if (sS > 0) delta += dS / sS - dB / sB;
       }
     }
+    if (corr) { mult *= corr.C[cOff + i]; delta += corr.D[cOff + i]; mult1 *= corr.C1[cOff + i]; }
     if (iqActive) { const q = iqShare(e, a, f.iq[0], f.iq[1]); mult *= q; mult1 *= q; }
     res.basePop[i] = n * baseMult;
     res.pop[i] = coreOk ? n * mult * coreW : 0;

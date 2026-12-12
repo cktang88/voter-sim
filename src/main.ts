@@ -2,11 +2,12 @@ import './style.css';
 import * as d3 from 'd3';
 import * as topojson from 'topojson-client';
 import type { Topology, GeometryCollection } from 'topojson-specification';
-import { loadGeoSet, RACES, SEXES, AGES, EDUS, NR, NS, NA, NE, NCELL, STATE_ABBR, cellIndex } from './data';
+import { loadGeoSet, loadPumsRaw, RACES, SEXES, AGES, EDUS, NR, NS, NA, NE, NCELL, STATE_ABBR, cellIndex } from './data';
 import type { GeoSet } from './data';
 import { ATTRS, defaultFilters, fitBaseModel, idLackIntercepts, computeFactors, catShares, ID_TARGETS, STRICT_PHOTO_ID_STATES, iqShare } from './model';
 import type { Filters, ModelCtx, AttrDef, CellFactors } from './model';
 import { buildContests, Engine, simulate } from './elections';
+import { decodePums } from './joint';
 import type { Contest, ContestResult, GeoKind } from './elections';
 import { PRESETS } from './presets';
 import { ABOUT_HTML } from './about';
@@ -72,6 +73,7 @@ const byGeo = new Map<string, Contest[]>(); // "states:06" -> contests
 
 // ------------------------------------------------------------------------------- boot
 async function boot() {
+  const pumsP = loadPumsRaw();
   const [states, cds, topo] = await Promise.all([
     loadGeoSet('states'), loadGeoSet('cds'),
     fetch(import.meta.env.BASE_URL + 'data/us.topo.json').then(r => r.json() as Promise<Topology>),
@@ -88,6 +90,10 @@ async function boot() {
   buildTabs();
   buildPresets();
   initMap(topo);
+  // microdata for the correlation correction (needed before any attribute filter is applied)
+  const [pm, pb] = await pumsP;
+  ctx.pums = decodePums(pm, pb);
+  ctx.states = states;
   $('loading').classList.add('hidden');
   run();
   // counties load in the background
@@ -391,10 +397,10 @@ function refreshFilterBadges() {
   if (state.filters.idPolicy !== 'current') chips.push(['voterId', ID_TARGETS[state.filters.idPolicy as keyof typeof ID_TARGETS]?.label ?? 'Voter ID', 'Who is eligible']);
   if (state.filters.fullTurnout) chips.push(['turnout', '100% turnout', 'Who is eligible']);
   if (iqAct) chips.push(['iq', `IQ ${state.filters.iq[0] <= 40 ? '' : state.filters.iq[0]}–${state.filters.iq[1] >= 160 ? '' : state.filters.iq[1]}`, 'Education & ability']);
-  $('changes').innerHTML = chips.map(([k, l]) => `<button class="change" data-reset="${k}" title="Undo this change">${esc(l)}</button>`).join('');
+  $('changes').innerHTML = chips.length ? chips.map(([k, l]) => `<button class="change" data-reset="${k}" title="Undo this change">${esc(l)}</button>`).join('') : '<span class="none">No changes: everyone who can vote today votes.</span>';
   document.querySelectorAll<HTMLElement>('.fgroup').forEach(g => {
     const n = chips.filter(c => c[2] === g.dataset.group).length, b = g.querySelector<HTMLElement>('.gcount')!;
-    b.hidden = !n; b.textContent = `${n} changed`;
+    b.hidden = !n; b.textContent = `${n || 1} changed`;
   });
 }
 

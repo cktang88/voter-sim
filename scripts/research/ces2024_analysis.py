@@ -1,0 +1,298 @@
+"""CES 2024 analysis for voter-sim: partial lean / turnout coefficients and conditional attribute
+distributions. Usage:
+    python3 -I scripts/research/ces2024_analysis.py <CCES24_Common_OUTPUT_vv_topost_final.csv> <out.json>
+Requires pandas, numpy, statsmodels, scikit-learn.
+"""
+import json
+import os
+import sys
+import warnings
+
+import numpy as np
+import pandas as pd
+from sklearn.linear_model import LogisticRegression
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ces_recode import CATS, recode  # noqa: E402
+
+warnings.filterwarnings('ignore')
+
+CELL = ['race', 'sex', 'age', 'edu']
+# reference category for every attribute (index into CATS[attr])
+REF = {'income': 2, 'homeowner': 0, 'marital': 1, 'veteran': 0, 'insurance': 0, 'work': 0, 'parent': 0,
+       'religion': 0, 'evang': 0, 'attend': 2, 'gun': 2, 'union': 2, 'lgbt': 0, 'milhh': 0, 'urban': 1,
+       'investor': 1, 'newsint': 1, 'socmedia': 1, 'foxnews': 0, 'bornagain': 0}
+CENSUS_ATTRS = ['income', 'homeowner', 'marital', 'veteran', 'insurance', 'work', 'parent']
+SOCIAL_ATTRS = ['religion', 'evang', 'attend', 'gun', 'union', 'lgbt', 'milhh', 'urban', 'investor']
+MEDIA_ATTRS = ['newsint', 'socmedia', 'foxnews']
+MAIN = CENSUS_ATTRS + SOCIAL_ATTRS
+TURNOUT_P0 = 0.64   # approx. actual 2024 turnout of voting-eligible citizens (U.S. Elections Project ~63.9%)
+
+
+def dummies(df, col, ref, prefix=None, ncat=None):
+    prefix = prefix or col
+    ncat = ncat or len(CATS[col])
+    out = {}
+    for k in range(ncat):
+        if k == ref:
+            continue
+        out[f'{prefix}[{k}]'] = (df[col] == k).astype(float)
+    return pd.DataFrame(out, index=df.index)
+
+
+def cell_design(df, with_state=True):
+    """All two-way interactions of race, sex, age, edu (+ state fixed effects). Reference: White NH, male,
+    45-64, HS/GED, state = most populous in sample."""
+    refs = {'race': 0, 'sex': 0, 'age': 3, 'edu': 1}
+    main = {c: dummies(df, c, refs[c]) for c in CELL}
+    parts = [pd.DataFrame({'const': 1.0}, index=df.index)] + list(main.values())
+    for i, a in enumerate(CELL):
+        for b in CELL[i + 1:]:
+            for ca in main[a]:
+                for cb in main[b]:
+                    v = main[a][ca] * main[b][cb]
+                    if v.sum() >= 1:
+                        parts.append(pd.DataFrame({f'{ca}:{cb}': v}))
+    if with_state:
+        top = df.state.value_counts().index[0]
+        st = pd.get_dummies(df.state, prefix='state', dtype=float)
+        parts.append(st.drop(columns=f'state_{top}'))
+    X = pd.concat(parts, axis=1)
+    X = X.loc[:, X.std() > 0].copy()
+    X['const'] = 1.0
+    return X
+
+
+class Fit:
+    def __init__(self, params, bse, dev, dev0):
+        self.params, self.bse, self.deviance, self.null_deviance = params, bse, dev, dev0
+
+
+def fit_logit(y, X, w, ridge=1e-6):
+    """Weighted logistic regression by IRLS (weights normalised to mean 1), with HC0 sandwich SEs.
+    Written in numpy to keep memory small (statsmodels GLM used >10 GB here)."""
+    cols = X.columns
+    A = np.ascontiguousarray(X.values, dtype=float)
+    y = np.asarray(y, dtype=float)
+    w = np.asarray(w, dtype=float); w = w / w.mean()
+    b = np.zeros(A.shape[1])
+    for _ in range(100):
+        eta = A @ b
+        p = 1 / (1 + np.exp(-eta))
+        W = w * p * (1 - p)
+        H = (A * W[:, None]).T @ A + ridge * np.eye(len(b))
+        g = A.T @ (w * (y - p))
+        step = np.linalg.solve(H, g)
+        b += step
+        if np.max(np.abs(step)) < 1e-8:
+            break
+    p = 1 / (1 + np.exp(-(A @ b)))
+    Hinv = np.linalg.inv((A * (w * p * (1 - p))[:, None]).T @ A + ridge * np.eye(len(b)))
+    S = A * (w * (y - p))[:, None]
+    V = Hinv @ (S.T @ S) @ Hinv
+    eps = 1e-12
+    dev = -2 * np.sum(w * (y * np.log(p + eps) + (1 - y) * np.log(1 - p + eps)))
+    p0 = np.average(y, weights=w)
+    dev0 = -2 * np.sum(w * (y * np.log(p0) + (1 - y) * np.log(1 - p0)))
+    return Fit(pd.Series(b, index=cols), pd.Series(np.sqrt(np.diag(V)), index=cols), dev, dev0)
+
+
+def attr_design(df, attrs):
+    return pd.concat([dummies(df, a, REF[a]) for a in attrs], axis=1)
+
+
+def coef_table(res, attrs, df, w):
+    out = {}
+    for a in attrs:
+        cats = CATS[a]
+        shares = np.array([w[df[a] == k].sum() for k in range(len(cats))]) / w.sum()
+        b = np.zeros(len(cats)); se = np.zeros(len(cats))
+        for k in range(len(cats)):
+            if k == REF[a]:
+                continue
+            n = f'{a}[{k}]'
+            if n in res.params:
+                b[k] = res.params[n]; se[k] = res.bse[n]
+        centered = b - (shares * b).sum()
+        out[a] = {'categories': cats, 'reference': cats[REF[a]], 'coef': np.round(b, 3).tolist(),
+                  'se': np.round(se, 3).tolist(), 'coef_centered': np.round(centered, 3).tolist(),
+                  'share_in_fit_sample': np.round(shares, 4).tolist()}
+    return out
+
+
+def calibrate_offset(eta, w, target):
+    lo, hi = -10.0, 10.0
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        if np.average(1 / (1 + np.exp(-(eta + mid))), weights=w) > target:
+            hi = mid
+        else:
+            lo = mid
+    return (lo + hi) / 2
+
+
+def turnout_ratios(res, X, df, w, attrs):
+    """Average-marginal turnout ratios: set attribute to category k for everyone, predict, average.
+    Two versions: in-sample (CES validated turnout level) and with the intercept shifted so the mean
+    equals TURNOUT_P0. rho_norm divides by the population-weighted mean so sum(share*rho)=1."""
+    eta0 = X.values @ res.params.values
+    off = calibrate_offset(eta0, w, TURNOUT_P0)
+    out = {}
+    for a in attrs:
+        K = len(CATS[a])
+        cols = [f'{a}[{k}]' for k in range(K) if k != REF[a]]
+        cols = [c for c in cols if c in X]
+        base = eta0 - X[cols].values @ res.params[cols].values
+        m_in, m_cal = [], []
+        for k in range(K):
+            eta = base + (res.params[f'{a}[{k}]'] if f'{a}[{k}]' in res.params else 0)
+            m_in.append(np.average(1 / (1 + np.exp(-eta)), weights=w))
+            m_cal.append(np.average(1 / (1 + np.exp(-(eta + off))), weights=w))
+        shares = np.array([w[df[a] == k].sum() for k in range(K)]) / w.sum()
+        m_in, m_cal = np.array(m_in), np.array(m_cal)
+        out[a] = {'p_in_sample': np.round(m_in, 4).tolist(), 'p_calibrated': np.round(m_cal, 4).tolist(),
+                  'ratio_vs_ref_calibrated': np.round(m_cal / m_cal[REF[a]], 3).tolist(),
+                  'rho_norm_calibrated': np.round(m_cal / (shares * m_cal).sum(), 3).tolist()}
+    return out
+
+
+def run_regressions(o):
+    res = {}
+    # ---------------- vote choice: validated 2024 voters, Harris vs Trump, vvweight_post
+    v = o[o.tookpost & o.voted.eq(1) & o.harris.notna() & o.vvweight_post.notna() & o.sex.notna()
+          & o.gun.notna()].copy()
+    wv = v.vvweight_post
+    Xc = cell_design(v)
+    # ---------------- turnout: citizens who took post wave, commonpostweight
+    t = o[o.tookpost & o.citizen & o.commonpostweight.notna() & o.sex.notna() & o.gun.notna()].copy()
+    wt = t.commonpostweight
+    Xt = cell_design(t)
+    res['samples'] = {'vote_model_n': int(len(v)), 'turnout_model_n': int(len(t)),
+                      'harris_two_party_share_weighted': round(float(np.average(v.harris, weights=wv)), 4),
+                      'validated_turnout_citizens_weighted': round(float(np.average(t.voted, weights=wt)), 4)}
+    for name, attrs in [('main', MAIN), ('main_plus_media', MAIN + MEDIA_ATTRS)]:
+        Xv = pd.concat([Xc, attr_design(v, attrs)], axis=1)
+        rv = fit_logit(v.harris.astype(float), Xv, wv)
+        Xtt = pd.concat([Xt, attr_design(t, attrs)], axis=1)
+        rt = fit_logit(t.voted.astype(float), Xtt, wt)
+        res[f'lean_{name}'] = coef_table(rv, attrs, v, wv)
+        res[f'turnout_{name}'] = coef_table(rt, attrs, t, wt)
+        res[f'turnout_ratio_{name}'] = turnout_ratios(rt, Xtt, t, wt, attrs)
+        print(name, 'vote pseudoR2', round(1 - rv.deviance / rv.null_deviance, 3), 'turnout', round(1 - rt.deviance / rt.null_deviance, 3), flush=True)
+    # cells-only baseline fit statistics
+    r0 = fit_logit(v.harris.astype(float), Xc, wv)
+    res['samples']['vote_pseudoR2_cells_state_only'] = round(1 - r0.deviance / r0.null_deviance, 4)
+    # single-attribute conditional gaps
+    single_v, single_t = {}, {}
+    for a in MAIN + MEDIA_ATTRS:
+        rv = fit_logit(v.harris.astype(float), pd.concat([Xc, attr_design(v, [a])], axis=1), wv)
+        rt = fit_logit(t.voted.astype(float), pd.concat([Xt, attr_design(t, [a])], axis=1), wt)
+        single_v.update(coef_table(rv, [a], v, wv)); single_t.update(coef_table(rt, [a], t, wt))
+    res['lean_single'] = single_v
+    res['turnout_single'] = single_t
+    # raw weighted D two-party shares and turnout by category (descriptive)
+    raw = {}
+    for a in MAIN + MEDIA_ATTRS + ['bornagain']:
+        K = len(CATS[a])
+        raw[a] = {'categories': CATS[a],
+                  'harris_two_party': [round(float(np.average(v.harris[v[a] == k], weights=wv[v[a] == k])), 3) if (v[a] == k).sum() > 30 else None for k in range(K)],
+                  'n_voters': [int((v[a] == k).sum()) for k in range(K)],
+                  'validated_turnout': [round(float(np.average(t.voted[t[a] == k], weights=wt[t[a] == k])), 3) if (t[a] == k).sum() > 30 else None for k in range(K)]}
+    res['raw'] = raw
+    # extra sanity crosstabs
+    sc = {}
+    def share(mask):
+        return round(float(np.average(v.harris[mask], weights=wv[mask])), 3), int(mask.sum())
+    sc['white_bornagain_harris2p'] = share((v.race == 0) & (v.bornagain == 1))
+    sc['white_not_bornagain_harris2p'] = share((v.race == 0) & (v.bornagain == 0))
+    sc['white_catholic_harris2p'] = share((v.race == 0) & (v.religion == 1))
+    sc['hispanic_catholic_harris2p'] = share((v.race == 2) & (v.religion == 1))
+    sc['black_bornagain_harris2p'] = share((v.race == 1) & (v.bornagain == 1))
+    sc['union_household_current_harris2p'] = share(v.union == 0)
+    sc['gun_in_household_harris2p'] = share(v.gun.isin([0, 1]))
+    sc['no_gun_harris2p'] = share(v.gun == 2)
+    sc['lgbt_harris2p'] = share(v.lgbt == 1)
+    sc['veteran_harris2p'] = share(v.veteran == 1)
+    sc['rural_harris2p'] = share(v.urban == 3)
+    sc['jewish_harris2p'] = share(v.religion == 4)
+    sc['weekly_attenders_harris2p'] = share(v.attend == 0)
+    sc['parents_u18_harris2p'] = share(v.parent == 1)
+    sc['married_harris2p'] = share(v.marital == 1)
+    sc['unmarried_women_harris2p'] = share((v.marital != 1) & (v.sex == 1))
+    res['sanity'] = sc
+    return res, v, t
+
+
+# ---------------------------------------------------------------------------------------------
+# Conditional distributions (multinomial logit) for imputation onto Census/PUMS records
+def cond_design(df, model):
+    cols = {}
+    def add(col, ref, ncat):
+        for k in range(ncat):
+            if k != ref:
+                cols[f'{col}[{k}]'] = (df[col] == k).astype(float)
+    add('race', 0, 6); add('sex', 0, 2); add('age', 0, 5); add('edu', 1, 5)
+    col = (df.edu >= 3).astype(float)
+    for k in range(1, 6):
+        cols[f'race[{k}]:college'] = (df.race == k).astype(float) * col
+    for k in range(1, 5):
+        cols[f'age[{k}]:college'] = (df.age == k).astype(float) * col
+    cols['sex[1]:college'] = (df.sex == 1).astype(float) * col
+    if model == 'B':
+        add('income', 2, 7); add('marital', 1, 4); add('region', 2, 4)
+        cols['renter'] = (df.homeowner != 0).astype(float)
+        cols['veteran'] = df.veteran.astype(float)
+    return pd.DataFrame(cols, index=df.index)
+
+
+COND_ATTRS = SOCIAL_ATTRS + ['parent', 'newsint', 'foxnews', 'bornagain']
+
+
+def fit_conditionals(o):
+    out = {}
+    for a in COND_ATTRS:
+        if a == 'evang':
+            continue  # derive from bornagain x race
+        post = a == 'gun'
+        d = o[o.sex.notna()].copy()
+        wcol = 'commonpostweight' if post else 'commonweight'
+        d = d[d[wcol].notna() & d[a].notna()]
+        if a == 'foxnews':
+            wcol = 'commonweight'
+        res = {}
+        for model in ['A', 'B']:
+            dd = d if model == 'A' else d[d.income != 7]
+            X = cond_design(dd, model)
+            w = dd[wcol].values / dd[wcol].mean()
+            y = dd[a].astype(int).values
+            clf = LogisticRegression(C=1.0, max_iter=3000)
+            clf.fit(X.values, y, sample_weight=w)
+            classes = clf.classes_.tolist()
+            coef = clf.coef_; ic = clf.intercept_
+            if len(classes) == 2:  # binary: sklearn returns one row = log-odds of classes[1]
+                coef = np.vstack([np.zeros_like(coef[0]), coef[0]]); ic = np.array([0.0, ic[0]])
+            # fit check: weighted mean predicted vs observed
+            p = clf.predict_proba(X.values)
+            obs = np.array([np.average(y == c, weights=w) for c in classes])
+            res[model] = {'n': int(len(dd)), 'weight': wcol, 'classes': [CATS[a][c] for c in classes],
+                          'intercept': np.round(ic, 4).tolist(),
+                          'coef': {f: np.round(coef[:, j], 4).tolist() for j, f in enumerate(X.columns)},
+                          'observed_shares': np.round(obs, 4).tolist(),
+                          'mean_predicted': np.round(p.T @ w / w.sum(), 4).tolist()}
+        out[a] = res
+    return out
+
+
+def main():
+    src, dst = sys.argv[1], sys.argv[2]
+    o = recode(src)
+    res, v, t = run_regressions(o)
+    cond = fit_conditionals(o)
+    res['conditional_models'] = cond
+    with open(dst, 'w') as f:
+        json.dump(res, f, indent=1)
+    print('wrote', dst)
+
+
+if __name__ == '__main__':
+    main()
