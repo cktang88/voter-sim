@@ -503,7 +503,7 @@
   "year": 2024,
   "candidates": [
    {
-    "name": "Raúl M. Grijalva",
+    "name": "Ra\u00fal M. Grijalva",
     "party": "D",
     "partyName": "Democrat",
     "pct": 63.45,
@@ -517,7 +517,7 @@
     "votes": 99057
    }
   ],
-  "winner": "Raúl M. Grijalva",
+  "winner": "Ra\u00fal M. Grijalva",
   "winnerParty": "D",
   "uncontested": false,
   "sameParty": false,
@@ -1749,7 +1749,7 @@
   "year": 2024,
   "candidates": [
    {
-    "name": "Linda T. Sánchez",
+    "name": "Linda T. S\u00e1nchez",
     "party": "D",
     "partyName": "Democrat",
     "pct": 59.84,
@@ -1763,7 +1763,7 @@
     "votes": 110818
    }
   ],
-  "winner": "Linda T. Sánchez",
+  "winner": "Linda T. S\u00e1nchez",
   "winnerParty": "D",
   "uncontested": false,
   "sameParty": false,
@@ -1917,7 +1917,7 @@
   "year": 2024,
   "candidates": [
    {
-    "name": "Nanette Diaz Barragán",
+    "name": "Nanette Diaz Barrag\u00e1n",
     "party": "D",
     "partyName": "Democrat",
     "pct": 71.37,
@@ -1931,7 +1931,7 @@
     "votes": 66087
    }
   ],
-  "winner": "Nanette Diaz Barragán",
+  "winner": "Nanette Diaz Barrag\u00e1n",
   "winnerParty": "D",
   "uncontested": false,
   "sameParty": false,
@@ -3214,7 +3214,7 @@
     "votes": 185930
    },
    {
-    "name": "Tony D’Arrigo",
+    "name": "Tony D\u2019Arrigo",
     "party": "W",
     "partyName": "Write-in",
     "pct": 0.01,
@@ -4241,7 +4241,7 @@
     "votes": 21310
    },
    {
-    "name": "Idaho Law - Carta Sierra",
+    "name": "Carta Sierra",
     "party": "C",
     "partyName": "Constitution",
     "pct": 2.41,
@@ -4378,7 +4378,7 @@
   "year": 2024,
   "candidates": [
    {
-    "name": "Jesús G. \"Chuy\" García",
+    "name": "Jes\u00fas G. \"Chuy\" Garc\u00eda",
     "party": "D",
     "partyName": "Democrat",
     "pct": 67.51,
@@ -4406,7 +4406,7 @@
     "votes": 26
    }
   ],
-  "winner": "Jesús G. \"Chuy\" García",
+  "winner": "Jes\u00fas G. \"Chuy\" Garc\u00eda",
   "winnerParty": "D",
   "uncontested": false,
   "sameParty": false,
@@ -5071,7 +5071,7 @@
   "year": 2024,
   "candidates": [
    {
-    "name": "André Carson",
+    "name": "Andr\u00e9 Carson",
     "party": "D",
     "partyName": "Democrat",
     "pct": 68.34,
@@ -5092,7 +5092,7 @@
     "votes": 7369
    }
   ],
-  "winner": "André Carson",
+  "winner": "Andr\u00e9 Carson",
   "winnerParty": "D",
   "uncontested": false,
   "sameParty": false,
@@ -5960,7 +5960,7 @@
     "votes": 154985
    },
    {
-    "name": "Joshua W. O’Brien",
+    "name": "Joshua W. O\u2019Brien",
     "party": "L",
     "partyName": "Libertarian",
     "pct": 3.05,
@@ -9066,7 +9066,7 @@
     ]
    },
    {
-    "name": "Anthony D’Esposito",
+    "name": "Anthony D\u2019Esposito",
     "party": "R",
     "partyName": "Republican",
     "pct": 48.77,
@@ -9211,7 +9211,7 @@
   "year": 2024,
   "candidates": [
    {
-    "name": "Nydia M. Velázquez",
+    "name": "Nydia M. Vel\u00e1zquez",
     "party": "D",
     "partyName": "Democrat",
     "pct": 77.91,
@@ -9252,7 +9252,7 @@
     "votes": 549
    }
   ],
-  "winner": "Nydia M. Velázquez",
+  "winner": "Nydia M. Vel\u00e1zquez",
   "winnerParty": "D",
   "uncontested": false,
   "sameParty": false,
@@ -9941,8 +9941,8 @@
     "name": "Elise M. Stefanik",
     "party": "R",
     "partyName": "Republican",
-    "pct": 61.95,
-    "votes": 215996,
+    "pct": 62.1,
+    "votes": 216513,
     "ballotLines": [
      {
       "party": "Republican",
@@ -9958,8 +9958,8 @@
     "name": "Paula Collins",
     "party": "D",
     "partyName": "Democrat",
-    "pct": 37.99,
-    "votes": 132447,
+    "pct": 37.84,
+    "votes": 131930,
     "ballotLines": [
      {
       "party": "Democrat",
@@ -9988,7 +9988,7 @@
    "Blank": 11688,
    "Void": 130
   },
-  "notes": "Fusion voting: candidate votes are summed across ballot lines (see ballotLines)."
+  "notes": "Fusion voting: candidate votes are summed across ballot lines (see ballotLines). Votes corrected to NYSBOE certified results (audit)."
  },
  {
   "state": "NY",

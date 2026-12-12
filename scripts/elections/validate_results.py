@@ -125,7 +125,9 @@ def county(S):
             print(f"     {s['state']}: no county data")
             continue
         d = {k: 100.0 * (a[k] - s[k]) / s[k] for k in ("dem", "rep", "total")}
-        flag = abs(d["dem"]) > 0.5 or abs(d["rep"]) > 0.5
+        # ME and RI count some ballots centrally (not by town/county); see apply_corrections.py
+        tol = 1.5 if s["state"] in ("ME", "RI") else 0.5
+        flag = abs(d["dem"]) > tol or abs(d["rep"]) > tol
         if flag or abs(d["total"]) > 0.5:
             worst.append(f"{s['state']} dem {d['dem']:+.3f}% rep {d['rep']:+.3f}% total {d['total']:+.3f}%")
         if flag:
