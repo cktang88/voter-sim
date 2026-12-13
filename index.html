@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Who Votes? — U.S. Electorate Simulator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <meta name="claude:search" content="Interactive U.S. election simulator: choose who is allowed to vote by race, sex, age, education, citizenship, income, voter-ID rules and more, and see who would win the presidency, Senate, House and governorships. A zoomable red-and-blue map of states, counties and congressional districts with live electoral-vote and seat counts, built on Census ACS data and official results.">
+    <script type="module" crossorigin src="./assets/index-C2Ba5TXY.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C1X5W3lN.css">
+  </head>
+  <body>
+    <header class="mast">
+      <div class="brand">
+        <h1>Who Votes?</h1>
+        <p>Change who is allowed to vote — and watch who wins the White House, Senate, House and governors' mansions.</p>
+      </div>
+      <div class="top-actions">
+        <label class="preset"><span>Try a scenario</span>
+          <select id="preset"></select>
+        </label>
+        <button id="reset" class="btn">Reset to real world</button>
+        <button id="about-btn" class="btn ghost">How it works</button>
+      </div>
+    </header>
+    <div class="layout">
+      <aside id="filters" class="filters"></aside>
+      <main class="main">
+        <section id="elig" class="elig"></section>
+        <section id="scoreboard" class="scoreboard"></section>
+        <section class="map-wrap">
+          <div class="map-toolbar">
+            <div id="office-tabs" class="tabs"></div>
+            <div class="map-opts">
+              <label id="group-wrap">Group winners by <select id="group-by"></select></label>
+              <label id="issue-wrap" class="hidden">Issue <select id="issue-sel"></select></label>
+              <label id="issuegeo-wrap" class="hidden">Map by <select id="issue-geo"><option value="states">State</option><option value="counties">County</option></select></label>
+              <label>Shade map by <select id="color-mode">
+                <option value="margin">Simulated winner</option>
+                <option value="shift">Shift vs. actual result</option>
+                <option value="eligible">Share of adults who may vote</option>
+              </select></label>
+              <button id="zoom-out" class="btn small">Whole U.S.</button>
+            </div>
+          </div>
+          <div id="map" class="map"></div>
+          <div id="legend" class="legend"></div>
+          <div id="tooltip" class="tooltip"></div>
+        </section>
+        <section id="analysis" class="analysis"></section>
+      </main>
+      <aside id="detail" class="detail"></aside>
+    </div>
+    <div id="about" class="modal hidden"><div class="modal-body"><button class="close" id="about-close">×</button><div id="about-content"></div></div></div>
+    <div id="pop" class="pop" role="tooltip"></div>
+    <div id="loading" class="loading">Loading Census data &amp; calibrating 3,700+ races…</div>
+  </body>
+</html>

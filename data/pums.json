@@ -1,0 +1,348 @@
+{
+ "source": "ACS 2024 1-year PUMS (persons 16+, 50 states + DC), weighted subsample with 2020 PUMA codes",
+ "densityCuts": [
+  50,
+  200,
+  800,
+  3000
+ ],
+ "n": 818260,
+ "columns": [
+  {
+   "name": "st",
+   "type": "uint8",
+   "offset": 0
+  },
+  {
+   "name": "puma",
+   "type": "uint16",
+   "offset": 818260
+  },
+  {
+   "name": "cell",
+   "type": "uint16",
+   "offset": 2454780
+  },
+  {
+   "name": "w",
+   "type": "float32",
+   "offset": 4091300
+  },
+  {
+   "name": "citizenship",
+   "type": "nibble",
+   "offset": 7364340
+  },
+  {
+   "name": "income",
+   "type": "nibble",
+   "offset": 7773472
+  },
+  {
+   "name": "poverty",
+   "type": "nibble",
+   "offset": 8182604
+  },
+  {
+   "name": "occupation",
+   "type": "nibble",
+   "offset": 8591736
+  },
+  {
+   "name": "homeowner",
+   "type": "nibble",
+   "offset": 9000868
+  },
+  {
+   "name": "insurance",
+   "type": "nibble",
+   "offset": 9410000
+  },
+  {
+   "name": "veteran",
+   "type": "nibble",
+   "offset": 9819132
+  },
+  {
+   "name": "marital",
+   "type": "nibble",
+   "offset": 10228264
+  },
+  {
+   "name": "disability",
+   "type": "nibble",
+   "offset": 10637396
+  },
+  {
+   "name": "mobility",
+   "type": "nibble",
+   "offset": 11046528
+  },
+  {
+   "name": "internet",
+   "type": "nibble",
+   "offset": 11455660
+  },
+  {
+   "name": "language",
+   "type": "nibble",
+   "offset": 11864792
+  },
+  {
+   "name": "hispOrigin",
+   "type": "nibble",
+   "offset": 12273924
+  },
+  {
+   "name": "asianOrigin",
+   "type": "nibble",
+   "offset": 12683056
+  },
+  {
+   "name": "field",
+   "type": "nibble",
+   "offset": 13092188
+  },
+  {
+   "name": "religion",
+   "type": "nibble",
+   "offset": 13501320
+  },
+  {
+   "name": "evang",
+   "type": "nibble",
+   "offset": 13910452
+  },
+  {
+   "name": "attend",
+   "type": "nibble",
+   "offset": 14319584
+  },
+  {
+   "name": "gun",
+   "type": "nibble",
+   "offset": 14728716
+  },
+  {
+   "name": "union",
+   "type": "nibble",
+   "offset": 15137848
+  },
+  {
+   "name": "lgbt",
+   "type": "nibble",
+   "offset": 15546980
+  },
+  {
+   "name": "urban",
+   "type": "nibble",
+   "offset": 15956112
+  },
+  {
+   "name": "parent",
+   "type": "nibble",
+   "offset": 16365244
+  },
+  {
+   "name": "milhh",
+   "type": "nibble",
+   "offset": 16774376
+  },
+  {
+   "name": "newsint",
+   "type": "nibble",
+   "offset": 17183508
+  },
+  {
+   "name": "foxnews",
+   "type": "nibble",
+   "offset": 17592640
+  }
+ ],
+ "attrs": [
+  "citizenship",
+  "income",
+  "poverty",
+  "occupation",
+  "homeowner",
+  "insurance",
+  "veteran",
+  "marital",
+  "disability",
+  "mobility",
+  "internet",
+  "language",
+  "hispOrigin",
+  "asianOrigin",
+  "field",
+  "religion",
+  "evang",
+  "attend",
+  "gun",
+  "union",
+  "lgbt",
+  "urban",
+  "parent",
+  "milhh",
+  "newsint",
+  "foxnews"
+ ],
+ "K": {
+  "citizenship": 3,
+  "income": 7,
+  "poverty": 2,
+  "occupation": 8,
+  "homeowner": 2,
+  "insurance": 2,
+  "veteran": 2,
+  "marital": 4,
+  "disability": 2,
+  "mobility": 5,
+  "internet": 3,
+  "language": 5,
+  "hispOrigin": 8,
+  "asianOrigin": 8,
+  "field": 6,
+  "religion": 9,
+  "evang": 3,
+  "attend": 4,
+  "gun": 4,
+  "union": 3,
+  "lgbt": 3,
+  "urban": 4,
+  "parent": 2,
+  "milhh": 2,
+  "newsint": 3,
+  "foxnews": 2
+ },
+ "nationalShares18": {
+  "citizenship": [
+   0.8237388669427804,
+   0.09424522106797871,
+   0.08201591198924084
+  ],
+  "income": [
+   0.12276860823581343,
+   0.13082701583917122,
+   0.13922453244052194,
+   0.12775943473571477,
+   0.19391924326366247,
+   0.1144131547109815,
+   0.17108801077413469
+  ],
+  "poverty": [
+   0.1091089262974822,
+   0.8908910737025177
+  ],
+  "occupation": [
+   0.27234285775696193,
+   0.09971707688462826,
+   0.11707648349297595,
+   0.051476857404950734,
+   0.07808219298029107,
+   0.004734040042911298,
+   0.028910430336293418,
+   0.34766006110098735
+  ],
+  "homeowner": [
+   0.6708943320286906,
+   0.3291056679713093
+  ],
+  "insurance": [
+   0.9089963113065505,
+   0.09100368869344952
+  ],
+  "veteran": [
+   0.05889468338129569,
+   0.9411053166187043
+  ],
+  "marital": [
+   0.3155282748965778,
+   0.5024495034656068,
+   0.124710293881443,
+   0.05731192775637234
+  ],
+  "disability": [
+   0.1652135715384453,
+   0.8347864284615547
+  ],
+  "mobility": [
+   0.8794265821909671,
+   0.013832252435875343,
+   0.07681555591281876,
+   0.02257943777206945,
+   0.007346171688269324
+  ],
+  "internet": [
+   0.9601242483633942,
+   0.016307414340739314,
+   0.02356833729586648
+  ],
+  "language": [
+   0.7680257102874902,
+   0.07567706136428477,
+   0.06142842899988425,
+   0.058969256377643255,
+   0.0358995429706975
+  ],
+  "hispOrigin": [
+   0.10188302409968439,
+   0.01657706556572791,
+   0.008798984924153324,
+   0.006720026441401461,
+   0.019749192554324307,
+   0.016260108815132117,
+   0.011183805324134004,
+   0.8188277922754424
+  ],
+  "asianOrigin": [
+   0.015166577341720434,
+   0.014905356693317268,
+   0.010250716741203241,
+   0.006215277007043382,
+   0.005028934352518322,
+   0.002464448748732551,
+   0.010573772843700613,
+   0.9353949162717642
+  ],
+  "field": [
+   0.12364080807387152,
+   0.034286309295934674,
+   0.06821619192479636,
+   0.036123969185206065,
+   0.07978664751435245,
+   0.6579460740058389
+  ]
+ },
+ "matched": {
+  "source": "CES 2024 Common Content (doi:10.7910/DVN/X11EP6), commonweight",
+  "attrs": [
+   "religion",
+   "evang",
+   "attend",
+   "gun",
+   "union",
+   "lgbt",
+   "urban",
+   "parent",
+   "milhh",
+   "newsint",
+   "foxnews"
+  ],
+  "levelCounts": [
+   245876,
+   176230,
+   140584,
+   144466,
+   97131,
+   215,
+   723,
+   59,
+   626,
+   2919,
+   4019,
+   2616,
+   2796
+  ]
+ }
+}
