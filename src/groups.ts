@@ -2,17 +2,26 @@
 // Politician attributes come from data/elections/candidates.json (built by scripts/elections/candidates/*:
 // congress-legislators, Voteview DW-NOMINATE, Wikipedia infoboxes, categories and member lists).
 import candData from '../data/elections/candidates.json';
+import extraData from '../data/elections/candidates_extra.json';
 import type { Contest, ContestResult } from './elections';
 
 export interface Pol {
   gender: 'M' | 'F' | null; birthYear: number | null; race: string | null; incumbent: boolean | null;
   veteran: boolean | null; nominate: number | null; caucuses: string[]; trumpEndorsed: boolean | null;
   priorOffice: string | null; src: string;
+  // scripts/elections/candidates/enrich.py
+  religion?: string | null; congressYears?: number; lawDegree?: boolean; receipts?: number; selfFunded?: number;
+  lgbtq?: boolean; objector2021?: boolean | null;
 }
-const CANDS = candData as unknown as Record<string, Pol>;
+const CANDS: Record<string, Pol> = {};
+for (const [k, v] of Object.entries(candData as unknown as Record<string, Pol>)) CANDS[k] = { ...v, ...((extraData as Record<string, Partial<Pol>>)[k] ?? {}) };
 
 export interface Cat { key: string; label: string; color: string; short?: string }
-export interface Grouping { id: string; label: string; help: string; cats: Cat[]; of: (p: Pol | null, side: 'D' | 'R', c: Contest) => string }
+export interface Grouping {
+  id: string; label: string; help: string; cats: Cat[];
+  /** r: the race's result (simulated, or real when grouping the actual winners) for groupings about the race itself */
+  of: (p: Pol | null, side: 'D' | 'R', c: Contest, r: { share: number; flipped: boolean }) => string;
+}
 
 export const UNKNOWN: Cat = { key: '?', label: 'No data', color: '#d4d2cc' };
 // Categorical slots (validated: CVD ΔE ≥ 12.6, normal ≥ 20.5). Party blue/red are kept out so a
@@ -100,6 +109,83 @@ export const GROUPINGS: Grouping[] = [
       return yes(p?.trumpEndorsed ?? null);
     },
   },
+  {
+    id: 'religion', label: 'Religion',
+    help: 'Pew Research Center, “Faith on the Hill” (Jan. 2025): religious affiliation of every member of the 119th Congress, from CQ Roll Call’s survey of members. Only people seated in January 2025 are covered, so governors, challengers and newer members show as “No data”.',
+    cats: [
+      { key: 'Protestant', label: 'Protestant', color: C[0] }, { key: 'Catholic', label: 'Catholic', color: C[1] }, { key: 'Jewish', label: 'Jewish', color: C[2] },
+      { key: 'Latter-day Saint', label: 'Latter-day Saint', short: 'LDS', color: C[3] }, { key: 'other', label: 'Orthodox, Muslim, Hindu, Buddhist, other', short: 'Other faith', color: C[4] },
+      { key: 'Unaffiliated / none', label: 'Unaffiliated / none', short: 'None', color: C[5] }, { key: "Didn't say", label: 'Didn’t say', color: '#a8a49b' },
+    ],
+    of: p => { const x = p?.religion; if (!x) return '?'; return ['Protestant', 'Catholic', 'Jewish', 'Latter-day Saint', 'Unaffiliated / none', "Didn't say"].includes(x) ? x : 'other'; },
+  },
+  {
+    id: 'seniority', label: 'Years in Congress',
+    help: 'Years served in the U.S. House or Senate before this race’s election day, from the congress-legislators term records. “Not in Congress before” covers governors, state officials and challengers who never served.',
+    cats: [
+      { key: '0', label: 'Not in Congress before', short: 'Never served', color: SEQ[0] }, { key: '1', label: 'Under 4 years', short: '< 4 yrs', color: SEQ[1] },
+      { key: '2', label: '4–10 years', color: SEQ[2] }, { key: '3', label: '10–20 years', color: SEQ[3] }, { key: '4', label: '20+ years', color: SEQ[4] },
+    ],
+    of: p => { if (!p) return '?'; const y = p.congressYears ?? 0; return y <= 0 ? '0' : y < 4 ? '1' : y < 10 ? '2' : y < 20 ? '3' : '4'; },
+  },
+  {
+    id: 'law', label: 'Lawyer (law degree)',
+    help: 'A law degree (J.D., LL.B. or a law school) in the education fields of the person’s Wikipedia infobox. People without a Wikipedia article, or whose infobox lists no education, show as “No data”.',
+    cats: [{ key: 'y', label: 'Law degree', color: C[2] }, { key: 'n', label: 'No law degree', color: C[0] }],
+    of: p => (p?.lawDegree == null ? '?' : p.lawDegree ? 'y' : 'n'),
+  },
+  {
+    id: 'money', label: 'Campaign money raised',
+    help: 'Total receipts of the candidate’s campaign committee in the race’s two-year cycle (FEC all-candidates summary files for 2022, 2024 and 2026). Senators raise over six years, so this undercounts them; outside money (super PACs, parties) is not included. Governors are not in FEC data, and presidential candidates are left out because FEC’s 2024 summary files link only a $29k committee to Trump’s candidate ID.',
+    cats: [
+      { key: '0', label: 'Under $1M', color: SEQ[0] }, { key: '1', label: '$1–5M', color: SEQ[1] }, { key: '2', label: '$5–20M', color: SEQ[2] },
+      { key: '3', label: '$20–50M', color: SEQ[3] }, { key: '4', label: '$50M+', color: SEQ[4] },
+    ],
+    of: p => { const x = p?.receipts; if (x == null) return '?'; return x < 1e6 ? '0' : x < 5e6 ? '1' : x < 2e7 ? '2' : x < 5e7 ? '3' : '4'; },
+  },
+  {
+    id: 'outraised', label: 'Outraised the opponent?',
+    help: 'Did the winner’s campaign raise more than the other side’s (FEC receipts, same cycle)? Federal races only; outside spending not included.',
+    cats: [{ key: 'y', label: 'Raised more', color: C[0] }, { key: 'n', label: 'Was outraised', color: C[1] }],
+    of: (p, side, c) => {
+      const o = CANDS[keyOf(c, side === 'D' ? c.rName : c.dName)];
+      if (p?.receipts == null || o?.receipts == null) return '?';
+      return p.receipts >= o.receipts ? 'y' : 'n';
+    },
+  },
+  {
+    id: 'selffund', label: 'Self-funded',
+    help: 'At least $1 million, or a quarter of the campaign’s money, came from the candidate’s own contributions and loans (FEC).',
+    cats: [{ key: 'y', label: 'Self-funded ($1M+ or 25%+)', short: 'Self-funded', color: C[3] }, { key: 'n', label: 'Mostly others’ money', short: 'Not self-funded', color: C[0] }],
+    of: p => { if (p?.receipts == null) return '?'; const s = p.selfFunded ?? 0; return s >= 1e6 || (p.receipts > 0 && s / p.receipts >= 0.25) ? 'y' : 'n'; },
+  },
+  {
+    id: 'lgbtq', label: 'LGBTQ',
+    help: 'Listed in Wikipedia’s “List of LGBTQ members of the United States Congress” (openly LGBTQ members, current and former). Candidates who never served in Congress are not covered and count as not listed.',
+    cats: [{ key: 'y', label: 'Openly LGBTQ member', short: 'LGBTQ', color: C[4] }, { key: 'n', label: 'Not listed', color: '#d9d4c7' }],
+    of: p => (p ? (p.lgbtq ? 'y' : 'n') : '?'),
+  },
+  {
+    id: 'jan6', label: '2020 election certification vote',
+    help: 'Members of Congress on Jan. 6–7, 2021: did they vote to sustain the objection to Arizona’s or Pennsylvania’s electoral votes? (147 did: House roll calls 10 and 11, Senate votes 1 and 2 of the 117th Congress.) Everyone else then in Congress voted to count them.',
+    cats: [{ key: 'y', label: 'Objected to certifying', short: 'Objected', color: '#ad2620' }, { key: 'n', label: 'Voted to certify', short: 'Certified', color: C[0] }, { key: 'x', label: 'Not in Congress then', short: 'Not in Congress', color: '#d9d4c7' }],
+    of: p => (p == null ? '?' : p.objector2021 == null ? 'x' : p.objector2021 ? 'y' : 'n'),
+  },
+  {
+    id: 'margin', label: 'Winning margin',
+    help: 'How safely the winner wins in this scenario (two-party margin). With no filters this is the real margin.',
+    cats: [
+      { key: '0', label: 'Toss-up (under 5 pts)', short: '< 5 pts', color: '#f2a600' }, { key: '1', label: 'Competitive (5–10 pts)', short: '5–10 pts', color: '#7fcab6' },
+      { key: '2', label: 'Comfortable (10–20 pts)', short: '10–20 pts', color: '#2f9c83' }, { key: '3', label: 'Safe (20+ pts)', short: '20+ pts', color: '#073b32' },
+    ],
+    of: (_p, _s, _c, r) => { const m = Math.abs(200 * r.share - 100); return !isFinite(m) ? '?' : m < 5 ? '0' : m < 10 ? '1' : m < 20 ? '2' : '3'; },
+  },
+  {
+    id: 'flip', label: 'Seat changes party?',
+    help: 'Does the scenario’s winner come from the other side than the real winner?',
+    cats: [{ key: 'y', label: 'Changes party', color: '#6a4ce2' }, { key: 'n', label: 'Same party as in reality', short: 'Same party', color: '#d9d4c7' }],
+    of: (_p, _s, _c, r) => (r.flipped ? 'y' : 'n'),
+  },
 ];
 export const GROUP_BY_ID = new Map(GROUPINGS.map(g => [g.id, g]));
 
@@ -114,7 +200,7 @@ export function polOf(c: Contest, side: 'D' | 'R'): Pol | null {
 export function catOf(g: Grouping, r: ContestResult, actual = false): Cat {
   const side = (actual ? r.c.actualWinner : r.winner) as 'D' | 'R' | null;
   if (!side) return UNKNOWN;
-  const k = g.of(polOf(r.c, side), side, r.c);
+  const k = g.of(polOf(r.c, side), side, r.c, actual ? { share: r.actualShare, flipped: false } : { share: r.dShare, flipped: !!r.flipped });
   return g.cats.find(x => x.key === k) ?? UNKNOWN;
 }
 
@@ -131,5 +217,11 @@ export function polLine(p: Pol | null): string {
   if (p.nominate != null) bits.push(`NOMINATE ${p.nominate >= 0 ? '+' : ''}${p.nominate.toFixed(2)}`);
   if (p.caucuses.length) bits.push(p.caucuses.join(', '));
   if (p.trumpEndorsed) bits.push('Trump-endorsed');
+  if (p.religion) bits.push(p.religion);
+  if (p.congressYears) bits.push(`${Math.round(p.congressYears)} yrs in Congress`);
+  if (p.lawDegree) bits.push('lawyer');
+  if (p.receipts != null) bits.push(`raised $${p.receipts >= 1e6 ? (p.receipts / 1e6).toFixed(1) + 'M' : Math.round(p.receipts / 1e3) + 'k'}`);
+  if (p.lgbtq) bits.push('LGBTQ');
+  if (p.objector2021) bits.push('objected to 2020 certification');
   return bits.join(' · ') || 'no biographical data';
 }

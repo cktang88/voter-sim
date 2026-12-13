@@ -1,0 +1,8352 @@
+{
+"governor|AK|-|2026|Bernadette Wilson": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"governor|AK|-|2026|Jonathan Kreiss-Tomkins": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|AL|-|2026|Doug Jones": {
+"congressYears": 3.0,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null
+},
+"governor|AL|-|2026|Tommy Tuberville": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"religion": "Protestant"
+},
+"governor|AR|-|2026|Fredrick Love": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|AR|-|2026|Sarah Huckabee Sanders": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|AZ|-|2026|Andy Biggs": {
+"congressYears": 9.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": true,
+"religion": "Latter-day Saint"
+},
+"governor|AZ|-|2026|Katie Hobbs": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|CA|-|2026|Steve Hilton": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|CA|-|2026|Xavier Becerra": {
+"congressYears": 24.0,
+"lgbtq": false,
+"objector2021": null
+},
+"governor|CO|-|2026|Phil Weiser": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false
+},
+"governor|CO|-|2026|Victor Marx": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"governor|CT|-|2026|Ned Lamont": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|CT|-|2026|Ryan Fazio": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|DE|-|2024|Matt Meyer": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false
+},
+"governor|DE|-|2024|Mike Ramone": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|FL|-|2026|Byron Donalds": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"religion": "Protestant"
+},
+"governor|FL|-|2026|David Jolly": {
+"congressYears": 2.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null
+},
+"governor|GA|-|2026|Keisha Lance Bottoms": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false
+},
+"governor|GA|-|2026|Rick Jackson": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|HI|-|2026|Gary Cordery": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"governor|HI|-|2026|Josh Green": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|IA|-|2026|Rob Sand": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false
+},
+"governor|IA|-|2026|Zach Lahn": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"governor|ID|-|2026|Brad Little": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|ID|-|2026|Terri Pickens": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"governor|IL|-|2026|Darren Bailey": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|IL|-|2026|JB Pritzker": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false
+},
+"governor|IN|-|2024|Jennifer McCormick": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|IN|-|2024|Mike Braun": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false
+},
+"governor|KS|-|2026|Cindy Holscher": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|KS|-|2026|Ty Masterson": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|KY|-|2023|Andy Beshear": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false
+},
+"governor|KY|-|2023|Daniel Cameron": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false
+},
+"governor|LA|-|2023|Jeff Landry": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false
+},
+"governor|LA|-|2023|Shawn Wilson": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|MA|-|2026|Maura Healey": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false
+},
+"governor|MA|-|2026|Michael Minogue": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"governor|MD|-|2026|Dan Cox": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false
+},
+"governor|MD|-|2026|Wes Moore": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|ME|-|2026|Hannah Pingree": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|ME|-|2026|Robert B. Charles": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false
+},
+"governor|MI|-|2026|Jocelyn Benson": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false
+},
+"governor|MI|-|2026|John James": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"religion": "Protestant"
+},
+"governor|MN|-|2026|Amy Klobuchar": {
+"congressYears": 19.8,
+"lgbtq": false,
+"objector2021": false,
+"religion": "Protestant"
+},
+"governor|MN|-|2026|Lisa Demuth": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"governor|MO|-|2024|Crystal Quade": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|MO|-|2024|Mike Kehoe": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"governor|MS|-|2023|Brandon Presley": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|MS|-|2023|Tate Reeves": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|MT|-|2024|Greg Gianforte": {
+"congressYears": 3.6,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null
+},
+"governor|MT|-|2024|Ryan Busse": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"governor|NC|-|2024|Josh Stein": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false
+},
+"governor|NC|-|2024|Mark Robinson": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|ND|-|2024|Kelly Armstrong": {
+"congressYears": 5.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false
+},
+"governor|ND|-|2024|Merrill Piepkorn": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|NE|-|2026|Jim Pillen": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|NE|-|2026|Lynne Walz": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|NH|-|2026|Cinde Warmington": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false
+},
+"governor|NH|-|2026|Kelly Ayotte": {
+"congressYears": 6.0,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null
+},
+"governor|NJ|-|2025|Jack Ciattarelli": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|NJ|-|2025|Mikie Sherrill": {
+"congressYears": 6.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"religion": "Catholic"
+},
+"governor|NM|-|2026|Deb Haaland": {
+"congressYears": 2.2,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false
+},
+"governor|NM|-|2026|Gregg Hull": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"governor|NV|-|2026|Aaron Ford": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"governor|NV|-|2026|Joe Lombardo": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|NY|-|2026|Bruce Blakeman": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false
+},
+"governor|NY|-|2026|Kathy Hochul": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false
+},
+"governor|OH|-|2026|Amy Acton": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|OH|-|2026|Vivek Ramaswamy": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false
+},
+"governor|OK|-|2026|Cyndi Munson": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|OK|-|2026|Mike Mazzei": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|OR|-|2026|Christine Drazan": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|OR|-|2026|Tina Kotek": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"governor|PA|-|2026|Josh Shapiro": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false
+},
+"governor|PA|-|2026|Stacy Garrity": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|RI|-|2026|Aaron C. Guckian": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"governor|RI|-|2026|Helena Buonanno Foulkes": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|SC|-|2026|Alan Wilson": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false
+},
+"governor|SC|-|2026|Jermaine Johnson": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|SD|-|2026|Dan Ahlers": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|SD|-|2026|Larry Rhoden": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"governor|TN|-|2026|Jerri Green": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"governor|TN|-|2026|Marsha Blackburn": {
+"congressYears": 23.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"religion": "Protestant"
+},
+"governor|TX|-|2026|Gina Hinojosa": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false
+},
+"governor|TX|-|2026|Greg Abbott": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false
+},
+"governor|UT|-|2024|Brian King": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false
+},
+"governor|UT|-|2024|Spencer Cox": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false
+},
+"governor|VA|-|2025|Abigail Spanberger": {
+"congressYears": 6.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false
+},
+"governor|VA|-|2025|Winsome Earle-Sears": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|VT|-|2026|Amanda Janoo": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"governor|VT|-|2026|Phil Scott": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|WA|-|2024|Bob Ferguson": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false
+},
+"governor|WA|-|2024|Dave Reichert": {
+"congressYears": 14.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null
+},
+"governor|WI|-|2026|David Crowley": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|WI|-|2026|Tom Tiffany": {
+"congressYears": 6.5,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"religion": "Protestant"
+},
+"governor|WV|-|2024|Patrick Morrisey": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false
+},
+"governor|WV|-|2024|Steve Williams": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|WY|-|2026|Eric Barlow": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"governor|WY|-|2026|Kenneth Casner": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"governor|WY|-|2026|Rebecca Bextel": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|AK|0|2024|Mary Sattler Peltola": {
+"congressYears": 2.2,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 13443537,
+"selfFunded": 0
+},
+"house|AK|0|2024|Nick Begich": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 2810468,
+"religion": "Protestant",
+"selfFunded": 599
+},
+"house|AL|1|2024|Barry Moore": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1130187,
+"religion": "Protestant",
+"selfFunded": 20000
+},
+"house|AL|1|2024|Tom Holmes": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 17699,
+"selfFunded": 12616
+},
+"house|AL|2|2024|Caroleene Dobson": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"receipts": 3857871,
+"selfFunded": 2138000
+},
+"house|AL|2|2024|Shomari Figures": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 2628629,
+"religion": "Protestant",
+"selfFunded": 28485
+},
+"house|AL|3|2024|Mike Rogers": {
+"congressYears": 21.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 2931556,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|AL|4|2024|Robert B. Aderholt": {
+"congressYears": 27.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1499912,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|AL|5|2024|Dale W. Strong": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1301231,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|AL|6|2024|Elizabeth Anderson": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 208724,
+"selfFunded": 3642
+},
+"house|AL|6|2024|Gary J. Palmer": {
+"congressYears": 9.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1728601,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|AL|7|2024|Robin Litaker": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 42634,
+"selfFunded": 17180
+},
+"house|AL|7|2024|Terri A. Sewell": {
+"congressYears": 13.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 3036771,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|AR|1|2024|Eric A. \"Rick\" Crawford": {
+"congressYears": 13.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1098029,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|AR|1|2024|Rodney Govens": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 95239,
+"selfFunded": 23538
+},
+"house|AR|2|2024|J. French Hill": {
+"congressYears": 9.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 3802051,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|AR|2|2024|Marcus A. Jones": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 476872,
+"selfFunded": 0
+},
+"house|AR|3|2024|Caitlin Draper": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|AR|3|2024|Steve Womack": {
+"congressYears": 13.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2474938,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|AR|4|2024|Bruce Westerman": {
+"congressYears": 9.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2736567,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|AR|4|2024|Risie Howard": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 12982,
+"selfFunded": 1325
+},
+"house|AZ|1|2024|Amish Shah": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 6343150,
+"selfFunded": 194325
+},
+"house|AZ|1|2024|David Schweikert": {
+"congressYears": 13.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 4213495,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|AZ|2|2024|Elijah Crane": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 8559239,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|AZ|2|2024|Jonathan Nez": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 5522850,
+"selfFunded": 20
+},
+"house|AZ|3|2024|Jeff Zink": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 60847,
+"selfFunded": 30000
+},
+"house|AZ|3|2024|Yassamin Ansari": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 2876682,
+"religion": "Unaffiliated / none",
+"selfFunded": 480209
+},
+"house|AZ|4|2024|Greg Stanton": {
+"congressYears": 5.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2796249,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|AZ|4|2024|Kelly Cooper": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 788327,
+"selfFunded": 51012
+},
+"house|AZ|5|2024|Andy Biggs": {
+"congressYears": 7.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1383059,
+"religion": "Latter-day Saint",
+"selfFunded": 0
+},
+"house|AZ|5|2024|Katrina Schaffner": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 69746,
+"selfFunded": 0
+},
+"house|AZ|6|2024|Juan Ciscomani": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 7035782,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|AZ|6|2024|Kirsten Engel": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"receipts": 8461618,
+"selfFunded": 0
+},
+"house|AZ|7|2024|Daniel Francis Butierez, Sr.": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 78607,
+"selfFunded": 46595
+},
+"house|AZ|7|2024|Ra\u00fal M. Grijalva": {
+"congressYears": 21.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 643863,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|AZ|8|2024|Abraham \"Abe\" Hamadeh": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1994019,
+"religion": "Unaffiliated / none",
+"selfFunded": 399030
+},
+"house|AZ|8|2024|Gregory Whitten": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 576753,
+"selfFunded": 108447
+},
+"house|AZ|9|2024|Paul A. Gosar": {
+"congressYears": 13.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 478478,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|AZ|9|2024|Quacy Smith": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 236354,
+"selfFunded": 83178
+},
+"house|CA|10|2024|Katherine Piccinini": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 40734,
+"selfFunded": 2312
+},
+"house|CA|10|2024|Mark DeSaulnier": {
+"congressYears": 9.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 664975,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|CA|11|2024|Bruce Lou": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 208130,
+"selfFunded": 91321
+},
+"house|CA|11|2024|Nancy Pelosi": {
+"congressYears": 37.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 10223364,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|CA|12|2024|Jennifer Tran": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 344452,
+"selfFunded": 50061
+},
+"house|CA|12|2024|Lateefah Simon": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 2231456,
+"religion": "Muslim",
+"selfFunded": 0
+},
+"house|CA|13|2024|Adam Gray": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 6432862,
+"religion": "Didn't say",
+"selfFunded": 0
+},
+"house|CA|13|2024|John S. Duarte": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 4576132,
+"selfFunded": 0
+},
+"house|CA|14|2024|Eric Swalwell": {
+"congressYears": 11.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 4143083,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|CA|14|2024|Vin Kruttiventi": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 850583,
+"selfFunded": 700000
+},
+"house|CA|15|2024|Anna Cheng Kramer": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 160183,
+"selfFunded": 19500
+},
+"house|CA|15|2024|Kevin Mullin": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 808091,
+"religion": "Catholic",
+"selfFunded": 50000
+},
+"house|CA|16|2024|Evan Low": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 3717869,
+"selfFunded": 20262
+},
+"house|CA|16|2024|Sam Liccardo": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 6226443,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|CA|17|2024|Anita Chen": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 73273,
+"selfFunded": 464
+},
+"house|CA|17|2024|Ro Khanna": {
+"congressYears": 7.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 10570516,
+"religion": "Hindu",
+"selfFunded": 0
+},
+"house|CA|18|2024|Peter D. Hernandez": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 198167,
+"selfFunded": 0
+},
+"house|CA|18|2024|Zoe Lofgren": {
+"congressYears": 29.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2327180,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|CA|19|2024|Jason Michael Anderson": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 18045,
+"selfFunded": 10096
+},
+"house|CA|19|2024|Jimmy Panetta": {
+"congressYears": 7.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 3357555,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|CA|1|2024|Doug LaMalfa": {
+"congressYears": 11.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1012001,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|CA|1|2024|Rose Penelope Yee": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 86106,
+"selfFunded": 20000
+},
+"house|CA|20|2024|Mike Boudreaux": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 457482,
+"selfFunded": 0
+},
+"house|CA|20|2024|Vince Fong": {
+"congressYears": 0.4,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 2311887,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|CA|21|2024|Jim Costa": {
+"congressYears": 19.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1705408,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|CA|21|2024|Michael Maher": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 785001,
+"selfFunded": 6500
+},
+"house|CA|22|2024|David G. Valadao": {
+"congressYears": 9.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 4912595,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|CA|22|2024|Rudy Salas": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 6515960,
+"selfFunded": 0
+},
+"house|CA|23|2024|Derek Marshall": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 759289,
+"selfFunded": 0
+},
+"house|CA|23|2024|Jay Obernolte": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1532907,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|CA|24|2024|Salud O. Carbajal": {
+"congressYears": 7.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2037380,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|CA|24|2024|Thomas Cole": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 42872,
+"selfFunded": 19920
+},
+"house|CA|25|2024|Ian M. Weeks": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 147439,
+"selfFunded": 0
+},
+"house|CA|25|2024|Raul Ruiz": {
+"congressYears": 11.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2504795,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|CA|26|2024|Julia Brownley": {
+"congressYears": 11.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1599723,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|CA|26|2024|Michael Koslow": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 100755,
+"selfFunded": 33000
+},
+"house|CA|27|2024|George Whitesides": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 10614138,
+"religion": "Protestant",
+"selfFunded": 1583628
+},
+"house|CA|27|2024|Mike Garcia": {
+"congressYears": 4.5,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 6539108,
+"selfFunded": 0
+},
+"house|CA|28|2024|April A. Verlato": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 349181,
+"selfFunded": 0
+},
+"house|CA|28|2024|Judy Chu": {
+"congressYears": 15.3,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1915612,
+"religion": "Other / Unitarian",
+"selfFunded": 0
+},
+"house|CA|29|2024|Benito Benny Bernal": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 55144,
+"selfFunded": 10110
+},
+"house|CA|29|2024|Luz Maria Rivas": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 946966,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|CA|2|2024|Chris Coulombe": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 123590,
+"selfFunded": 11850
+},
+"house|CA|2|2024|Jared Huffman": {
+"congressYears": 11.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1014658,
+"religion": "Unaffiliated / none",
+"selfFunded": 0
+},
+"house|CA|30|2024|Alex Balekian": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 443146,
+"selfFunded": 30106
+},
+"house|CA|30|2024|Laura Friedman": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1835665,
+"religion": "Jewish",
+"selfFunded": 0
+},
+"house|CA|31|2024|Daniel Jose Bocic Martinez": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|CA|31|2024|Gil Cisneros": {
+"congressYears": 2.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"religion": "Catholic"
+},
+"house|CA|32|2024|Brad Sherman": {
+"congressYears": 27.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2059587,
+"religion": "Jewish",
+"selfFunded": 0
+},
+"house|CA|32|2024|Larry Thompson": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"receipts": 140108,
+"selfFunded": 92474
+},
+"house|CA|33|2024|Pete Aguilar": {
+"congressYears": 9.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 5866372,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|CA|33|2024|Tom Herman": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 5758,
+"selfFunded": 1658
+},
+"house|CA|34|2024|David Kim": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 570468,
+"selfFunded": 0
+},
+"house|CA|34|2024|Jimmy Gomez": {
+"congressYears": 7.3,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2245653,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|CA|35|2024|Mike Cargile": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 141182,
+"selfFunded": 73
+},
+"house|CA|35|2024|Norma J. Torres": {
+"congressYears": 9.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 943002,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|CA|36|2024|Melissa Toomim": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 41723,
+"selfFunded": 830
+},
+"house|CA|36|2024|Ted Lieu": {
+"congressYears": 9.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2587898,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|CA|37|2024|Sydney Kamlager-Dove": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1061436,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|CA|38|2024|Eric J. Ching": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 241031,
+"selfFunded": 23000
+},
+"house|CA|38|2024|Linda T. S\u00e1nchez": {
+"congressYears": 21.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"religion": "Catholic"
+},
+"house|CA|39|2024|David Serpa": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 56449,
+"selfFunded": 150
+},
+"house|CA|39|2024|Mark Takano": {
+"congressYears": 11.8,
+"lawDegree": false,
+"lgbtq": true,
+"objector2021": false,
+"receipts": 1289818,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|CA|3|2024|Jessica Morse": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 3082383,
+"selfFunded": 0
+},
+"house|CA|3|2024|Kevin Kiley": {
+"congressYears": 1.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 4266158,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|CA|40|2024|Joe Kerr": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 2080923,
+"selfFunded": 1195820
+},
+"house|CA|40|2024|Young Kim": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 9244756,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|CA|41|2024|Ken Calvert": {
+"congressYears": 31.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 8056905,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|CA|41|2024|Will Rollins": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 12603462,
+"selfFunded": 0
+},
+"house|CA|42|2024|John Briscoe": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 355605,
+"selfFunded": 332930
+},
+"house|CA|42|2024|Robert Garcia": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": true,
+"objector2021": null,
+"receipts": 1352167,
+"religion": "Catholic",
+"selfFunded": 280
+},
+"house|CA|43|2024|Maxine Waters": {
+"congressYears": 33.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1119386,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|CA|43|2024|Steve Williams": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|CA|44|2024|Nanette Diaz Barrag\u00e1n": {
+"congressYears": 7.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"religion": "Catholic"
+},
+"house|CA|44|2024|Roger Groh": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|CA|45|2024|Derek Tran": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 6514155,
+"religion": "Buddhist",
+"selfFunded": 1
+},
+"house|CA|45|2024|Michelle Steel": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 10730107,
+"selfFunded": 1910000
+},
+"house|CA|46|2024|David Pan": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 88907,
+"selfFunded": 25500
+},
+"house|CA|46|2024|J. Luis Correa": {
+"congressYears": 7.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1385045,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|CA|47|2024|Dave Min": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 6835943,
+"religion": "Protestant",
+"selfFunded": 6600
+},
+"house|CA|47|2024|Scott Baugh": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"receipts": 4507491,
+"selfFunded": 36600
+},
+"house|CA|48|2024|Darrell Issa": {
+"congressYears": 21.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1782412,
+"religion": "Orthodox Christian",
+"selfFunded": 0
+},
+"house|CA|48|2024|Stephen Houlahan": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 29975,
+"selfFunded": 0
+},
+"house|CA|49|2024|Matt Gunderson": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 4958325,
+"selfFunded": 3299000
+},
+"house|CA|49|2024|Mike Levin": {
+"congressYears": 5.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 5679155,
+"religion": "Jewish",
+"selfFunded": 0
+},
+"house|CA|4|2024|John Munn": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 159805,
+"selfFunded": 127500
+},
+"house|CA|4|2024|Mike Thompson": {
+"congressYears": 25.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2434299,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|CA|50|2024|Peter J. Bono": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|CA|50|2024|Scott H. Peters": {
+"congressYears": 11.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2292636,
+"religion": "Protestant",
+"selfFunded": 1714
+},
+"house|CA|51|2024|Bill Wells": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 772753,
+"selfFunded": 0
+},
+"house|CA|51|2024|Sara Jacobs": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1724534,
+"religion": "Jewish",
+"selfFunded": 757903
+},
+"house|CA|52|2024|Juan Vargas": {
+"congressYears": 11.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 790625,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|CA|52|2024|Justin Lee": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|CA|5|2024|Michael J. \"Mike\" Barkley": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 86712,
+"selfFunded": 63563
+},
+"house|CA|5|2024|Tom McClintock": {
+"congressYears": 15.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1171017,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|CA|6|2024|Ami Bera": {
+"congressYears": 11.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1250011,
+"religion": "Other / Unitarian",
+"selfFunded": 0
+},
+"house|CA|6|2024|Christine Bish": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 182260,
+"selfFunded": 7670
+},
+"house|CA|7|2024|Doris O. Matsui": {
+"congressYears": 19.7,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1239232,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|CA|7|2024|Tom Silva": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 5552,
+"selfFunded": 4000
+},
+"house|CA|8|2024|John Garamendi": {
+"congressYears": 15.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1113066,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|CA|8|2024|Rudy Recile": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 21437,
+"selfFunded": 4214
+},
+"house|CA|9|2024|Josh Harder": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 5415539,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|CA|9|2024|Kevin Lincoln": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 2278918,
+"selfFunded": 0
+},
+"house|CO|1|2024|Diana DeGette": {
+"congressYears": 27.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1103162,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|CO|1|2024|Valdamar Archuleta": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 12913,
+"selfFunded": 3753
+},
+"house|CO|2|2024|Joe Neguse": {
+"congressYears": 5.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2433594,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|CO|2|2024|Marshall Dawson": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 8673,
+"selfFunded": 3708
+},
+"house|CO|3|2024|Adam Frisch": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 17188573,
+"selfFunded": 0
+},
+"house|CO|3|2024|Jeff Hurd": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 2769794,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|CO|4|2024|Lauren Boebert": {
+"congressYears": 3.8,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 4822754,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|CO|4|2024|Trisha Calvarese": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 4385110,
+"selfFunded": 0
+},
+"house|CO|5|2024|Jeff Crank": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1128627,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|CO|5|2024|River Gassen": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 172285,
+"selfFunded": 5197
+},
+"house|CO|6|2024|Jason Crow": {
+"congressYears": 5.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2208412,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|CO|6|2024|John E. Fabbricatore": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 282454,
+"selfFunded": 0
+},
+"house|CO|7|2024|Brittany Pettersen": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 2487377,
+"religion": "Didn't say",
+"selfFunded": 0
+},
+"house|CO|7|2024|Sergei Matveyuk": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 56987,
+"selfFunded": 1045
+},
+"house|CO|8|2024|Gabe Evans": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 2734309,
+"religion": "Protestant",
+"selfFunded": 20273
+},
+"house|CO|8|2024|Yadira Caraveo": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 8124793,
+"selfFunded": 0
+},
+"house|CT|1|2024|Jim Griffin": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 7786,
+"selfFunded": 1000
+},
+"house|CT|1|2024|John B. Larson": {
+"congressYears": 25.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1542288,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|CT|2|2024|Joe Courtney": {
+"congressYears": 17.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1318658,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|CT|2|2024|Mike France": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 741910,
+"selfFunded": 70
+},
+"house|CT|3|2024|Michael Massey": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 3129,
+"selfFunded": 0
+},
+"house|CT|3|2024|Rosa L. DeLauro": {
+"congressYears": 33.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1751635,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|CT|4|2024|James A. Himes": {
+"congressYears": 15.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2120398,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|CT|4|2024|Michael Goldstein": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 156511,
+"selfFunded": 75000
+},
+"house|CT|5|2024|George Logan": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 3011060,
+"selfFunded": 2
+},
+"house|CT|5|2024|Jahana Hayes": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 4218172,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|DE|0|2024|John J. Whalen III": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|DE|0|2024|Sarah McBride": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": true,
+"objector2021": null,
+"receipts": 4091643,
+"religion": "Protestant",
+"selfFunded": 7
+},
+"house|FL|10|2024|Maxwell Frost": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 4065839,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|FL|10|2024|Willie J. Montague": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 24495,
+"selfFunded": 4000
+},
+"house|FL|11|2024|Barbie Harden Hall": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 76286,
+"selfFunded": 489
+},
+"house|FL|11|2024|Daniel Webster": {
+"congressYears": 13.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1019865,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|FL|12|2024|Gus M. Bilirakis": {
+"congressYears": 17.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1804426,
+"religion": "Orthodox Christian",
+"selfFunded": 0
+},
+"house|FL|12|2024|Rock Aboujaoude, Jr.": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 56949,
+"selfFunded": 0
+},
+"house|FL|13|2024|Anna Paulina Luna": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 3697835,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|FL|13|2024|Whitney Fox": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 2559344,
+"selfFunded": 18421
+},
+"house|FL|14|2024|Kathy Castor": {
+"congressYears": 17.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1166739,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|FL|14|2024|Robert \"Rocky\" Rochford": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 72883,
+"selfFunded": 33441
+},
+"house|FL|15|2024|Laurel M. Lee": {
+"congressYears": 1.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 2162710,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|FL|15|2024|Patricia \"Pat\" Kemp": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 542647,
+"selfFunded": 50000
+},
+"house|FL|16|2024|Jan Schneider": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 32723,
+"selfFunded": 12940
+},
+"house|FL|16|2024|Vern Buchanan": {
+"congressYears": 17.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1824539,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|FL|17|2024|Manny Lopez": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 69448,
+"selfFunded": 20000
+},
+"house|FL|17|2024|W. Gregory Steube": {
+"congressYears": 5.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1735999,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|FL|18|2024|Andrea Doria Kale": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 30629,
+"selfFunded": 8241
+},
+"house|FL|18|2024|Scott Franklin": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 815897,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|FL|19|2024|Byron Donalds": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 6600932,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|FL|19|2024|Kari L. Lerner": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 184066,
+"selfFunded": 3743
+},
+"house|FL|1|2024|Gay Valimont": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 1585276,
+"selfFunded": 20000
+},
+"house|FL|1|2024|Matt Gaetz": {
+"congressYears": 7.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 6772979,
+"selfFunded": 0
+},
+"house|FL|20|2024|Sheila Cherfilus-McCormick": {
+"congressYears": 2.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 639179,
+"religion": "Protestant",
+"selfFunded": 5000
+},
+"house|FL|21|2024|Brian J. Mast": {
+"congressYears": 7.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 3998824,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|FL|21|2024|Thomas Witkop": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 265398,
+"selfFunded": 27000
+},
+"house|FL|22|2024|Dan Franzese": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 1776994,
+"selfFunded": 1379229
+},
+"house|FL|22|2024|Lois Frankel": {
+"congressYears": 11.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1887170,
+"religion": "Jewish",
+"selfFunded": 0
+},
+"house|FL|23|2024|Jared Moskowitz": {
+"congressYears": 1.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 2358065,
+"religion": "Jewish",
+"selfFunded": 0
+},
+"house|FL|23|2024|Joseph \"Joe\" Kaufman": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 166714,
+"selfFunded": 0
+},
+"house|FL|24|2024|Frederica S. Wilson": {
+"congressYears": 13.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 488828,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|FL|24|2024|Jesus Gabriel Navarro": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 33225,
+"selfFunded": 20512
+},
+"house|FL|25|2024|Chris Eddy": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 416344,
+"selfFunded": 146515
+},
+"house|FL|25|2024|Debbie Wasserman Schultz": {
+"congressYears": 19.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2896300,
+"religion": "Jewish",
+"selfFunded": 0
+},
+"house|FL|26|2024|Joey Atkins": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 36675,
+"selfFunded": 0
+},
+"house|FL|26|2024|Mario Diaz-Balart": {
+"congressYears": 21.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 2363026,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|FL|27|2024|Lucia Baez-Geller": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 654171,
+"selfFunded": 0
+},
+"house|FL|27|2024|Maria Elvira Salazar": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 3230464,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|FL|28|2024|Carlos A. Gimenez": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1127146,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|FL|28|2024|Phil Ehr": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 1199608,
+"selfFunded": 97436
+},
+"house|FL|2|2024|Neal P. Dunn": {
+"congressYears": 7.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1648135,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|FL|2|2024|Yen Bailey": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 51853,
+"selfFunded": 10500
+},
+"house|FL|3|2024|Kat Cammack": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 2647816,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|FL|3|2024|Tom Wells": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 18204,
+"selfFunded": 12900
+},
+"house|FL|4|2024|Aaron Bean": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1738171,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|FL|4|2024|LaShonda \"L. J.\" Holloway": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 32058,
+"selfFunded": 10440
+},
+"house|FL|5|2024|Jay McGovern": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 44584,
+"selfFunded": 14990
+},
+"house|FL|5|2024|John H. Rutherford": {
+"congressYears": 7.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 897300,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|FL|6|2024|James David Stockton III": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 33549,
+"selfFunded": 412
+},
+"house|FL|6|2024|Michael Waltz": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2820256,
+"selfFunded": 0
+},
+"house|FL|7|2024|Cory Mills": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1628887,
+"religion": "Protestant",
+"selfFunded": 97240
+},
+"house|FL|7|2024|Jennifer Adams": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 277066,
+"selfFunded": 117595
+},
+"house|FL|8|2024|Mike Haridopolos": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1759341,
+"religion": "Protestant",
+"selfFunded": 15000
+},
+"house|FL|8|2024|Sandy Kennedy": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 37566,
+"selfFunded": 18188
+},
+"house|FL|9|2024|Darren Soto": {
+"congressYears": 7.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2159166,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|FL|9|2024|Thomas Chalifoux": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 2684792,
+"selfFunded": 2522106
+},
+"house|GA|10|2024|Alexandra \"Lexy\" Doherty": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 240456,
+"selfFunded": 5275
+},
+"house|GA|10|2024|Mike Collins": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1713412,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|GA|11|2024|Barry Loudermilk": {
+"congressYears": 9.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 861133,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|GA|11|2024|Katy \"Kate\" L. Stamper": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 24988,
+"selfFunded": 21705
+},
+"house|GA|12|2024|Elizabeth \"Liz\" Johnson": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 31476,
+"selfFunded": 0
+},
+"house|GA|12|2024|Rick W. Allen": {
+"congressYears": 9.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1224021,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|GA|13|2024|David Scott": {
+"congressYears": 21.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1213690,
+"religion": "Protestant",
+"selfFunded": 50000
+},
+"house|GA|13|2024|Jonathan Chavez": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|GA|14|2024|Marjorie Taylor Greene": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 8960242,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|GA|14|2024|Shawn Harris": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 3529949,
+"selfFunded": 0
+},
+"house|GA|1|2024|Earl L. \"Buddy\" Carter": {
+"congressYears": 9.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 2597666,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|GA|1|2024|Patti Hewitt": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 65790,
+"selfFunded": 7500
+},
+"house|GA|2|2024|A. Wayne Johnson": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 599567,
+"selfFunded": 513150
+},
+"house|GA|2|2024|Sanford D. Bishop, Jr.": {
+"congressYears": 31.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1913894,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|GA|3|2024|Brian Jack": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 2296183,
+"religion": "Protestant",
+"selfFunded": 7776
+},
+"house|GA|3|2024|Maura Keller": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 148905,
+"selfFunded": 27122
+},
+"house|GA|4|2024|Eugene Yu": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 66585,
+"selfFunded": 4500
+},
+"house|GA|4|2024|Henry C. \"Hank\" Johnson, Jr.": {
+"congressYears": 17.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 669938,
+"religion": "Buddhist",
+"selfFunded": 0
+},
+"house|GA|5|2024|John \"Bongo\" Salvesen": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|GA|5|2024|Nikema Williams": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1003638,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|GA|6|2024|Jeff Criswell": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 28099,
+"selfFunded": 12783
+},
+"house|GA|6|2024|Lucy McBath": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2454303,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|GA|7|2024|Bob Christian": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 37360,
+"selfFunded": 0
+},
+"house|GA|7|2024|Richard McCormick": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 2277572,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|GA|8|2024|Austin Scott": {
+"congressYears": 13.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1239044,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|GA|8|2024|Darrius Butler": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 16292,
+"selfFunded": 0
+},
+"house|GA|9|2024|Andrew S. Clyde": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 563056,
+"religion": "Protestant",
+"selfFunded": 46500
+},
+"house|GA|9|2024|Tambrei Cash": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 61660,
+"selfFunded": 0
+},
+"house|HI|1|2024|Ed Case": {
+"congressYears": 9.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 700463,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|HI|1|2024|Patrick C. Largey": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|HI|2|2024|Jill N. Tokuda": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 989461,
+"religion": "Protestant",
+"selfFunded": 331
+},
+"house|HI|2|2024|Steve Bond": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|IA|1|2024|Christina Bohannan": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"receipts": 6900996,
+"selfFunded": 12188
+},
+"house|IA|1|2024|Mariannette Miller-Meeks": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 5800754,
+"religion": "Catholic",
+"selfFunded": 42000
+},
+"house|IA|2|2024|Ashley Hinson": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"religion": "Protestant"
+},
+"house|IA|2|2024|Sarah Corkery": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 510626,
+"selfFunded": 3400
+},
+"house|IA|3|2024|Lanon Baccam": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 5610180,
+"selfFunded": 0
+},
+"house|IA|3|2024|Zachary Nunn": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 5809116,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|IA|4|2024|Randy Feenstra": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 4301278,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|IA|4|2024|Ryan Melton": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 153144,
+"selfFunded": 0
+},
+"house|ID|1|2024|Kaylee Peterson": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 190323,
+"selfFunded": 3400
+},
+"house|ID|1|2024|Russ Fulcher": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 637625,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|ID|2|2024|David Roth": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 104431,
+"selfFunded": 198
+},
+"house|ID|2|2024|Michael K. Simpson": {
+"congressYears": 25.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1555835,
+"religion": "Latter-day Saint",
+"selfFunded": 0
+},
+"house|IL|10|2024|Bradley Scott Schneider": {
+"congressYears": 9.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 3855357,
+"religion": "Jewish",
+"selfFunded": 0
+},
+"house|IL|10|2024|Jim Carris": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 680779,
+"selfFunded": 6600
+},
+"house|IL|11|2024|Bill Foster": {
+"congressYears": 14.7,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 3282466,
+"religion": "Didn't say",
+"selfFunded": 0
+},
+"house|IL|11|2024|Jerry Evans": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 636765,
+"selfFunded": 22600
+},
+"house|IL|12|2024|Brian Roberts": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|IL|12|2024|Mike Bost": {
+"congressYears": 9.8,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 3157656,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|IL|13|2024|Joshua Loyd": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 90608,
+"selfFunded": 17672
+},
+"house|IL|13|2024|Nikki Budzinski": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 4337254,
+"religion": "Didn't say",
+"selfFunded": 0
+},
+"house|IL|14|2024|James T. \"Jim\" Marter": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 326754,
+"selfFunded": 2283
+},
+"house|IL|14|2024|Lauren Underwood": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 4158559,
+"religion": "Protestant",
+"selfFunded": 419
+},
+"house|IL|15|2024|Mary E. Miller": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1595994,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|IL|16|2024|Darin LaHood": {
+"congressYears": 9.2,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 3753032,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|IL|17|2024|Eric Sorensen": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": true,
+"objector2021": null,
+"receipts": 5046501,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|IL|17|2024|Joe McGraw": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 1510549,
+"selfFunded": 0
+},
+"house|IL|1|2024|Jonathan L. Jackson": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 654095,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|IL|1|2024|Marcus Lewis": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|IL|2|2024|Ashley Ramos": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|IL|2|2024|Robin L. Kelly": {
+"congressYears": 11.6,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1923742,
+"religion": "Protestant",
+"selfFunded": 716
+},
+"house|IL|3|2024|Delia C. Ramirez": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1131489,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|IL|3|2024|John Booras": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 38597,
+"selfFunded": 29506
+},
+"house|IL|4|2024|Jes\u00fas G. \"Chuy\" Garc\u00eda": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"religion": "Catholic"
+},
+"house|IL|4|2024|Lupe Castillo": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|IL|5|2024|Mike Quigley": {
+"congressYears": 15.6,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1093681,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|IL|5|2024|Tommy Hanson": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 4990,
+"selfFunded": 2390
+},
+"house|IL|6|2024|Niki Conforti": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 155699,
+"selfFunded": 8000
+},
+"house|IL|6|2024|Sean Casten": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 3128625,
+"religion": "Didn't say",
+"selfFunded": 0
+},
+"house|IL|7|2024|Chad Koppie": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|IL|7|2024|Danny K. Davis": {
+"congressYears": 27.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 933395,
+"religion": "Protestant",
+"selfFunded": 45000
+},
+"house|IL|8|2024|Mark Rice": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 281464,
+"selfFunded": 152350
+},
+"house|IL|8|2024|Raja Krishnamoorthi": {
+"congressYears": 7.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 10897838,
+"religion": "Hindu",
+"selfFunded": 0
+},
+"house|IL|9|2024|Janice D. Schakowsky": {
+"congressYears": 25.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1557668,
+"religion": "Jewish",
+"selfFunded": 0
+},
+"house|IL|9|2024|Seth Alan Cohen": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 12109,
+"selfFunded": 100
+},
+"house|IN|1|2024|Frank J. Mrvan": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 3196275,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|IN|1|2024|Randy Niemeyer": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 1107288,
+"selfFunded": 0
+},
+"house|IN|2|2024|Lori A. Camp": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 130985,
+"selfFunded": 0
+},
+"house|IN|2|2024|Rudy Yakym III": {
+"congressYears": 2.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 3726755,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|IN|3|2024|Kiley M. Adolph": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 47977,
+"selfFunded": 0
+},
+"house|IN|3|2024|Marlin A. Stutzman": {
+"congressYears": 6.2,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"religion": "Protestant"
+},
+"house|IN|4|2024|Derrick Holder": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 8116,
+"selfFunded": 260
+},
+"house|IN|4|2024|James R. Baird": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 618943,
+"religion": "Protestant",
+"selfFunded": 200000
+},
+"house|IN|5|2024|Deborah A. Pickett": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 44922,
+"selfFunded": 10716
+},
+"house|IN|5|2024|Victoria Spartz": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1982203,
+"religion": "Orthodox Christian",
+"selfFunded": 701500
+},
+"house|IN|6|2024|Cynthia \"Cinde\" Wirth": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 27713,
+"selfFunded": 620
+},
+"house|IN|6|2024|Jefferson Shreve": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 6241637,
+"religion": "Catholic",
+"selfFunded": 5942000
+},
+"house|IN|7|2024|Andr\u00e9 Carson": {
+"congressYears": 16.7,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 834439,
+"religion": "Muslim",
+"selfFunded": 0
+},
+"house|IN|7|2024|John P. Schmitz": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 78010,
+"selfFunded": 54132
+},
+"house|IN|8|2024|Erik Hurt": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 23917,
+"selfFunded": 104
+},
+"house|IN|8|2024|Mark Messmer": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1545284,
+"religion": "Catholic",
+"selfFunded": 28724
+},
+"house|IN|9|2024|Erin Houchin": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1723766,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|IN|9|2024|Timothy \"Tim\" Peck": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 362629,
+"selfFunded": 37693
+},
+"house|KS|1|2024|Paul Buskirk": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 63182,
+"selfFunded": 15500
+},
+"house|KS|1|2024|Tracey Mann": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1523583,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|KS|2|2024|Derek Schmidt": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1266628,
+"religion": "Protestant",
+"selfFunded": 8565
+},
+"house|KS|2|2024|Nancy Boyda": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 245108,
+"selfFunded": 105847
+},
+"house|KS|3|2024|Prasanth Reddy": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 1903036,
+"selfFunded": 89598
+},
+"house|KS|3|2024|Sharice Davids": {
+"congressYears": 5.8,
+"lawDegree": true,
+"lgbtq": true,
+"objector2021": false,
+"receipts": 5977871,
+"religion": "Didn't say",
+"selfFunded": 0
+},
+"house|KS|4|2024|Esau Freeman": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 99784,
+"selfFunded": 100
+},
+"house|KS|4|2024|Ron Estes": {
+"congressYears": 7.6,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 2288000,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|KY|1|2024|Erin Marshall": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 248478,
+"selfFunded": 0
+},
+"house|KY|1|2024|James Comer": {
+"congressYears": 8.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 7650142,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|KY|2|2024|Brett Guthrie": {
+"congressYears": 15.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 3849229,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|KY|2|2024|Hank Linderman": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 41068,
+"selfFunded": 0
+},
+"house|KY|3|2024|Mike Craven": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|KY|3|2024|Morgan McGarvey": {
+"congressYears": 1.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 2184236,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|KY|4|2024|Thomas Massie": {
+"congressYears": 12.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1349142,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|KY|5|2024|Harold Rogers": {
+"congressYears": 43.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1063927,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|KY|6|2024|Andy Barr": {
+"congressYears": 11.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 4973207,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|KY|6|2024|Randy Cravens": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 31687,
+"selfFunded": 0
+},
+"house|LA|1|2024|Mel Manuel": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 74559,
+"selfFunded": 0
+},
+"house|LA|1|2024|Steve Scalise": {
+"congressYears": 16.5,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 14732239,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|LA|2|2024|Christy Lynch": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 41709,
+"selfFunded": 20
+},
+"house|LA|2|2024|Troy A. Carter": {
+"congressYears": 3.5,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 2042196,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|LA|3|2024|Clay Higgins": {
+"congressYears": 7.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1029946,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|LA|3|2024|Priscilla Gonzalez": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|LA|4|2024|Joshua Morott": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|LA|4|2024|Mike Johnson": {
+"congressYears": 7.8,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 19867069,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|LA|5|2024|Julia Letlow": {
+"congressYears": 3.6,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 2613338,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|LA|5|2024|Michael Vallien, Jr.": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|LA|6|2024|Cleo Fields": {
+"congressYears": 4.0,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1245924,
+"religion": "Protestant",
+"selfFunded": 1100
+},
+"house|LA|6|2024|Elbert Guillory": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"receipts": 192851,
+"selfFunded": 6100
+},
+"house|MA|1|2024|Richard E. Neal": {
+"congressYears": 35.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 3285602,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|MA|2|2024|James P. McGovern": {
+"congressYears": 27.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1097317,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|MA|3|2024|Lori Trahan": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1766479,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|MA|4|2024|Jake Auchincloss": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 3517185,
+"religion": "Jewish",
+"selfFunded": 0
+},
+"house|MA|5|2024|Katherine M. Clark": {
+"congressYears": 10.9,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 4984889,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|MA|6|2024|Seth Moulton": {
+"congressYears": 9.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2908225,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|MA|7|2024|Ayanna Pressley": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1432055,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|MA|8|2024|Robert G. Burke": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 1147,
+"selfFunded": 0
+},
+"house|MA|8|2024|Stephen F. Lynch": {
+"congressYears": 23.1,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 710124,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|MA|9|2024|Dan Sullivan": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|MA|9|2024|William R. Keating": {
+"congressYears": 13.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 681884,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|MD|1|2024|Andy Harris": {
+"congressYears": 13.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1361364,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|MD|1|2024|Blane H. Miller III": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|MD|2|2024|John \"Johnny O\" Olszewski, Jr.": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1570997,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|MD|2|2024|Kim Klacik": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 169861,
+"selfFunded": 800
+},
+"house|MD|3|2024|Robert J. Steinberger": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 51443,
+"selfFunded": 19300
+},
+"house|MD|3|2024|Sarah Elfreth": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 2276074,
+"religion": "Didn't say",
+"selfFunded": 0
+},
+"house|MD|4|2024|George McDermott": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|MD|4|2024|Glenn Ivey": {
+"congressYears": 1.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"religion": "Protestant"
+},
+"house|MD|5|2024|Michelle Talkington": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 21998,
+"selfFunded": 6582
+},
+"house|MD|5|2024|Steny H. Hoyer": {
+"congressYears": 43.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1756898,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|MD|6|2024|April McClain Delaney": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 5943528,
+"religion": "Catholic",
+"selfFunded": 3873000
+},
+"house|MD|6|2024|Neil C. Parrott": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 1179939,
+"selfFunded": 0
+},
+"house|MD|7|2024|Kweisi Mfume": {
+"congressYears": 13.6,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 533862,
+"religion": "Protestant",
+"selfFunded": 842
+},
+"house|MD|7|2024|Scott M. Collier": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|MD|8|2024|Cheryl Riley": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 13872,
+"selfFunded": 0
+},
+"house|MD|8|2024|Jamie Raskin": {
+"congressYears": 7.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 4843711,
+"religion": "Jewish",
+"selfFunded": 0
+},
+"house|ME|1|2024|Chellie Pingree": {
+"congressYears": 15.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 670959,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|ME|1|2024|Ronald C. Russell": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 175939,
+"selfFunded": 43424
+},
+"house|ME|2|2024|Austin Theriault": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 3628072,
+"selfFunded": 0
+},
+"house|ME|2|2024|Jared F. Golden": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 7943838,
+"religion": "Didn't say",
+"selfFunded": 0
+},
+"house|MI|10|2024|Carl J. Marlinga": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 2954055,
+"selfFunded": 619
+},
+"house|MI|10|2024|John James": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 9546139,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|MI|11|2024|Haley M. Stevens": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2662469,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|MI|11|2024|Nick Somberg": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 68846,
+"selfFunded": 56500
+},
+"house|MI|12|2024|James D. Hooper": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 13451,
+"selfFunded": 0
+},
+"house|MI|12|2024|Rashida Tlaib": {
+"congressYears": 5.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 8473097,
+"religion": "Muslim",
+"selfFunded": 0
+},
+"house|MI|13|2024|Martell D. Bivings": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 66831,
+"selfFunded": 347
+},
+"house|MI|13|2024|Shri Thanedar": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 9660670,
+"religion": "Hindu",
+"selfFunded": 5305400
+},
+"house|MI|1|2024|Callie Barr": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 1011923,
+"selfFunded": 320
+},
+"house|MI|1|2024|Jack Bergman": {
+"congressYears": 7.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 2016388,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|MI|2|2024|John R. Moolenaar": {
+"congressYears": 9.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2135245,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|MI|2|2024|Michael Lynch": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 19849,
+"selfFunded": 0
+},
+"house|MI|3|2024|Hillary J. Scholten": {
+"congressYears": 1.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 5285876,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|MI|3|2024|Paul Hudson": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 1201985,
+"selfFunded": 500098
+},
+"house|MI|4|2024|Bill Huizenga": {
+"congressYears": 13.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 3128826,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|MI|4|2024|Jessica Swartz": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 1166577,
+"selfFunded": 0
+},
+"house|MI|5|2024|Libbi Urban": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 123983,
+"selfFunded": 0
+},
+"house|MI|5|2024|Tim Walberg": {
+"congressYears": 15.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1597811,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|MI|6|2024|Debbie Dingell": {
+"congressYears": 9.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1600750,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|MI|6|2024|Heather Smiley": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 3436,
+"selfFunded": 2000
+},
+"house|MI|7|2024|Curtis Hertel": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 7656060,
+"selfFunded": 0
+},
+"house|MI|7|2024|Tom Barrett": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 5103613,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|MI|8|2024|Kristen McDonald Rivet": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 6067032,
+"religion": "Catholic",
+"selfFunded": 7657
+},
+"house|MI|8|2024|Paul Junge": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 5984459,
+"selfFunded": 4100355
+},
+"house|MI|9|2024|Clinton St. Mosley": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 113478,
+"selfFunded": 535
+},
+"house|MI|9|2024|Lisa C. McClain": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1968689,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|MN|1|2024|Brad Finstad": {
+"congressYears": 2.2,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1975243,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|MN|1|2024|Rachel Bohman": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 413541,
+"selfFunded": 32195
+},
+"house|MN|2|2024|Angie Craig": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": true,
+"objector2021": false,
+"receipts": 8288031,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|MN|2|2024|Joe Teirab": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 3304666,
+"selfFunded": 0
+},
+"house|MN|3|2024|Kelly Morrison": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 2263654,
+"religion": "Protestant",
+"selfFunded": 21600
+},
+"house|MN|3|2024|Tad Jude": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"receipts": 380144,
+"selfFunded": 25000
+},
+"house|MN|4|2024|Betty McCollum": {
+"congressYears": 23.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1789789,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|MN|4|2024|May Lor Xiong": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 95139,
+"selfFunded": 4000
+},
+"house|MN|5|2024|Dalia Al-Aqidi": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 2270918,
+"selfFunded": 57
+},
+"house|MN|5|2024|Ilhan Omar": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 8335875,
+"religion": "Muslim",
+"selfFunded": 0
+},
+"house|MN|6|2024|Jeanne Hendricks": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 81016,
+"selfFunded": 0
+},
+"house|MN|6|2024|Tom Emmer": {
+"congressYears": 9.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 8158685,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|MN|7|2024|A J \"John\" Peters": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 17604,
+"selfFunded": 0
+},
+"house|MN|7|2024|Michelle Fischbach": {
+"congressYears": 3.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 2016031,
+"religion": "Catholic",
+"selfFunded": 1021
+},
+"house|MN|8|2024|Jen Schultz": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 1255402,
+"selfFunded": 0
+},
+"house|MN|8|2024|Pete Stauber": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2276284,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|MO|1|2024|Andrew Jones": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 16076,
+"selfFunded": 0
+},
+"house|MO|1|2024|Wesley Bell": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 5386198,
+"religion": "Protestant",
+"selfFunded": 100
+},
+"house|MO|2|2024|Ann Wagner": {
+"congressYears": 11.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 4328377,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|MO|2|2024|Ray Hartmann": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 710025,
+"selfFunded": 0
+},
+"house|MO|3|2024|Bethany E. Mann": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 38121,
+"selfFunded": 0
+},
+"house|MO|3|2024|Bob Onder": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1778242,
+"religion": "Catholic",
+"selfFunded": 900232
+},
+"house|MO|4|2024|Jeanette Cass": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 5859,
+"selfFunded": 0
+},
+"house|MO|4|2024|Mark Alford": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1304136,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|MO|5|2024|Emanuel Cleaver": {
+"congressYears": 19.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1385776,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|MO|5|2024|Sean E. Smith": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 167517,
+"selfFunded": 107497
+},
+"house|MO|6|2024|Pam May": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 19087,
+"selfFunded": 5243
+},
+"house|MO|6|2024|Sam Graves": {
+"congressYears": 23.8,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 2787184,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|MO|7|2024|Eric Burlison": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 923026,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|MO|7|2024|Missi Hesketh": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 47169,
+"selfFunded": 1005
+},
+"house|MO|8|2024|Jason Smith": {
+"congressYears": 11.4,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 6549799,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|MO|8|2024|Randi McCallian": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 52669,
+"selfFunded": 3000
+},
+"house|MS|1|2024|Dianne Dodson Black": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 9760,
+"selfFunded": 0
+},
+"house|MS|1|2024|Trent Kelly": {
+"congressYears": 9.4,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1281874,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|MS|2|2024|Bennie G. Thompson": {
+"congressYears": 31.6,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1245201,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|MS|2|2024|Ron Eller": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 160676,
+"selfFunded": 105662
+},
+"house|MS|3|2024|Michael Guest": {
+"congressYears": 5.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 925968,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|MS|4|2024|Craig Elliot Raybon": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|MS|4|2024|Mike Ezell": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1227960,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|MT|1|2024|Monica Tranel": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"receipts": 6225655,
+"selfFunded": 11025
+},
+"house|MT|1|2024|Ryan K. Zinke": {
+"congressYears": 4.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 10117221,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|MT|2|2024|John B. Driscoll": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"house|MT|2|2024|Troy Downing": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 2943575,
+"religion": "Protestant",
+"selfFunded": 1085002
+},
+"house|NC|10|2024|Pat Harrigan": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1915655,
+"religion": "Protestant",
+"selfFunded": 503000
+},
+"house|NC|10|2024|Ralph R. Scott, Jr.": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|NC|11|2024|Caleb Rudow": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 645960,
+"selfFunded": 100
+},
+"house|NC|11|2024|Chuck Edwards": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1442893,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|NC|12|2024|Addul Ali": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 48918,
+"selfFunded": 0
+},
+"house|NC|12|2024|Alma S. Adams": {
+"congressYears": 10.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 715498,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|NC|13|2024|Brad Knott": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 2473896,
+"religion": "Protestant",
+"selfFunded": 780000
+},
+"house|NC|13|2024|Frank Pierce": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 37168,
+"selfFunded": 560
+},
+"house|NC|14|2024|Pam Genant": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 50829,
+"selfFunded": 600
+},
+"house|NC|14|2024|Tim Moore": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 2399255,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|NC|1|2024|Donald G. Davis": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 6061265,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|NC|1|2024|Laurie Buckhout": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 4795622,
+"selfFunded": 1719600
+},
+"house|NC|2|2024|Alan D. Swain": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 33206,
+"selfFunded": 0
+},
+"house|NC|2|2024|Deborah K. Ross": {
+"congressYears": 3.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1930246,
+"religion": "Other / Unitarian",
+"selfFunded": 0
+},
+"house|NC|3|2024|Gheorghe Cormos": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|NC|3|2024|Gregory F. Murphy": {
+"congressYears": 5.2,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1939614,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|NC|4|2024|Eric Blankenburg": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|NC|4|2024|Valerie P. Foushee": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 695098,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|NC|5|2024|Chuck Hubbard": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 416650,
+"selfFunded": 20000
+},
+"house|NC|5|2024|Virginia Foxx": {
+"congressYears": 19.8,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 2376261,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|NC|6|2024|Addison McDowell": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 933323,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|NC|6|2024|Kevin E. Hayes": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|NC|7|2024|David Rouzer": {
+"congressYears": 9.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1784470,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|NC|7|2024|Marlando D. Pridgen": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|NC|8|2024|Justin E. Dues": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|NC|8|2024|Mark Harris": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 837984,
+"religion": "Protestant",
+"selfFunded": 76088
+},
+"house|NC|9|2024|Nigel William Bristow": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 31340,
+"selfFunded": 0
+},
+"house|NC|9|2024|Richard Hudson": {
+"congressYears": 11.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 3952796,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|ND|0|2024|Julie Fedorchak": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1979067,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|ND|0|2024|Trygve Hammer": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 1174196,
+"selfFunded": 0
+},
+"house|NE|1|2024|Carol Blood": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 129104,
+"selfFunded": 45
+},
+"house|NE|1|2024|Mike Flood": {
+"congressYears": 2.3,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 2005390,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|NE|2|2024|Don Bacon": {
+"congressYears": 7.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 6358739,
+"religion": "Protestant",
+"selfFunded": 4218
+},
+"house|NE|2|2024|Tony Vargas": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 7515611,
+"selfFunded": 6600
+},
+"house|NE|3|2024|Adrian Smith": {
+"congressYears": 17.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1996681,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|NE|3|2024|Daniel Ebers": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|NH|1|2024|Chris Pappas": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": true,
+"objector2021": false,
+"receipts": 4069100,
+"religion": "Orthodox Christian",
+"selfFunded": 0
+},
+"house|NH|1|2024|Russell Prescott": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 1505457,
+"selfFunded": 450000
+},
+"house|NH|2|2024|Lily Tang Williams": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"receipts": 881771,
+"selfFunded": 180000
+},
+"house|NH|2|2024|Maggie Goodlander": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 4358978,
+"religion": "Catholic",
+"selfFunded": 3640
+},
+"house|NJ|10|2024|Carmen Bucco": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 20817,
+"selfFunded": 325
+},
+"house|NJ|10|2024|LaMonica McIver": {
+"congressYears": 0.2,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 647863,
+"religion": "Protestant",
+"selfFunded": 1025
+},
+"house|NJ|11|2024|Joseph Belnome": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 235276,
+"selfFunded": 139000
+},
+"house|NJ|11|2024|Mikie Sherrill": {
+"congressYears": 5.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 4557540,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|NJ|12|2024|Bonnie Watson Coleman": {
+"congressYears": 9.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 955740,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|NJ|12|2024|Darius Mayfield": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 71530,
+"selfFunded": 9400
+},
+"house|NJ|1|2024|Donald Norcross": {
+"congressYears": 10.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2200276,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|NJ|1|2024|Theodore \"Teddy\" Liddell": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 27218,
+"selfFunded": 17243
+},
+"house|NJ|2|2024|Jefferson Van Drew": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 3233277,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|NJ|2|2024|Joseph F. Salerno": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 1742454,
+"selfFunded": 773432
+},
+"house|NJ|3|2024|Herb Conaway": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1353248,
+"religion": "Didn't say",
+"selfFunded": 0
+},
+"house|NJ|3|2024|Rajesh Mohan": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 422973,
+"selfFunded": 231000
+},
+"house|NJ|4|2024|Christopher H. Smith": {
+"congressYears": 43.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 838737,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|NJ|4|2024|Matthew Jenkins": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 44775,
+"selfFunded": 0
+},
+"house|NJ|5|2024|Josh Gottheimer": {
+"congressYears": 7.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 10246424,
+"religion": "Jewish",
+"selfFunded": 0
+},
+"house|NJ|5|2024|Mary Jo Guinchard": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 330121,
+"selfFunded": 233000
+},
+"house|NJ|6|2024|Frank Pallone, Jr.": {
+"congressYears": 37.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 3462887,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|NJ|6|2024|Scott Fegler": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 109023,
+"selfFunded": 31270
+},
+"house|NJ|7|2024|Sue Altman": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 6252517,
+"selfFunded": 0
+},
+"house|NJ|7|2024|Thomas H. Kean, Jr.": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 6023133,
+"religion": "Protestant",
+"selfFunded": 6600
+},
+"house|NJ|8|2024|Anthony Valdes": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 7560,
+"selfFunded": 100
+},
+"house|NJ|8|2024|Robert Menendez": {
+"congressYears": 1.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 2384983,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|NJ|9|2024|Billy Prempeh": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 49756,
+"selfFunded": 1230
+},
+"house|NJ|9|2024|Nellie Pou": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 642843,
+"religion": "Catholic",
+"selfFunded": 1000
+},
+"house|NM|1|2024|Melanie A. Stansbury": {
+"congressYears": 3.4,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1353281,
+"religion": "Didn't say",
+"selfFunded": 0
+},
+"house|NM|1|2024|Steve Jones": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 216987,
+"selfFunded": 192554
+},
+"house|NM|2|2024|Gabe Vasquez": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 7040626,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|NM|2|2024|Yvette Herrell": {
+"congressYears": 2.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 4475628,
+"selfFunded": 0
+},
+"house|NM|3|2024|Sharon E. Clahchischilliage": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 87912,
+"selfFunded": 0
+},
+"house|NM|3|2024|Teresa Leger Fernandez": {
+"congressYears": 3.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2123600,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|NV|1|2024|Dina Titus": {
+"congressYears": 13.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2436549,
+"religion": "Orthodox Christian",
+"selfFunded": 0
+},
+"house|NV|1|2024|Mark Robertson": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 401644,
+"selfFunded": 92444
+},
+"house|NV|2|2024|Greg Kidd": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 9201825,
+"selfFunded": 9200000
+},
+"house|NV|2|2024|Mark E. Amodei": {
+"congressYears": 13.2,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1297832,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|NV|3|2024|Drew Johnson": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 1506099,
+"selfFunded": 722400
+},
+"house|NV|3|2024|Susie Lee": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 6071959,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|NV|4|2024|John Lee": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 1677951,
+"selfFunded": 1040000
+},
+"house|NV|4|2024|Steven Horsford": {
+"congressYears": 7.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 5441413,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|NY|10|2024|Alexander Dodenhoff": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 7332,
+"selfFunded": 5250
+},
+"house|NY|10|2024|Daniel S. Goldman": {
+"congressYears": 1.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 3659241,
+"religion": "Jewish",
+"selfFunded": 0
+},
+"house|NY|11|2024|Andrea S. Morse": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 273868,
+"selfFunded": 0
+},
+"house|NY|11|2024|Nicole Malliotakis": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 3371725,
+"religion": "Orthodox Christian",
+"selfFunded": 0
+},
+"house|NY|12|2024|Jerrold Nadler": {
+"congressYears": 32.0,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1189675,
+"religion": "Jewish",
+"selfFunded": 0
+},
+"house|NY|12|2024|Michael K. Zumbluskas": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 0,
+"selfFunded": 0
+},
+"house|NY|13|2024|Adriano Espaillat": {
+"congressYears": 7.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1373170,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|NY|13|2024|Ruben D. Vargas": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|NY|14|2024|Alexandria Ocasio-Cortez": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 15299236,
+"religion": "Catholic",
+"selfFunded": 20
+},
+"house|NY|14|2024|Tina Forte": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 1922536,
+"selfFunded": 0
+},
+"house|NY|15|2024|Gonzalo Duran": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|NY|15|2024|Ritchie Torres": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": true,
+"objector2021": false,
+"receipts": 9208382,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|NY|16|2024|George S. Latimer": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 6679192,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|NY|16|2024|Miriam Levitt Flisser": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 23883,
+"selfFunded": 0
+},
+"house|NY|17|2024|Michael Lawler": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 8387802,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|NY|17|2024|Mondaire L. Jones": {
+"congressYears": 2.0,
+"lawDegree": true,
+"lgbtq": true,
+"objector2021": false,
+"receipts": 9960889,
+"selfFunded": 0
+},
+"house|NY|18|2024|Alison Esposito": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 2435666,
+"selfFunded": 10000
+},
+"house|NY|18|2024|Patrick Ryan": {
+"congressYears": 2.2,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 8143126,
+"religion": "Catholic",
+"selfFunded": 50000
+},
+"house|NY|19|2024|Josh Riley": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 9848776,
+"religion": "Didn't say",
+"selfFunded": 0
+},
+"house|NY|19|2024|Marcus J. Molinaro": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 5570306,
+"selfFunded": 0
+},
+"house|NY|1|2024|John P. Avlon": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 5298300,
+"selfFunded": 0
+},
+"house|NY|1|2024|Nick LaLota": {
+"congressYears": 1.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"religion": "Catholic"
+},
+"house|NY|20|2024|Kevin M. Waltz": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|NY|20|2024|Paul Tonko": {
+"congressYears": 15.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1547113,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|NY|21|2024|Elise M. Stefanik": {
+"congressYears": 9.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 15467578,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|NY|21|2024|Paula Collins": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 149174,
+"selfFunded": 11130
+},
+"house|NY|22|2024|Brandon Williams": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 4190243,
+"selfFunded": 0
+},
+"house|NY|22|2024|John W. Mannion": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 4161857,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|NY|23|2024|Nicholas A. Langworthy": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1931076,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|NY|23|2024|Thomas A. Carle": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 32743,
+"selfFunded": 3943
+},
+"house|NY|24|2024|Claudia Tenney": {
+"congressYears": 5.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 2995403,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|NY|24|2024|David Wagenhauser": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 97274,
+"selfFunded": 700
+},
+"house|NY|25|2024|Gregg A. Sadwick": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 647600,
+"selfFunded": 610000
+},
+"house|NY|25|2024|Joseph D. Morelle": {
+"congressYears": 6.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2154065,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|NY|26|2024|Anthony G. Marecki": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|NY|26|2024|Timothy M. Kennedy": {
+"congressYears": 0.5,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 2664314,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|NY|2|2024|Andrew R. Garbarino": {
+"congressYears": 3.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 3863202,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|NY|2|2024|Rob Lubin": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 1036038,
+"selfFunded": 156801
+},
+"house|NY|3|2024|Michael J. LiPetri, Jr.": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"receipts": 985334,
+"selfFunded": 0
+},
+"house|NY|3|2024|Thomas R. Suozzi": {
+"congressYears": 6.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 9646883,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|NY|4|2024|Anthony D\u2019Esposito": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 4644841,
+"selfFunded": 0
+},
+"house|NY|4|2024|Laura A. Gillen": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 5,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|NY|5|2024|Gregory W. Meeks": {
+"congressYears": 26.7,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 3048027,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|NY|5|2024|Paul King": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 48325,
+"selfFunded": 432
+},
+"house|NY|6|2024|Grace Meng": {
+"congressYears": 11.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2097459,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|NY|6|2024|Thomas J. Zmich": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 7251,
+"selfFunded": 0
+},
+"house|NY|7|2024|Bill Kregler": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 18246,
+"selfFunded": 1128
+},
+"house|NY|7|2024|Nydia M. Vel\u00e1zquez": {
+"congressYears": 31.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"religion": "Catholic"
+},
+"house|NY|8|2024|Hakeem S. Jeffries": {
+"congressYears": 11.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 22977197,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|NY|8|2024|John J. Delaney": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|NY|9|2024|Menachem M. Raitport": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|NY|9|2024|Yvette D. Clarke": {
+"congressYears": 17.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1108984,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|OH|10|2024|Amy Cox": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 205054,
+"selfFunded": 1144
+},
+"house|OH|10|2024|Michael R. Turner": {
+"congressYears": 21.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1252813,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|OH|11|2024|Alan Rapoport": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 84766,
+"selfFunded": 35324
+},
+"house|OH|11|2024|Shontel M. Brown": {
+"congressYears": 3.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1418292,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|OH|12|2024|Jerrad Christian": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 341998,
+"selfFunded": 0
+},
+"house|OH|12|2024|Troy Balderson": {
+"congressYears": 6.2,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2127294,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|OH|13|2024|Emilia Strong Sykes": {
+"congressYears": 1.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 5332291,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|OH|13|2024|Kevin Coughlin": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 1662607,
+"selfFunded": 163300
+},
+"house|OH|14|2024|Brian Bob Kenderes": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|OH|14|2024|David P. Joyce": {
+"congressYears": 11.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2505523,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|OH|15|2024|Adam Miller": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"receipts": 476225,
+"selfFunded": 158825
+},
+"house|OH|15|2024|Mike Carey": {
+"congressYears": 3.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 2699201,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|OH|1|2024|Greg Landsman": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 3719975,
+"religion": "Jewish",
+"selfFunded": 0
+},
+"house|OH|1|2024|Orlando Sonza": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|OH|2|2024|David J. Taylor": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 2299491,
+"religion": "Didn't say",
+"selfFunded": 1726326
+},
+"house|OH|2|2024|Samantha Meadows": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 160266,
+"selfFunded": 1
+},
+"house|OH|3|2024|Joyce Beatty": {
+"congressYears": 11.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1820580,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|OH|3|2024|Michael Young": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 0,
+"selfFunded": 0
+},
+"house|OH|4|2024|Jim Jordan": {
+"congressYears": 17.8,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 13427351,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|OH|4|2024|Tamie Wilson": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 2376891,
+"selfFunded": 0
+},
+"house|OH|5|2024|Keith Mundy": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 13584,
+"selfFunded": 2000
+},
+"house|OH|5|2024|Robert E. Latta": {
+"congressYears": 16.9,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1998122,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|OH|6|2024|Michael A. Rulli": {
+"congressYears": 0.4,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1154952,
+"religion": "Catholic",
+"selfFunded": 30400
+},
+"house|OH|6|2024|Michael L. Kripchak": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 79013,
+"selfFunded": 500
+},
+"house|OH|7|2024|Matt Diemer": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 86340,
+"selfFunded": 0
+},
+"house|OH|7|2024|Max L. Miller": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1989522,
+"religion": "Jewish",
+"selfFunded": 0
+},
+"house|OH|8|2024|Vanessa Enoch": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 0,
+"selfFunded": 0
+},
+"house|OH|8|2024|Warren Davidson": {
+"congressYears": 8.4,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1152789,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|OH|9|2024|Derek Merrin": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 1722804,
+"selfFunded": 30000
+},
+"house|OH|9|2024|Marcy Kaptur": {
+"congressYears": 41.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 5063733,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|OK|1|2024|Dennis Baker": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 379068,
+"selfFunded": 14380
+},
+"house|OK|1|2024|Kevin Hern": {
+"congressYears": 6.0,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 2709539,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|OK|2|2024|Brandon Wade": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 12959,
+"selfFunded": 792
+},
+"house|OK|2|2024|Josh Brecheen": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 335485,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|OK|3|2024|Frank D. Lucas": {
+"congressYears": 30.5,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1725662,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|OK|4|2024|Mary Brannon": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 0,
+"selfFunded": 0
+},
+"house|OK|4|2024|Tom Cole": {
+"congressYears": 21.8,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 5588752,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|OK|5|2024|Madison Horn": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 591404,
+"selfFunded": 19539
+},
+"house|OK|5|2024|Stephanie I. Bice": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 2112846,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|OR|1|2024|Bob Todd": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|OR|1|2024|Suzanne Bonamici": {
+"congressYears": 12.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 936781,
+"religion": "Jewish",
+"selfFunded": 0
+},
+"house|OR|2|2024|Cliff Bentz": {
+"congressYears": 3.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1133834,
+"religion": "Catholic",
+"selfFunded": 3300
+},
+"house|OR|2|2024|Dan Ruby": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 28221,
+"selfFunded": 80
+},
+"house|OR|3|2024|Joanna Harbour": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 20340,
+"selfFunded": 0
+},
+"house|OR|3|2024|Maxine E. Dexter": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1818245,
+"religion": "Didn't say",
+"selfFunded": 6284
+},
+"house|OR|4|2024|Monique DeSpain": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 908908,
+"selfFunded": 12000
+},
+"house|OR|4|2024|Val T. Hoyle": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 2665017,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|OR|5|2024|Janelle S. Bynum": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 7524632,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|OR|5|2024|Lori Chavez-DeRemer": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 6092659,
+"selfFunded": 0
+},
+"house|OR|6|2024|Andrea Salinas": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 5395320,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|OR|6|2024|Mike Erickson": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 1190897,
+"selfFunded": 570951
+},
+"house|PA|10|2024|Janelle Stelson": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 6521826,
+"selfFunded": 0
+},
+"house|PA|10|2024|Scott Perry": {
+"congressYears": 11.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 4528661,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|PA|11|2024|Jim Atkinson": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 20553,
+"selfFunded": 3927
+},
+"house|PA|11|2024|Lloyd Smucker": {
+"congressYears": 7.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1827918,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|PA|12|2024|James Hayes": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 136245,
+"selfFunded": 0
+},
+"house|PA|12|2024|Summer L. Lee": {
+"congressYears": 1.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 2959031,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|PA|13|2024|Beth Farnham": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 65575,
+"selfFunded": 486
+},
+"house|PA|13|2024|John Joyce": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 2258418,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|PA|14|2024|Chris Dziados": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 283275,
+"selfFunded": 0
+},
+"house|PA|14|2024|Guy Reschenthaler": {
+"congressYears": 5.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 4357253,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|PA|15|2024|Glenn Thompson": {
+"congressYears": 15.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 2857767,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|PA|15|2024|Zach Womer": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 140130,
+"selfFunded": 0
+},
+"house|PA|16|2024|Mike Kelly": {
+"congressYears": 13.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1670916,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|PA|16|2024|Preston Nouri": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 784759,
+"selfFunded": 96368
+},
+"house|PA|17|2024|Christopher R. Deluzio": {
+"congressYears": 1.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 5064886,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|PA|17|2024|Rob Mercuri": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 1802095,
+"selfFunded": 0
+},
+"house|PA|1|2024|Ashley Ehasz": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 3961549,
+"selfFunded": 0
+},
+"house|PA|1|2024|Brian K. Fitzpatrick": {
+"congressYears": 7.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 6439520,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|PA|2|2024|Aaron Bashir": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 23945,
+"selfFunded": 0
+},
+"house|PA|2|2024|Brendan F. Boyle": {
+"congressYears": 9.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2337216,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|PA|3|2024|Dwight Evans": {
+"congressYears": 8.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 976088,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|PA|4|2024|David Winkler": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 73455,
+"selfFunded": 52909
+},
+"house|PA|4|2024|Madeleine Dean": {
+"congressYears": 5.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1752524,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|PA|5|2024|Alfeia Goodwin": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 20692,
+"selfFunded": 100
+},
+"house|PA|5|2024|Mary Gay Scanlon": {
+"congressYears": 6.0,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1532211,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|PA|6|2024|Chrissy Houlahan": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2502688,
+"religion": "Didn't say",
+"selfFunded": 0
+},
+"house|PA|6|2024|Neil Young": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 41394,
+"selfFunded": 100
+},
+"house|PA|7|2024|Ryan E. Mackenzie": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1818407,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|PA|7|2024|Susan Wild": {
+"congressYears": 6.0,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 8960928,
+"selfFunded": 40
+},
+"house|PA|8|2024|Matt Cartwright": {
+"congressYears": 11.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 8650658,
+"selfFunded": 0
+},
+"house|PA|8|2024|Rob Bresnahan, Jr.": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 4540166,
+"religion": "Catholic",
+"selfFunded": 1315876
+},
+"house|PA|9|2024|Amanda Waldman": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 16956,
+"selfFunded": 0
+},
+"house|PA|9|2024|Daniel Meuser": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1816497,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|RI|1|2024|Allen Rodney Waters": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 21583,
+"selfFunded": 354
+},
+"house|RI|1|2024|Gabe Amo": {
+"congressYears": 1.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 2575712,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|RI|2|2024|Seth Magaziner": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 2040391,
+"religion": "Didn't say",
+"selfFunded": 0
+},
+"house|RI|2|2024|Stephen Joseph Corvi": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 5620,
+"selfFunded": 0
+},
+"house|SC|1|2024|Michael B. Moore": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 1094453,
+"selfFunded": 68800
+},
+"house|SC|1|2024|Nancy Mace": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 3481912,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|SC|2|2024|David Robinson II": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 13807,
+"selfFunded": 0
+},
+"house|SC|2|2024|Joe Wilson": {
+"congressYears": 22.9,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 880968,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|SC|3|2024|Bryon L. Best": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 46624,
+"selfFunded": 0
+},
+"house|SC|3|2024|Sheri Biggs": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1076796,
+"religion": "Protestant",
+"selfFunded": 395000
+},
+"house|SC|4|2024|Kathryn Harvey": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 520486,
+"selfFunded": 3546
+},
+"house|SC|4|2024|William R. Timmons IV": {
+"congressYears": 5.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 2312884,
+"religion": "Protestant",
+"selfFunded": 930000
+},
+"house|SC|5|2024|Evangeline Hundley": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 29577,
+"selfFunded": 6385
+},
+"house|SC|5|2024|Ralph Norman": {
+"congressYears": 7.4,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 397515,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|SC|6|2024|Duke Buckner": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 243079,
+"selfFunded": 26117
+},
+"house|SC|6|2024|James E. Clyburn": {
+"congressYears": 31.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2222668,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|SC|7|2024|Mal Hyman": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 89555,
+"selfFunded": 54134
+},
+"house|SC|7|2024|Russell Fry": {
+"congressYears": 1.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1511710,
+"religion": "Protestant",
+"selfFunded": 40
+},
+"house|SD|0|2024|Dusty Johnson": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 4377059,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|SD|0|2024|Sheryl Johnson": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 4377059,
+"selfFunded": 0
+},
+"house|TN|1|2024|Diana Harshbarger": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1930833,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|TN|1|2024|Kevin Jenkins": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|TN|2|2024|Jane George": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 264281,
+"selfFunded": 0
+},
+"house|TN|2|2024|Tim Burchett": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1238070,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|TN|3|2024|Charles J. \"Chuck\" Fleischmann": {
+"congressYears": 13.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1897640,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|TN|3|2024|Jack Allen": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 193622,
+"selfFunded": 22633
+},
+"house|TN|4|2024|Scott DesJarlais": {
+"congressYears": 13.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 305905,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|TN|4|2024|Victoria Isabel Broderick": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": true,
+"receipts": 111893,
+"selfFunded": 302
+},
+"house|TN|5|2024|Andrew Ogles": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 986221,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|TN|5|2024|Maryam Abolfazli": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 428528,
+"selfFunded": 0
+},
+"house|TN|6|2024|John W. Rose": {
+"congressYears": 5.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1861461,
+"religion": "Protestant",
+"selfFunded": 200000
+},
+"house|TN|6|2024|Lore Bergman": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 9792,
+"selfFunded": 0
+},
+"house|TN|7|2024|Mark E. Green": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 2193882,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|TN|7|2024|Megan Barry": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 1246180,
+"selfFunded": 0
+},
+"house|TN|8|2024|David Kustoff": {
+"congressYears": 7.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 2498789,
+"religion": "Jewish",
+"selfFunded": 0
+},
+"house|TN|8|2024|Sarah Freeman": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 37090,
+"selfFunded": 18400
+},
+"house|TN|9|2024|Charlotte Bergmann": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 57469,
+"selfFunded": 9021
+},
+"house|TN|9|2024|Steve Cohen": {
+"congressYears": 17.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 703466,
+"religion": "Jewish",
+"selfFunded": 0
+},
+"house|TX|10|2024|Michael T. McCaul": {
+"congressYears": 19.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 3131115,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|TX|10|2024|Theresa Boisseau": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 100410,
+"selfFunded": 25020
+},
+"house|TX|11|2024|August Pfluger": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 3512299,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|TX|12|2024|Craig Goldman": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 3196798,
+"religion": "Jewish",
+"selfFunded": 6600
+},
+"house|TX|12|2024|Trey J. Hunt": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 29765,
+"selfFunded": 15144
+},
+"house|TX|13|2024|Ronny Jackson": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 6668891,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|TX|14|2024|Randy K. Weber, Sr.": {
+"congressYears": 11.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1194311,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|TX|14|2024|Rhonda Hart": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 24802,
+"selfFunded": 1000
+},
+"house|TX|15|2024|Michelle Vallejo": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 2388899,
+"selfFunded": 0
+},
+"house|TX|15|2024|Monica De La Cruz": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 7936781,
+"religion": "Protestant",
+"selfFunded": 38
+},
+"house|TX|16|2024|Irene Armendariz Jackson": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 64300,
+"selfFunded": 1
+},
+"house|TX|16|2024|Veronica Escobar": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1343214,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|TX|17|2024|Mark Lorenzen": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 35842,
+"selfFunded": 13833
+},
+"house|TX|17|2024|Pete Sessions": {
+"congressYears": 25.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1243303,
+"religion": "Protestant",
+"selfFunded": 1000
+},
+"house|TX|18|2024|Lana Centonze": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 69381,
+"selfFunded": 35157
+},
+"house|TX|18|2024|Sylvester Turner": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 652567,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|TX|19|2024|Jodey C. Arrington": {
+"congressYears": 7.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 3269201,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|TX|19|2024|Nathan Lewis": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|TX|1|2024|Nathaniel Moran": {
+"congressYears": 1.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1084377,
+"religion": "Protestant",
+"selfFunded": 4734
+},
+"house|TX|20|2024|Joaquin Castro": {
+"congressYears": 11.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 689807,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|TX|21|2024|Chip Roy": {
+"congressYears": 5.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2899550,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|TX|21|2024|Kristin Hook": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 514005,
+"selfFunded": 0
+},
+"house|TX|22|2024|Marquette Greene-Scott": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 68734,
+"selfFunded": 514
+},
+"house|TX|22|2024|Troy E. Nehls": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 896336,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|TX|23|2024|S. Limon": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 127205,
+"selfFunded": 93854
+},
+"house|TX|23|2024|Tony Gonzales": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 5949591,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|TX|24|2024|Beth Van Duyne": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 3126069,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|TX|24|2024|Sam Eppler": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 1161956,
+"selfFunded": 0
+},
+"house|TX|25|2024|Roger Williams": {
+"congressYears": 11.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1916400,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|TX|26|2024|Brandon Gill": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1779342,
+"religion": "Protestant",
+"selfFunded": 505000
+},
+"house|TX|26|2024|Ernest R. Lineberger III": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 110143,
+"selfFunded": 31302
+},
+"house|TX|27|2024|Michael Cloud": {
+"congressYears": 6.3,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 798397,
+"religion": "Protestant",
+"selfFunded": 4
+},
+"house|TX|27|2024|Tanya Lloyd": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 60032,
+"selfFunded": 761
+},
+"house|TX|28|2024|Henry Cuellar": {
+"congressYears": 19.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2492809,
+"religion": "Catholic",
+"selfFunded": 18000
+},
+"house|TX|28|2024|Jay Furman": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 780704,
+"selfFunded": 461387
+},
+"house|TX|29|2024|Alan Garza": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 34169,
+"selfFunded": 27846
+},
+"house|TX|29|2024|Sylvia R. Garcia": {
+"congressYears": 5.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 938007,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|TX|2|2024|Dan Crenshaw": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 4138445,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|TX|2|2024|Peter Filler": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 8114,
+"selfFunded": 0
+},
+"house|TX|30|2024|Jasmine Crockett": {
+"congressYears": 1.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 3114950,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|TX|31|2024|John R. Carter": {
+"congressYears": 21.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1217908,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|TX|31|2024|Stuart Whitlow": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 311837,
+"selfFunded": 202000
+},
+"house|TX|32|2024|Darrell Day": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 232282,
+"selfFunded": 121000
+},
+"house|TX|32|2024|Julie Johnson": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": true,
+"objector2021": null,
+"receipts": 2071914,
+"religion": "Protestant",
+"selfFunded": 6600
+},
+"house|TX|33|2024|Marc A. Veasey": {
+"congressYears": 11.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1878489,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|TX|33|2024|Patrick David Gillespie": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|TX|34|2024|Mayra Flores": {
+"congressYears": 0.6,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 6926111,
+"selfFunded": 0
+},
+"house|TX|34|2024|Vicente Gonzalez": {
+"congressYears": 7.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 3109468,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|TX|35|2024|Greg Casar": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1116006,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|TX|35|2024|Steven Wright": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 36441,
+"selfFunded": 36000
+},
+"house|TX|36|2024|Brian Babin": {
+"congressYears": 9.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1192438,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|TX|36|2024|Dayna Steele": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|TX|37|2024|Jenny Garcia Sharon": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 375,
+"selfFunded": 375
+},
+"house|TX|37|2024|Lloyd Doggett": {
+"congressYears": 29.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1541303,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|TX|38|2024|Melissa McDonough": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 193005,
+"selfFunded": 114879
+},
+"house|TX|38|2024|Wesley Hunt": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 2777569,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|TX|3|2024|Keith Self": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"religion": "Protestant"
+},
+"house|TX|3|2024|Sandeep Srivastava": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 430071,
+"selfFunded": 277500
+},
+"house|TX|4|2024|Pat Fallon": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 799721,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|TX|4|2024|Simon Cardell": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 17745,
+"selfFunded": 0
+},
+"house|TX|5|2024|Lance Gooden": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1136644,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|TX|5|2024|Ruth \"Truth\" Torres": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 39343,
+"selfFunded": 5300
+},
+"house|TX|6|2024|Jake Ellzey": {
+"congressYears": 3.3,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 6899715,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|TX|6|2024|John Love III": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 135301,
+"selfFunded": 0
+},
+"house|TX|7|2024|Caroline Kane": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 196406,
+"selfFunded": 27415
+},
+"house|TX|7|2024|Lizzie Fletcher": {
+"congressYears": 5.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2440397,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|TX|8|2024|Laura Jones": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 49530,
+"selfFunded": 3620
+},
+"house|TX|8|2024|Morgan Luttrell": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1868400,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|TX|9|2024|Al Green": {
+"congressYears": 19.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 392514,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|UT|1|2024|Bill Campbell": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 124000,
+"selfFunded": 124000
+},
+"house|UT|1|2024|Blake D. Moore": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2633423,
+"religion": "Latter-day Saint",
+"selfFunded": 0
+},
+"house|UT|2|2024|Celeste Maloy": {
+"congressYears": 1.0,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1922684,
+"religion": "Latter-day Saint",
+"selfFunded": 0
+},
+"house|UT|2|2024|Nathaniel E. Woodward": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|UT|3|2024|Glenn J. Wright": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 83348,
+"selfFunded": 29903
+},
+"house|UT|3|2024|Mike Kennedy": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1032662,
+"religion": "Latter-day Saint",
+"selfFunded": 176000
+},
+"house|UT|4|2024|Burgess Owens": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1473808,
+"religion": "Latter-day Saint",
+"selfFunded": 0
+},
+"house|UT|4|2024|Katrina Fallick-Wang": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 11286,
+"selfFunded": 0
+},
+"house|VA|10|2024|Mike W. Clancy": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 1162673,
+"selfFunded": 684253
+},
+"house|VA|10|2024|Suhas Subramanyam": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 2929391,
+"religion": "Hindu",
+"selfFunded": 97820
+},
+"house|VA|11|2024|Gerald E. Connolly": {
+"congressYears": 15.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2538286,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|VA|11|2024|Mike L. Van Meter": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 67275,
+"selfFunded": 3480
+},
+"house|VA|1|2024|Leslie C. Mehta": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 722446,
+"selfFunded": 25309
+},
+"house|VA|1|2024|Robert J. Wittman": {
+"congressYears": 16.9,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 2845018,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|VA|2|2024|Jennifer A. Kiggans": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 6481318,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|VA|2|2024|Missy Cotter Smasal": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 3250763,
+"selfFunded": 0
+},
+"house|VA|3|2024|John Sitka III": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 5866,
+"selfFunded": 1761
+},
+"house|VA|3|2024|Robert C. \"Bobby\" Scott": {
+"congressYears": 31.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 869637,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|VA|4|2024|Jennifer L. McClellan": {
+"congressYears": 1.7,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 2767794,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|VA|4|2024|William J. \"Bill\" Moher III": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 413819,
+"selfFunded": 402277
+},
+"house|VA|5|2024|Gloria Tinsley Witt": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 362896,
+"selfFunded": 25
+},
+"house|VA|5|2024|John J. McGuire III": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"religion": "Protestant"
+},
+"house|VA|6|2024|Ben Cline": {
+"congressYears": 5.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1030467,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|VA|6|2024|Ken L. Mitchell": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 242531,
+"selfFunded": 1000
+},
+"house|VA|7|2024|Derrick M. Anderson": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"receipts": 3408434,
+"selfFunded": 0
+},
+"house|VA|7|2024|Eugene S. Vindman": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 18096190,
+"religion": "Jewish",
+"selfFunded": 0
+},
+"house|VA|8|2024|Donald S. Beyer, Jr.": {
+"congressYears": 9.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1948345,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|VA|8|2024|Jerry W. Torres": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 1138180,
+"selfFunded": 1138180
+},
+"house|VA|9|2024|H. Morgan Griffith": {
+"congressYears": 13.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1005037,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|VA|9|2024|Karen G. H. Baker": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 224168,
+"selfFunded": 2000
+},
+"house|VT|0|2024|Becca Balint": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": true,
+"objector2021": null,
+"receipts": 1394864,
+"religion": "Jewish",
+"selfFunded": 0
+},
+"house|VT|0|2024|Mark Coester": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 191333,
+"selfFunded": 177139
+},
+"house|WA|10|2024|Don Hewett": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 40,
+"selfFunded": 0
+},
+"house|WA|10|2024|Marilyn Strickland": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2067308,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|WA|1|2024|Jeb Brewer": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 14151,
+"selfFunded": 20
+},
+"house|WA|1|2024|Suzan K. DelBene": {
+"congressYears": 12.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 3850571,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|WA|2|2024|Cody Hart": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|WA|2|2024|Rick Larsen": {
+"congressYears": 23.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2450006,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|WA|3|2024|Joe Kent": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 2654420,
+"selfFunded": 0
+},
+"house|WA|3|2024|Marie Gluesenkamp Perez": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 11856002,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|WA|4|2024|Dan Newhouse": {
+"congressYears": 9.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2512739,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|WA|4|2024|Jerrod Sessler": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 792239,
+"selfFunded": 353060
+},
+"house|WA|5|2024|Carmela Conroy": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"receipts": 604596,
+"selfFunded": 6546
+},
+"house|WA|5|2024|Michael Baumgartner": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1505190,
+"religion": "Catholic",
+"selfFunded": 156700
+},
+"house|WA|6|2024|Drew C. MacEwen": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 255580,
+"selfFunded": 0
+},
+"house|WA|6|2024|Emily Randall": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": true,
+"objector2021": null,
+"receipts": 1978943,
+"religion": "Unaffiliated / none",
+"selfFunded": 1000
+},
+"house|WA|7|2024|Dan Alexander": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|WA|7|2024|Pramila Jayapal": {
+"congressYears": 7.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2824206,
+"religion": "Didn't say",
+"selfFunded": 0
+},
+"house|WA|8|2024|Carmen Goers": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|WA|8|2024|Kim Schrier": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 6530379,
+"religion": "Jewish",
+"selfFunded": 0
+},
+"house|WA|9|2024|Adam Smith": {
+"congressYears": 27.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1677916,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|WA|9|2024|Melissa Chaudhry": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 262966,
+"selfFunded": 0
+},
+"house|WI|1|2024|Bryan Steil": {
+"congressYears": 5.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 5618111,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|WI|1|2024|Peter Barca": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 2312575,
+"selfFunded": 36000
+},
+"house|WI|2|2024|Erik Olsen": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 183590,
+"selfFunded": 50566
+},
+"house|WI|2|2024|Mark Pocan": {
+"congressYears": 11.8,
+"lawDegree": false,
+"lgbtq": true,
+"objector2021": false,
+"receipts": 1070481,
+"religion": "Didn't say",
+"selfFunded": 0
+},
+"house|WI|3|2024|Derrick Van Orden": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 7658527,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|WI|3|2024|Rebecca Cooke": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 6358059,
+"selfFunded": 0
+},
+"house|WI|4|2024|Gwen Moore": {
+"congressYears": 19.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 1356550,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|WI|4|2024|Tim Rogers": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|WI|5|2024|Ben Steinhoff": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 92878,
+"selfFunded": 1000
+},
+"house|WI|5|2024|Scott Fitzgerald": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1324959,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|WI|6|2024|Glenn Grothman": {
+"congressYears": 9.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 998214,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|WI|6|2024|John Zarbano": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 90623,
+"selfFunded": 0
+},
+"house|WI|7|2024|Kyle Kilbourn": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 233031,
+"selfFunded": 300
+},
+"house|WI|7|2024|Thomas P. Tiffany": {
+"congressYears": 4.5,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1248250,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|WI|8|2024|Kristin Lyerly": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 2802202,
+"selfFunded": 0
+},
+"house|WI|8|2024|Tony Wied": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1597272,
+"religion": "Catholic",
+"selfFunded": 645000
+},
+"house|WV|1|2024|Carol D. Miller": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 1751492,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|WV|1|2024|Chris Bob Reed": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"house|WV|2|2024|Riley Moore": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 1443700,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"house|WV|2|2024|Steven Wendelin": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 31924,
+"selfFunded": 67
+},
+"house|WY|0|2024|Harriet M. Hageman": {
+"congressYears": 1.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 3070025,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"house|WY|0|2024|Kyle G. Cameron": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 16216,
+"selfFunded": 0
+},
+"president|US|-|2024|Donald Trump": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"president|US|-|2024|Kamala Harris": {
+"congressYears": 4.0,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false
+},
+"senate|AK|2|2026|Dan S. Sullivan": {
+"congressYears": 11.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 12321496,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"senate|AK|2|2026|Mary Peltola": {
+"congressYears": 2.3,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 45768692,
+"selfFunded": 0
+},
+"senate|AK|3|2022|Kelly Tshibaka": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 6011432,
+"selfFunded": 0
+},
+"senate|AK|3|2022|Lisa Murkowski": {
+"congressYears": 19.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 9319257,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"senate|AK|3|2022|Pat Chesbro": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 188577,
+"selfFunded": 9131
+},
+"senate|AL|2|2026|Barry Moore": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 5090302,
+"religion": "Protestant",
+"selfFunded": 50000
+},
+"senate|AL|2|2026|Everett Wess": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 134893,
+"selfFunded": 70643
+},
+"senate|AL|3|2022|Katie Britt": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 11452929,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|AL|3|2022|Will Boyd": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 134567,
+"selfFunded": 10659
+},
+"senate|AR|2|2026|Hallie Shoffner": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 4432211,
+"selfFunded": 0
+},
+"senate|AR|2|2026|Tom Cotton": {
+"congressYears": 13.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 7495514,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|AR|3|2022|John Boozman": {
+"congressYears": 21.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 6769987,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|AR|3|2022|Natalie James": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 81481,
+"selfFunded": 10110
+},
+"senate|AZ|1|2024|Kari Lake": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 26252199,
+"selfFunded": 0
+},
+"senate|AZ|1|2024|Ruben Gallego": {
+"congressYears": 9.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 64657200,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"senate|AZ|3|2022|Blake Masters": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"receipts": 15659649,
+"selfFunded": 1049835
+},
+"senate|AZ|3|2022|Mark Kelly": {
+"congressYears": 1.9,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 92771344,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"senate|CA|1|2024|Adam Schiff": {
+"congressYears": 23.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 48149197,
+"religion": "Jewish",
+"selfFunded": 0
+},
+"senate|CA|1|2024|Steve Garvey": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 20356133,
+"selfFunded": 0
+},
+"senate|CA|3|2022|Alex Padilla": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 11784618,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"senate|CA|3|2022|Mark Meuser": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 1052437,
+"selfFunded": 0
+},
+"senate|CO|2|2026|John Hickenlooper": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 9912670,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|CO|2|2026|Mark Baisley": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 138190,
+"selfFunded": 2200
+},
+"senate|CO|3|2022|Joe O'Dea": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 10234965,
+"selfFunded": 4749398
+},
+"senate|CO|3|2022|Michael Bennet": {
+"congressYears": 13.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 20720494,
+"religion": "Didn't say",
+"selfFunded": 1559
+},
+"senate|CT|1|2024|Chris Murphy": {
+"congressYears": 17.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 12786118,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|CT|1|2024|Matthew Corey": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 257656,
+"selfFunded": 10975
+},
+"senate|CT|3|2022|Leora Levy": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 3075950,
+"selfFunded": 1283261
+},
+"senate|CT|3|2022|Richard Blumenthal": {
+"congressYears": 11.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 7272349,
+"religion": "Jewish",
+"selfFunded": 1266
+},
+"senate|DE|1|2024|Eric Hansen": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 1015951,
+"selfFunded": 860000
+},
+"senate|DE|1|2024|Lisa Blunt Rochester": {
+"congressYears": 7.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 9934497,
+"religion": "Protestant",
+"selfFunded": 268
+},
+"senate|DE|2|2026|Chris Coons": {
+"congressYears": 16.0,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 5248368,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|DE|2|2026|Michael Katz": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 211422,
+"selfFunded": 149261
+},
+"senate|FL|1|2024|Debbie Mucarsel-Powell": {
+"congressYears": 2.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 36616416,
+"selfFunded": 0
+},
+"senate|FL|1|2024|Rick Scott": {
+"congressYears": 5.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 36696093,
+"religion": "Protestant",
+"selfFunded": 21393850
+},
+"senate|FL|3|2026|Angie Nixon": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 15743082,
+"selfFunded": 0
+},
+"senate|FL|3|2026|Ashley Moody": {
+"congressYears": 1.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 15530978,
+"selfFunded": 0
+},
+"senate|GA|2|2026|Jon Ossoff": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 123841219,
+"religion": "Jewish",
+"selfFunded": 0
+},
+"senate|GA|2|2026|Mike Collins": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 11673454,
+"religion": "Protestant",
+"selfFunded": 351941
+},
+"senate|GA|3|2022|Herschel Walker": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 73748652,
+"selfFunded": 0
+},
+"senate|GA|3|2022|Raphael Warnock": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 206593948,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|HI|1|2024|Bob McDermott": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 23225,
+"selfFunded": 4020
+},
+"senate|HI|1|2024|Mazie Hirono": {
+"congressYears": 17.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 3292049,
+"religion": "Buddhist",
+"selfFunded": 0
+},
+"senate|HI|3|2022|Bob McDermott": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"senate|HI|3|2022|Brian Schatz": {
+"congressYears": 9.9,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 2507734,
+"religion": "Jewish",
+"selfFunded": 0
+},
+"senate|IA|2|2026|Ashley Hinson": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"religion": "Protestant"
+},
+"senate|IA|2|2026|Josh Turek": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 29215914,
+"selfFunded": 0
+},
+"senate|IA|3|2022|Chuck Grassley": {
+"congressYears": 47.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 9533641,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|IA|3|2022|Michael Franken": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 11468780,
+"selfFunded": 0
+},
+"senate|ID|2|2026|Jim Risch": {
+"congressYears": 17.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 4080028,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"senate|ID|2|2026|Todd Achilles": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 2160640,
+"selfFunded": 33500
+},
+"senate|ID|3|2022|David Roth": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 99857,
+"selfFunded": 100
+},
+"senate|ID|3|2022|Mike Crapo": {
+"congressYears": 29.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 4821698,
+"religion": "Latter-day Saint",
+"selfFunded": 0
+},
+"senate|IL|2|2026|Don Tracy": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"receipts": 5729859,
+"selfFunded": 4982538
+},
+"senate|IL|2|2026|Juliana Stratton": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"receipts": 7536213,
+"selfFunded": 0
+},
+"senate|IL|3|2022|Kathy Salvi": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"receipts": 1348615,
+"selfFunded": 480648
+},
+"senate|IL|3|2022|Tammy Duckworth": {
+"congressYears": 9.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 14799222,
+"religion": "Didn't say",
+"selfFunded": 0
+},
+"senate|IN|1|2024|Jim Banks": {
+"congressYears": 7.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 7337227,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|IN|1|2024|Valerie McCray": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 142090,
+"selfFunded": 1408
+},
+"senate|IN|3|2022|Thomas McDermott Jr.": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"receipts": 1362606,
+"selfFunded": 350
+},
+"senate|IN|3|2022|Todd Young": {
+"congressYears": 11.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 10976446,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|KS|2|2026|Adam Hamilton": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 24935818,
+"selfFunded": 50206
+},
+"senate|KS|2|2026|Roger Marshall": {
+"congressYears": 9.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 5879599,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|KS|3|2022|Jerry Moran": {
+"congressYears": 25.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 5531189,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|KS|3|2022|Mark Holland": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 905074,
+"selfFunded": 1000
+},
+"senate|KY|2|2026|Andy Barr": {
+"congressYears": 13.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 13219371,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|KY|2|2026|Charles Booker": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"receipts": 2283766,
+"selfFunded": 0
+},
+"senate|KY|3|2022|Charles Booker": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"receipts": 6556072,
+"selfFunded": 0
+},
+"senate|KY|3|2022|Rand Paul": {
+"congressYears": 11.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 25042403,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|LA|2|2026|Jamie Davis": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 5019888,
+"selfFunded": 54000
+},
+"senate|LA|2|2026|Julia Letlow": {
+"congressYears": 5.6,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 7562520,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|LA|3|2022|Gary Chambers": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 1728794,
+"selfFunded": 7642
+},
+"senate|LA|3|2022|John Kennedy": {
+"congressYears": 5.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 34338882,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|MA|1|2024|Elizabeth Warren": {
+"congressYears": 11.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 9039538,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|MA|1|2024|John Deaton": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"receipts": 2244283,
+"selfFunded": 1010268
+},
+"senate|MA|2|2026|Ed Markey": {
+"congressYears": 51.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 6214529,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"senate|MA|2|2026|John Deaton": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"receipts": 1711280,
+"selfFunded": 1053414
+},
+"senate|MD|1|2024|Angela Alsobrooks": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 31077806,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|MD|1|2024|Larry Hogan": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 12249553,
+"selfFunded": 500000
+},
+"senate|MD|3|2022|Chris Chaffee": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"senate|MD|3|2022|Chris Van Hollen": {
+"congressYears": 19.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 6615218,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|ME|1|2024|Angus King": {
+"congressYears": 11.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 5368767,
+"religion": "Protestant",
+"selfFunded": 430
+},
+"senate|ME|1|2024|David Costello": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 111308,
+"selfFunded": 84746
+},
+"senate|ME|1|2024|Demi Kouzounas": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 1027792,
+"selfFunded": 648206
+},
+"senate|ME|2|2026|Susan Collins": {
+"congressYears": 29.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 24288261,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"senate|ME|2|2026|Troy Jackson": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 33255647,
+"selfFunded": 0
+},
+"senate|MI|1|2024|Elissa Slotkin": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 51937060,
+"religion": "Jewish",
+"selfFunded": 0
+},
+"senate|MI|1|2024|Mike Rogers": {
+"congressYears": 14.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 13247397,
+"selfFunded": 0
+},
+"senate|MI|2|2026|Abdul El-Sayed": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 71769165,
+"selfFunded": 0
+},
+"senate|MI|2|2026|Mike Rogers": {
+"congressYears": 14.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 25541862,
+"selfFunded": 0
+},
+"senate|MN|1|2024|Amy Klobuchar": {
+"congressYears": 17.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 14734557,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|MN|1|2024|Royce White": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 1621745,
+"selfFunded": 100
+},
+"senate|MN|2|2026|Michele Tafoya": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false
+},
+"senate|MN|2|2026|Peggy Flanagan": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 13248622,
+"selfFunded": 7000
+},
+"senate|MO|1|2024|Josh Hawley": {
+"congressYears": 5.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 13808806,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|MO|1|2024|Lucas Kunce": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false
+},
+"senate|MO|3|2022|Eric Schmitt": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 6566086,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"senate|MO|3|2022|Trudy Busch Valentine": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 18322282,
+"selfFunded": 16381492
+},
+"senate|MS|1|2024|Roger Wicker": {
+"congressYears": 29.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 7420579,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|MS|1|2024|Ty Pinkins": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 1047156,
+"selfFunded": 0
+},
+"senate|MS|2|2026|Cindy Hyde-Smith": {
+"congressYears": 8.6,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 5025407,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|MS|2|2026|Scott Colom": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"receipts": 15515992,
+"selfFunded": 25293
+},
+"senate|MT|1|2024|Jon Tester": {
+"congressYears": 17.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 93570123,
+"selfFunded": 0
+},
+"senate|MT|1|2024|Tim Sheehy": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 30015786,
+"religion": "Protestant",
+"selfFunded": 2602762
+},
+"senate|MT|2|2026|Alani Bankhead": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 217295,
+"selfFunded": 9017
+},
+"senate|MT|2|2026|Kurt Alme": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"receipts": 3549832,
+"selfFunded": 0
+},
+"senate|MT|2|2026|Seth Bodnar": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 5313345,
+"selfFunded": 0
+},
+"senate|NC|2|2026|Michael Whatley": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"receipts": 14195260,
+"selfFunded": 0
+},
+"senate|NC|2|2026|Roy Cooper": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"receipts": 51963885,
+"selfFunded": 0
+},
+"senate|NC|3|2022|Cheri Beasley": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"receipts": 38948344,
+"selfFunded": 1168
+},
+"senate|NC|3|2022|Ted Budd": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 14904163,
+"religion": "Protestant",
+"selfFunded": 275266
+},
+"senate|ND|1|2024|Katrina Christiansen": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 3066030,
+"selfFunded": 1210
+},
+"senate|ND|1|2024|Kevin Cramer": {
+"congressYears": 11.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 5562462,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|ND|3|2022|John Hoeven": {
+"congressYears": 11.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 3320463,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"senate|ND|3|2022|Katrina Christiansen": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 112996,
+"selfFunded": 2750
+},
+"senate|NE|1|2024|Dan Osborn": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 15129327,
+"selfFunded": 0
+},
+"senate|NE|1|2024|Deb Fischer": {
+"congressYears": 11.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 6555361,
+"religion": "Protestant",
+"selfFunded": 9400
+},
+"senate|NE|2|2026|Dan Osborn": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 12776130,
+"selfFunded": 10
+},
+"senate|NE|2|2026|Pete Ricketts": {
+"congressYears": 3.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 15591170,
+"religion": "Catholic",
+"selfFunded": 7996348
+},
+"senate|NH|2|2026|Chris Pappas": {
+"congressYears": 7.8,
+"lawDegree": false,
+"lgbtq": true,
+"objector2021": false,
+"receipts": 26373742,
+"religion": "Orthodox Christian",
+"selfFunded": 0
+},
+"senate|NH|2|2026|John E. Sununu": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 6074375,
+"selfFunded": 0
+},
+"senate|NH|3|2022|Don Bolduc": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 4181564,
+"selfFunded": 0
+},
+"senate|NH|3|2022|Maggie Hassan": {
+"congressYears": 5.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 37045597,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|NJ|1|2024|Andy Kim": {
+"congressYears": 5.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 12441004,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|NJ|1|2024|Curtis Bashaw": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 4249568,
+"selfFunded": 2057365
+},
+"senate|NJ|2|2026|Cory Booker": {
+"congressYears": 13.1,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 22136567,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|NJ|2|2026|Justin Murphy": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 141154,
+"selfFunded": 4932
+},
+"senate|NM|1|2024|Martin Heinrich": {
+"congressYears": 15.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 10731410,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|NM|1|2024|Nella Domenici": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 7013192,
+"selfFunded": 3015531
+},
+"senate|NM|2|2026|Ben Ray Luj\u00e1n": {
+"congressYears": 17.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false
+},
+"senate|NM|2|2026|Larry Marker": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 107882,
+"selfFunded": 0
+},
+"senate|NV|1|2024|Jacky Rosen": {
+"congressYears": 7.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 43915245,
+"religion": "Jewish",
+"selfFunded": 0
+},
+"senate|NV|1|2024|Sam Brown": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 24063366,
+"selfFunded": 0
+},
+"senate|NV|3|2022|Adam Laxalt": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"receipts": 19108847,
+"selfFunded": 0
+},
+"senate|NV|3|2022|Catherine Cortez Masto": {
+"congressYears": 5.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 60613861,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"senate|NY|1|2024|Kirsten Gillibrand": {
+"congressYears": 17.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 9798987,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"senate|NY|1|2024|Mike Sapraicone": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 1417734,
+"selfFunded": 683451
+},
+"senate|NY|3|2022|Chuck Schumer": {
+"congressYears": 41.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 37885458,
+"religion": "Jewish",
+"selfFunded": 0
+},
+"senate|NY|3|2022|Joe Pinion": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 592671,
+"selfFunded": 0
+},
+"senate|OH|1|2024|Bernie Moreno": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 26920694,
+"religion": "Catholic",
+"selfFunded": 4500838
+},
+"senate|OH|1|2024|Sherrod Brown": {
+"congressYears": 31.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 96530241,
+"selfFunded": 0
+},
+"senate|OH|3|2026|Jon Husted": {
+"congressYears": 1.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 21314582,
+"selfFunded": 0
+},
+"senate|OH|3|2026|Sherrod Brown": {
+"congressYears": 32.0,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 77242027,
+"selfFunded": 0
+},
+"senate|OK|2|2026|Kevin Hern": {
+"congressYears": 8.0,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 11231070,
+"religion": "Protestant",
+"selfFunded": 5050000
+},
+"senate|OK|2|2026|N'Kiyla Jasmine Thomas": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 172213,
+"selfFunded": 0
+},
+"senate|OK|3|2022|James Lankford": {
+"congressYears": 11.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 5868352,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|OK|3|2022|Madison Horn": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 1903986,
+"selfFunded": 0
+},
+"senate|OR|2|2026|David Brock Smith": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 356606,
+"selfFunded": 0
+},
+"senate|OR|2|2026|Jeff Merkley": {
+"congressYears": 17.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 5566455,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|OR|3|2022|Jo Rae Perkins": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 125792,
+"selfFunded": 125
+},
+"senate|OR|3|2022|Ron Wyden": {
+"congressYears": 41.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 10512321,
+"religion": "Jewish",
+"selfFunded": 0
+},
+"senate|PA|1|2024|Bob Casey Jr.": {
+"congressYears": 17.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 58147345,
+"selfFunded": 0
+},
+"senate|PA|1|2024|Dave McCormick": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 35970837,
+"religion": "Protestant",
+"selfFunded": 7691847
+},
+"senate|PA|3|2022|John Fetterman": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 76336561,
+"religion": "Didn't say",
+"selfFunded": 0
+},
+"senate|PA|3|2022|Mehmet Oz": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 51080109,
+"selfFunded": 26796344
+},
+"senate|RI|1|2024|Patricia Morgan": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 296201,
+"selfFunded": 68367
+},
+"senate|RI|1|2024|Sheldon Whitehouse": {
+"congressYears": 17.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 4859870,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|RI|2|2026|Jack Reed": {
+"congressYears": 35.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 3922010,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"senate|RI|2|2026|Raymond McKay": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 215661,
+"selfFunded": 116
+},
+"senate|SC|2|2026|Annie Andrews": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 30420494,
+"selfFunded": 130
+},
+"senate|SC|2|2026|Darline Graham": {
+"congressYears": 0.3,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 6890958,
+"selfFunded": 0
+},
+"senate|SC|3|2022|Krystle Matthews": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 135366,
+"selfFunded": 30
+},
+"senate|SC|3|2022|Tim Scott": {
+"congressYears": 11.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 43127151,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|SD|2|2026|Brian Bengs": {
+"congressYears": 0.0,
+"lgbtq": false
+},
+"senate|SD|2|2026|Mike Rounds": {
+"congressYears": 11.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 4009215,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"senate|SD|3|2022|Brian Bengs": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 497968,
+"selfFunded": 23600
+},
+"senate|SD|3|2022|John Thune": {
+"congressYears": 23.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 7547603,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|TN|1|2024|Gloria Johnson": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 7585464,
+"selfFunded": 421
+},
+"senate|TN|1|2024|Marsha Blackburn": {
+"congressYears": 21.8,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 13571274,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|TN|2|2026|Bill Hagerty": {
+"congressYears": 5.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 8760524,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|TN|2|2026|Marquita Bradshaw": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 44575,
+"selfFunded": 0
+},
+"senate|TX|1|2024|Colin Allred": {
+"congressYears": 5.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 94674183,
+"selfFunded": 0
+},
+"senate|TX|1|2024|Ted Cruz": {
+"congressYears": 11.8,
+"lgbtq": false,
+"objector2021": true,
+"receipts": 74050031,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|TX|2|2026|James Talarico": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 173348832,
+"selfFunded": 0
+},
+"senate|TX|2|2026|Ken Paxton": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"receipts": 25937308,
+"selfFunded": 0
+},
+"senate|UT|1|2024|Caroline Gleich": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 1236419,
+"selfFunded": 334
+},
+"senate|UT|1|2024|John Curtis": {
+"congressYears": 7.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 5748064,
+"religion": "Latter-day Saint",
+"selfFunded": 0
+},
+"senate|UT|3|2022|Evan McMullin": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 7988428,
+"selfFunded": 0
+},
+"senate|UT|3|2022|Mike Lee": {
+"congressYears": 11.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 10885233,
+"religion": "Latter-day Saint",
+"selfFunded": 0
+},
+"senate|VA|1|2024|Hung Cao": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 9832460,
+"selfFunded": 0
+},
+"senate|VA|1|2024|Tim Kaine": {
+"congressYears": 11.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 18308454,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"senate|VA|2|2026|Bert Mizusawa": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"receipts": 1398311,
+"selfFunded": 179949
+},
+"senate|VA|2|2026|Mark Warner": {
+"congressYears": 17.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 21352400,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|VT|1|2024|Bernie Sanders": {
+"congressYears": 33.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 8207886,
+"religion": "Jewish",
+"selfFunded": 0
+},
+"senate|VT|1|2024|Gerald Malloy": {
+"congressYears": 0.0,
+"lawDegree": true,
+"lgbtq": false,
+"receipts": 662960,
+"selfFunded": 0
+},
+"senate|VT|3|2022|Gerald Malloy": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 397262,
+"selfFunded": 95470
+},
+"senate|VT|3|2022|Peter Welch": {
+"congressYears": 15.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 5390837,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"senate|WA|1|2024|Maria Cantwell": {
+"congressYears": 25.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 11147596,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"senate|WA|1|2024|Raul Garcia": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 773709,
+"selfFunded": 93882
+},
+"senate|WA|3|2022|Patty Murray": {
+"congressYears": 29.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 16112355,
+"religion": "Catholic",
+"selfFunded": 0
+},
+"senate|WA|3|2022|Tiffany Smiley": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 21007198,
+"selfFunded": 6390
+},
+"senate|WI|1|2024|Eric Hovde": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 31958333,
+"selfFunded": 20000000
+},
+"senate|WI|1|2024|Tammy Baldwin": {
+"congressYears": 25.8,
+"lawDegree": true,
+"lgbtq": true,
+"objector2021": false,
+"receipts": 50228545,
+"religion": "Didn't say",
+"selfFunded": 0
+},
+"senate|WI|3|2022|Mandela Barnes": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 42336589,
+"selfFunded": 0
+},
+"senate|WI|3|2022|Ron Johnson": {
+"congressYears": 11.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 34920572,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|WV|1|2024|Glenn Elliott": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 855051,
+"selfFunded": 0
+},
+"senate|WV|1|2024|Jim Justice": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 4587416,
+"selfFunded": 0
+},
+"senate|WV|2|2026|Rachel Fetty Anderson": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 177573,
+"selfFunded": 36890
+},
+"senate|WV|2|2026|Shelley Moore Capito": {
+"congressYears": 25.8,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 5679432,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|WY|1|2024|John Barrasso": {
+"congressYears": 17.4,
+"lgbtq": false,
+"objector2021": false,
+"receipts": 7761388,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|WY|1|2024|Scott Morrow": {
+"congressYears": 0.0,
+"lgbtq": false,
+"receipts": 45707,
+"selfFunded": 0
+},
+"senate|WY|2|2026|Harriet Hageman": {
+"congressYears": 3.8,
+"lawDegree": true,
+"lgbtq": false,
+"objector2021": null,
+"receipts": 3083741,
+"religion": "Protestant",
+"selfFunded": 0
+},
+"senate|WY|2|2026|James Byrd": {
+"congressYears": 0.0,
+"lawDegree": false,
+"lgbtq": false,
+"receipts": 58714,
+"selfFunded": 1000
+}
+}
