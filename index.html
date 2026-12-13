@@ -33,7 +33,9 @@
           <div class="map-toolbar">
             <div id="office-tabs" class="tabs"></div>
             <div class="map-opts">
-              <label>Group winners by <select id="group-by"></select></label>
+              <label id="group-wrap">Group winners by <select id="group-by"></select></label>
+              <label id="issue-wrap" class="hidden">Issue <select id="issue-sel"></select></label>
+              <label id="issuegeo-wrap" class="hidden">Map by <select id="issue-geo"><option value="states">State</option><option value="counties">County</option></select></label>
               <label>Shade map by <select id="color-mode">
                 <option value="margin">Simulated winner</option>
                 <option value="shift">Shift vs. actual result</option>

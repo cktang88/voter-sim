@@ -114,7 +114,7 @@ select { border: 2px solid var(--ink); border-radius: 4px; padding: 6px 8px; bac
 
 /* ---------- scoreboard */
 .scoreboard { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 4px solid var(--rule); }
-.score { padding: 14px 16px 12px; cursor: pointer; border-right: 1px solid var(--hair); position: relative; }
+.score { container-type: inline-size; padding: 14px 16px 12px; cursor: pointer; border-right: 1px solid var(--hair); position: relative; }
 .score:last-child { border-right: 0; }
 .score:hover { background: #fafafa; }
 .score.sel { background: #f6f5f1; }
@@ -123,7 +123,7 @@ select { border: 2px solid var(--ink); border-radius: 4px; padding: 6px 8px; bac
 .score .who { font-size: 14px; font-weight: 700; }
 .needline { text-align: center; font-size: 13px; color: var(--ink-3); margin: 4px 0 -4px; }
 .score .nums { min-height: 44px; display: flex; justify-content: space-between; align-items: baseline; font-variant-numeric: tabular-nums; margin-top: 2px; }
-.score .nums b { font-size: 42px; font-weight: 900; line-height: 1; letter-spacing: -0.02em; }
+.score .nums b { font-size: min(42px, 20cqi); font-weight: 900; line-height: 1; letter-spacing: -0.02em; }
 .score .need { color: var(--ink-3); font-size: 13px; }
 .bar { position: relative; height: 14px; overflow: hidden; background: #e4e4e4; margin: 8px 0 6px; display: flex; }
 .bar .bd { background: var(--d); height: 100%; transition: width .35s; }
@@ -257,3 +257,8 @@ table.tbl tr.click:hover { background: var(--hi-soft); }
 
 .score .band { font-size: 13px; color: var(--ink-2); margin: -2px 0 4px; display: flex; align-items: center; gap: 4px; }
 .comp-row .lean small { font-weight: 500; color: var(--ink-3); font-size: 13px; }
+
+/* issue votes */
+.issue-card .q { margin: 6px 0 8px; font-size: 13px; line-height: 1.4; color: var(--ink-2); font-style: italic; }
+.issue-card .note { margin-top: 8px; }
+.map-opts label.hidden { display: none; }

@@ -6,15 +6,15 @@ import { loadGeoSet, loadPumsRaw, RACES, SEXES, AGES, EDUS, NR, NS, NA, NE, NCEL
 import type { GeoSet } from './data';
 import { ATTRS, defaultFilters, fitBaseModel, idLackIntercepts, computeFactors, catShares, ID_TARGETS, STRICT_PHOTO_ID_STATES, iqShare } from './model';
 import type { Filters, ModelCtx, AttrDef, CellFactors } from './model';
-import { buildContests, Engine, simulate } from './elections';
+import { buildContests, Engine, simulate, issueVotes } from './elections';
 import { decodePums } from './joint';
-import type { Contest, ContestResult, GeoKind } from './elections';
+import type { Contest, ContestResult, GeoKind, Issue, IssueResult } from './elections';
 import { PRESETS } from './presets';
 import { ABOUT_HTML } from './about';
 import { GROUPINGS, GROUP_BY_ID, UNKNOWN, catOf, polOf, polLine } from './groups';
 import type { Grouping } from './groups';
 
-type View = 'president' | 'senate' | 'house' | 'governor' | 'presCounty';
+type View = 'president' | 'senate' | 'house' | 'governor' | 'presCounty' | 'issue';
 type Sel = { kind: 'nation' } | { kind: 'state'; fips: string } | { kind: 'cd'; id: string } | { kind: 'county'; id: string };
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -68,7 +68,40 @@ const state = {
   factorCache: new Map<string, CellFactors>(),
   /** D seats / electoral votes under the low and high non-citizen assumptions, when non-citizens may vote */
   bands: null as Record<string, [number, number]> | null,
+  /** issue-referendum view: which CES question, mapped by state or county; results keyed by contest id */
+  issue: 'abortion_choice',
+  issueGeo: 'states' as 'states' | 'counties',
+  issueRes: new Map<string, IssueResult & { base: number }>(),
 };
+let ISSUES: Issue[] | null = null;
+const issueBase = new Map<string, number>(); // issue id + contest id -> support under today's electorate
+async function ensureIssues() {
+  if (!ISSUES) ISSUES = ((await import('./issues.json')).default as unknown as { issues: Issue[] }).issues;
+  const sel = $<HTMLSelectElement>('issue-sel');
+  if (!sel.options.length) {
+    const topics = [...new Set(ISSUES.map(i => i.topic))];
+    sel.innerHTML = topics.map(t => `<optgroup label="${esc(t)}">${ISSUES!.filter(i => i.topic === t).map(i => `<option value="${i.id}">${esc(i.label)}</option>`).join('')}</optgroup>`).join('');
+  }
+  if (!ISSUES.some(i => i.id === state.issue)) state.issue = ISSUES[0].id;
+  sel.value = state.issue;
+}
+const curIssue = () => ISSUES?.find(i => i.id === state.issue) ?? null;
+/** Support for the selected question in every presidential contest computed so far (states; counties when shown). */
+function computeIssues() {
+  state.issueRes = new Map();
+  const iss = curIssue();
+  if (state.view !== 'issue' || !iss) return;
+  for (const r of state.results.values()) {
+    const c = r.c;
+    if (!((c.office === 'president' && c.geo === 'states') || c.office === 'presCounty')) continue;
+    const f = state.factorCache.get(c.geo + c.geoIndex) ?? computeFactors(sets[c.geo], c.geoIndex, state.filters, ctx);
+    const v = issueVotes(engine, c, f, state.filters.fullTurnout, iss);
+    const bk = iss.id + c.id;
+    let base = issueBase.get(bk);
+    if (base === undefined) { const b = issueVotes(engine, c, engine.baseline(c.geo, c.geoIndex), false, iss); base = b.yes / Math.max(b.total, 1e-9); issueBase.set(bk, base); }
+    state.issueRes.set(c.id, { ...v, base });
+  }
+}
 
 let sets: Record<GeoKind, GeoSet>;
 let ctx: ModelCtx;
@@ -100,6 +133,7 @@ async function boot() {
   buildTabs();
   buildPresets();
   initMap(topo);
+  if (state.view === 'issue') await ensureIssues();
   $('loading').classList.add('hidden');
   run();
   // counties load in the background
@@ -109,7 +143,7 @@ async function boot() {
   engine.addContests(all);
   indexContests();
   countiesReady = true;
-  if (state.view === 'presCounty' || state.sel.kind === 'county') run();
+  if (state.view === 'presCounty' || state.sel.kind === 'county' || (state.view === 'issue' && state.issueGeo === 'counties')) run();
 }
 
 function indexContests() {
@@ -145,12 +179,13 @@ function runBands() {
 
 function run() {
   const geos: GeoKind[] = ['states', 'cds'];
-  if (countiesReady && (state.view === 'presCounty' || state.sel.kind === 'county')) geos.push('counties');
+  if (countiesReady && (state.view === 'presCounty' || state.sel.kind === 'county' || (state.view === 'issue' && state.issueGeo === 'counties'))) geos.push('counties');
   state.factorCache = new Map();
   state.results = simulate(engine, state.filters, geos, state.factorCache);
   state.bands = null;
   window.clearTimeout(bandTimer);
   if (state.filters.attrs.citizenship.slice(2).some(Boolean)) bandTimer = window.setTimeout(runBands, 250);
+  computeIssues();
   writeHash();
   renderScoreboard();
   colorMap();
@@ -469,6 +504,7 @@ function writeHash() {
   for (const [k, v] of Object.entries(f.weights as Record<string, number[]>)) if (v.some(x => x !== 1)) wts[k] = v;
   if (Object.keys(wts).length) diff.weights = wts;
   if (state.group !== 'party') diff.group = state.group;
+  if (state.view === 'issue') { diff.issue = state.issue; if (state.issueGeo !== 'states') diff.issueGeo = state.issueGeo; }
   const s = Object.keys(diff).length ? '#' + encodeURIComponent(JSON.stringify(diff)) : ' ';
   try { history.replaceState(null, '', s === ' ' ? location.pathname : s); } catch { /* sandboxed viewer */ }
 }
@@ -477,7 +513,8 @@ function readHash() {
   try {
     const d = JSON.parse(decodeURIComponent(location.hash.slice(1)));
     const f = defaultFilters() as any;
-    for (const k of Object.keys(d)) if (k !== 'attrs' && k !== 'weights' && k !== 'group') f[k] = d[k];
+    for (const k of Object.keys(d)) if (!['attrs', 'weights', 'group', 'issue', 'issueGeo'].includes(k)) f[k] = d[k];
+    if (typeof d.issue === 'string') { state.view = 'issue'; state.issue = d.issue; if (d.issueGeo === 'counties') state.issueGeo = 'counties'; }
     if (typeof d.group === 'string' && GROUP_BY_ID.has(d.group)) state.group = d.group;
     for (const [k, v] of Object.entries(d.weights ?? {})) if (f.weights[k] && Array.isArray(v) && (v as number[]).length === f.weights[k].length) f.weights[k] = (v as number[]).map(x => Math.max(0, Math.min(3, +x || 0)));
     for (const [k, v] of Object.entries(d.attrs ?? {})) if (f.attrs[k]) f.attrs[k] = (v as string).split('').map(c => c === '1');
@@ -609,11 +646,32 @@ function initMap(topo: Topology) {
     if (state.group !== 'party' && state.colorMode !== 'margin') { state.colorMode = 'margin'; $<HTMLSelectElement>('color-mode').value = 'margin'; }
     writeHash(); renderScoreboard(); colorMap();
   });
+  const is = $<HTMLSelectElement>('issue-sel');
+  is.addEventListener('change', () => { state.issue = is.value; computeIssues(); writeHash(); colorMap(); renderDetail(); });
+  const ig = $<HTMLSelectElement>('issue-geo');
+  ig.value = state.issueGeo;
+  ig.addEventListener('change', () => {
+    state.issueGeo = ig.value as 'states' | 'counties';
+    if (state.issueGeo === 'states' && state.sel.kind === 'county') state.sel = { kind: 'state', fips: state.sel.id.slice(0, 2) };
+    drawLayer(); run();
+  });
+  syncMapOpts();
   drawLayer();
 }
 
+/** The issue view swaps "Group winners by" for the issue picker. */
+function syncMapOpts() {
+  const iss = state.view === 'issue';
+  $('group-wrap').classList.toggle('hidden', iss);
+  $('issue-wrap').classList.toggle('hidden', !iss);
+  $('issuegeo-wrap').classList.toggle('hidden', !iss);
+  const cm = $<HTMLSelectElement>('color-mode');
+  cm.options[0].text = iss ? 'Simulated result' : 'Simulated winner';
+  cm.options[1].text = iss ? 'Change vs. today’s voters' : 'Shift vs. actual result';
+}
+
 function layerFor(v: View): 'states' | 'counties' | 'cds' {
-  return v === 'house' ? 'cds' : v === 'presCounty' ? 'counties' : 'states';
+  return v === 'house' ? 'cds' : v === 'presCounty' ? 'counties' : v === 'issue' ? state.issueGeo : 'states';
 }
 
 function drawLayer() {
@@ -673,6 +731,20 @@ const E_STEPS = ['#fff1d6', '#f7d28c', '#e2a742', '#b97818', '#7d4c08', '#3f2503
 const E_LABELS = ['<40%', '40–60', '60–75', '75–85', '85–95', '95%+'];
 const colorElig = (v: number) => (isFinite(v) ? E_STEPS[bucket(v, E_CUTS)] : NO_DATA);
 const SPLIT = '#8a6fb0';
+// issue votes: support (teal) vs oppose (orange), stepped by the Yes-minus-No margin like the election map
+const Y_STEPS = ['#cdebe4', '#8fd0c1', '#3fa58f', '#1b7262', '#0b453b'];
+const N_STEPS = ['#f8dcc2', '#f0b07a', '#dd7a2e', '#a8500f', '#6b3105'];
+const colorIssue = (yes: number) => {
+  if (!isFinite(yes)) return NO_DATA;
+  const m = (yes - 0.5) * 200;
+  return (m >= 0 ? Y_STEPS : N_STEPS)[bucket(Math.abs(m), M_CUTS)];
+};
+const colorIssueShift = (s: number) => {
+  if (!isFinite(s)) return NO_DATA;
+  const m = s * 100, k = bucket(Math.abs(m), S_CUTS);
+  return k === 0 ? '#f1efe9' : (m >= 0 ? Y_STEPS : N_STEPS)[k - 1];
+};
+const yesOf = (x: IssueResult | undefined) => (x && x.total > 0 ? x.yes / x.total : NaN);
 
 function resultsFor(layer: string, id: string): ContestResult[] {
   const out: ContestResult[] = [];
@@ -685,6 +757,7 @@ function resultsFor(layer: string, id: string): ContestResult[] {
     if (office === 'governor' && c.office !== 'governor') continue;
     if (office === 'house' && c.office !== 'house') continue;
     if (office === 'presCounty' && c.office !== 'presCounty') continue;
+    if (office === 'issue' && !(c.office === 'presCounty' || (c.office === 'president' && c.geo === 'states'))) continue;
     const r = state.results.get(c.id);
     if (r) out.push(r);
   }
@@ -695,6 +768,10 @@ function fillFor(layer: string, id: string): string {
   const rs = resultsFor(layer, id);
   if (!rs.length) return '#e4e6eb';
   if (state.colorMode === 'eligible') return colorElig(rs[0].elig / Math.max(rs[0].adults, 1));
+  if (state.view === 'issue') {
+    const x = state.issueRes.get(rs[0].c.id);
+    return state.colorMode === 'shift' ? colorIssueShift(x ? yesOf(x) - x.base : NaN) : colorIssue(yesOf(x));
+  }
   if (state.colorMode === 'shift') return colorShift(d3.mean(rs, r => r.dShare - r.actualShare) ?? NaN);
   const g = grp();
   if (g) {
@@ -741,6 +818,13 @@ function isSelected(layer: string, id: string) {
 function renderLegend() {
   const el = $('legend');
   const sw = (c: string, l: string) => `<span class="sw"><i style="background:${c}"></i>${l}</span>`;
+  if (state.view === 'issue' && state.colorMode !== 'eligible') {
+    const iss = curIssue();
+    el.innerHTML = state.colorMode === 'shift'
+      ? `<b>Change in support vs. today’s voters, pts</b>${N_STEPS.slice(0, 4).reverse().map((c, k) => sw(c, '−' + S_LABELS[4 - k])).join('')}${sw('#f1efe9', S_LABELS[0])}${Y_STEPS.slice(0, 4).map((c, k) => sw(c, '+' + S_LABELS[k + 1])).join('')}`
+      : `<b>${iss ? esc(iss.label) : 'Issue'}: margin, pts</b>${N_STEPS.slice().reverse().map((c, k) => sw(c, 'Oppose ' + M_LABELS[4 - k])).join('')}${Y_STEPS.map((c, k) => sw(c, 'Support ' + M_LABELS[k])).join('')}${info(ISSUE_HELP, 'About issue votes')}`;
+    return;
+  }
   if (state.colorMode === 'eligible') {
     el.innerHTML = `<b>Share of adults allowed to vote</b>${E_STEPS.map((c, k) => sw(c, E_LABELS[k])).join('')}`;
   } else if (state.colorMode === 'shift') {
@@ -760,6 +844,17 @@ function showTip(ev: MouseEvent, layer: string, id: string) {
   const rs = resultsFor(layer, id);
   const name = nameFor(layer, id);
   let html = `<b>${name}</b>`;
+  if (state.view === 'issue') {
+    const x = rs[0] ? state.issueRes.get(rs[0].c.id) : undefined, iss = curIssue();
+    html += x && iss ? `<div style="margin-top:4px">${esc(iss.label)}<br>Support <b>${pct(yesOf(x))}</b> · today’s voters ${pct(x.base)}<br><span style="opacity:.7">Harris voters ${pct(x.yesD / Math.max(x.d, 1e-9), 0)} · Trump voters ${pct((x.yes - x.yesD) / Math.max(x.total - x.d, 1e-9), 0)} · ${fmtM(x.total)} voters</span></div>`
+      : `<div style="opacity:.7">${layer === 'counties' && !countiesReady ? 'County data loading…' : 'No result for this area.'}</div>`;
+    tip.innerHTML = html;
+    const box = $('map').getBoundingClientRect();
+    tip.style.left = `${Math.min(ev.clientX - box.left + 14, box.width - 290)}px`;
+    tip.style.top = `${ev.clientY - box.top + 50}px`;
+    tip.style.opacity = '1';
+    return;
+  }
   for (const r of rs) {
     html += `<div style="margin-top:4px">${r.c.office === 'senate' ? `Senate ${r.c.year} (class ${r.c.seatClass})` : r.c.office === 'presCounty' ? 'President 2024' : r.c.office === 'president' ? 'President 2024' + (r.c.ev ? ` · ${r.c.ev} EV` : '') : r.c.office === 'governor' ? `Governor ${r.c.year}` : `House ${r.c.year}`}<br>
       <span class="tt-d">${r.c.dName}</span> vs <span class="tt-r">${r.c.rName}</span><br>${grp() && r.winner ? `Winner: <b>${r.winner === 'D' ? r.c.dName : r.c.rName}</b> · ${catOf(grp()!, r).label}<br>` : ''}
@@ -784,7 +879,7 @@ function nameFor(layer: string, id: string) {
 // ------------------------------------------------------------------------------- views & selection
 function buildTabs() {
   const el = $('office-tabs');
-  const tabs: [View, string][] = [['president', 'President (states)'], ['presCounty', 'President (counties)'], ['senate', 'Senate'], ['house', 'House districts'], ['governor', 'Governors']];
+  const tabs: [View, string][] = [['president', 'President (states)'], ['presCounty', 'President (counties)'], ['senate', 'Senate'], ['house', 'House districts'], ['governor', 'Governors'], ['issue', 'Issue vote']];
   el.innerHTML = tabs.map(([v, l]) => `<button data-v="${v}">${l}</button>`).join('');
   el.querySelectorAll<HTMLButtonElement>('button').forEach(b => b.addEventListener('click', () => setView(b.dataset.v as View)));
   syncTabs();
@@ -793,8 +888,14 @@ function syncTabs() { $('office-tabs').querySelectorAll<HTMLButtonElement>('butt
 function setView(v: View) {
   state.view = v;
   syncTabs();
+  syncMapOpts();
+  if (v === 'issue') {
+    ensureIssues().then(() => { drawLayer(); run(); renderDetail(); });
+    return;
+  }
+  if (state.sel.kind === 'county' && v !== 'presCounty') state.sel = { kind: 'state', fips: state.sel.id.slice(0, 2) };
   drawLayer();
-  if (v === 'presCounty') run(); else { renderScoreboard(); colorMap(); }
+  if (v === 'presCounty') run(); else { renderScoreboard(); colorMap(); renderDetail(); writeHash(); }
 }
 function select(s: Sel) {
   state.sel = s;
@@ -902,7 +1003,47 @@ function statBlock(rs: ContestResult[], actualVotes: number) {
   </div>`;
 }
 
+const ISSUE_HELP = 'Issue votes ask how the people voting in this scenario would answer a 2024 Cooperative Election Study (CES) policy question, as if it were on the ballot. In every place, each group’s simulated voters are split by how the model says they vote for president, and each side supports the policy at the rate CES 2024 validated voters of that race, sex, age, education and state did (fitted separately for Harris and Trump voters). So it inherits everything the election model calibrates, but it is a survey estimate, not a real result: check against the 2024 abortion ballot measures in How it works.';
+function issueCard(rs: ContestResult[], scope: 'nation' | 'place') {
+  const iss = curIssue();
+  if (!iss) return '<div class="race-card"><div class="t"><span>Loading issue data…</span></div></div>';
+  const xs = rs.map(r => state.issueRes.get(r.c.id)).filter(Boolean) as (IssueResult & { base: number })[];
+  if (!xs.length) return `<div class="race-card"><div class="t"><span>${esc(iss.label)}</span></div><p class="muted">No result for this area.</p></div>`;
+  const yes = d3.sum(xs, x => x.yes), tot = d3.sum(xs, x => x.total), yd = d3.sum(xs, x => x.yesD), d = d3.sum(xs, x => x.d);
+  // today's support for a sum of places: each place's baseline weighted by its real two-party votes
+  const bw = rs.length > 1 ? d3.sum(rs, r => (state.issueRes.get(r.c.id)?.base ?? 0) * r.c.actualTotal) / Math.max(d3.sum(rs, r => r.c.actualTotal), 1) : xs[0].base;
+  const y = yes / Math.max(tot, 1e-9), ch = (y - bw) * 100;
+  const passes = scope === 'nation' ? [xs.filter(x => x.yes / x.total > 0.5).length, xs.filter(x => x.base > 0.5).length] : null;
+  return `<div class="race-card issue-card">
+    <div class="t"><span>${esc(iss.topic)} · CES 2024 question</span>${scope === 'place' && (y > 0.5) !== (bw > 0.5) ? `<span class="flip" style="background:${y > 0.5 ? Y_STEPS[3] : N_STEPS[3]}">${y > 0.5 ? 'Now passes' : 'Now fails'}</span>` : ''}</div>
+    <p class="q">“${esc(iss.question)}”</p>
+    <div class="names"><span style="color:${Y_STEPS[3]}">Support ${pct(y)}</span><span style="color:${N_STEPS[3]}">Oppose ${pct(1 - y)}</span></div>
+    <div class="bar"><div style="width:${100 * y}%;background:${Y_STEPS[2]}"></div><div style="width:${100 * (1 - y)}%;background:${N_STEPS[2]}"></div><div class="mid"></div></div>
+    <div class="t"><span>Today’s voters: ${pct(bw)}</span><span>${Math.abs(ch) >= 0.05 ? `<b>${ch > 0 ? '+' : '−'}${Math.abs(ch).toFixed(1)} pts</b>` : 'no change'}</span></div>
+    <div class="t"><span>Harris voters ${pct(yd / Math.max(d, 1e-9), 0)} support</span><span>Trump voters ${pct((yes - yd) / Math.max(tot - d, 1e-9), 0)}</span></div>
+    ${passes ? `<div class="t"><span>Majority support in <b>${passes[0]}</b> of ${xs.length} states</span><span>today ${passes[1]}</span></div>` : ''}
+    <div class="note">Survey-based estimate (CES 2024: ${fmt(iss.nD)} Harris and ${fmt(iss.nR)} Trump validated voters answered) ${info(ISSUE_HELP, 'About issue votes')}</div>
+  </div>`;
+}
+
 function renderDetail() {
+  if (state.view === 'issue') {
+    const el = $('detail'), s = state.sel;
+    const stRes = [...state.results.values()].filter(r => r.c.office === 'president' && r.c.geo === 'states');
+    if (s.kind === 'nation' || s.kind === 'cd') {
+      el.innerHTML = `<div class="kicker">Issue vote · nationwide</div><h2>United States</h2>${issueCard(stRes, 'nation')}
+        <div class="note">Click a state${state.issueGeo === 'counties' ? ' or county' : ''} for its own result. Congressional districts are not shown: presidential results by district, which this mode needs, are only loaded for Maine and Nebraska.</div>
+        <h3 class="sec">Who votes in this scenario?</h3>${composition(stRes)}`;
+      return;
+    }
+    const fips = s.kind === 'state' ? s.fips : s.id.slice(0, 2);
+    const one = s.kind === 'state' ? state.results.get('president-' + fips) : state.results.get('presCounty-' + s.id);
+    el.innerHTML = `<div class="kicker">Issue vote · ${s.kind === 'state' ? 'state' : 'county'}</div><h2>${s.kind === 'state' ? sets.states.meta.names[sets.states.index.get(fips)!] : nameFor('counties', s.id)}</h2>
+      ${one ? issueCard([one], 'place') + `<h3 class="sec">Who votes here?</h3>${composition([one])}` : `<p>${countiesReady ? 'No 2024 presidential results for this area.' : 'County data loading…'}</p>`}
+      ${s.kind === 'county' ? `<a href="#" id="to-state">← ${sets.states.meta.names[sets.states.index.get(fips)!]}</a>` : ''}`;
+    el.querySelector('#to-state')?.addEventListener('click', e => { e.preventDefault(); select({ kind: 'state', fips }); });
+    return;
+  }
   const el = $('detail');
   const s = state.sel;
   const get = (id: string) => state.results.get(id);

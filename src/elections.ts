@@ -323,6 +323,37 @@ export class Engine {
   }
 }
 
+/** One CES 2024 policy question (src/issues.json, from scripts/research/ces_issues.py): log-odds of support by cell
+ *  among Harris voters (D) and Trump voters (R), plus state x race offsets for each. */
+export interface Issue {
+  id: string; col: string; topic: string; label: string; question: string;
+  cellsD: number[]; cellsR: number[]; stateD: Record<string, number[]>; stateR: Record<string, number[]>;
+  nD: number; nR: number; cesVoters: number; cesHarris: number; cesTrump: number;
+}
+export interface IssueResult { yes: number; total: number; yesD: number; d: number }
+
+/**
+ * How this contest's simulated electorate would vote on a policy question: every cell's voters split by
+ * their modeled presidential vote, each side supporting the policy at its own CES rate for that cell and
+ * state. Cells for 16-17-year-olds use the 18-24 rates.
+ */
+export function issueVotes(engine: Engine, c: Contest, f: CellFactors, fullTurnout: boolean, iss: Issue): IssueResult {
+  const { v, d } = engine.cellVotes(c, f, fullTurnout);
+  const st = c.geoId.slice(0, 2), zero = new Array(NR).fill(0);
+  const oD = iss.stateD[st] ?? zero, oR = iss.stateR[st] ?? zero;
+  let yes = 0, total = 0, yesD = 0, dd = 0;
+  for (let i = 0; i < NCELL; i++) {
+    if (v[i] <= 0) continue;
+    const r = Math.floor(i / (NE * NA * NS)), s = Math.floor(i / (NE * NA)) % NS, a = Math.floor(i / NE) % NA, e = i % NE;
+    const j = ((r * 2 + s) * 5 + Math.max(a - 1, 0)) * 5 + e;
+    const sD = sigmoid(iss.cellsD[j] + oD[r]), sR = sigmoid(iss.cellsR[j] + oR[r]);
+    total += v[i]; dd += d[i];
+    yes += d[i] * sD + (v[i] - d[i]) * sR;
+    yesD += d[i] * sD;
+  }
+  return { yes, total, yesD, d: dd };
+}
+
 export interface ContestResult { c: Contest; d: number; r: number; total: number; winner: Party | null; dShare: number; actualShare: number; flipped: boolean; elig: number; adults: number }
 
 export function simulate(engine: Engine, filters: Filters, onlyGeo?: GeoKind[], cache = new Map<string, CellFactors>()): Map<string, ContestResult> {
